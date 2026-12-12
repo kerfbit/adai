@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
 # @adai-status: beta        (tests: tests/scripts/test_check_intel_driver_updates.py)
-# @adai-version: 0.6.1
-# @adai-reviewed: 2026-11-10
+# @adai-version: 0.7.0
+# @adai-reviewed: 2026-12-12
 
 """
 Intel Driver/Compiler Update Monitor
@@ -24,6 +24,9 @@ investigation actually used to test a driver bump):
   - oneapi-src/level-zero           latest GitHub release
   - dgpu-docs.intel.com             driver install/release notes page (content hash)
   - launchpad kobuk-team PPA        Battlemage preview package page (content hash)
+  - intel/compute-runtime#1057      our own report of the engine-reset/event bug (state,
+                                    comment count, title, last update), filed November 18,
+                                    2026; see ARC_B60_ENGINE_RESETS_INTEL_REPORT.md
 
 NOTE: intel/intel-graphics-compiler#159, cited in the KB doc's "External
 corroboration" section, is NOT tracked here. Checked directly (2026-08-10): it's a
@@ -107,6 +110,15 @@ SOURCES = [
         # the footer of every response, which would otherwise make this source
         # "change" on literally every fetch. Strip lines matching this before hashing.
         "volatile_line_pattern": r"queries/external actions issued in",
+    },
+    {
+        "id": "compute_runtime_issue_1057",
+        "label": "intel/compute-runtime#1057 (our engine-reset report, GSD-14284)",
+        "kind": "github_issue",
+        # Any comment, close/reopen, title change (Intel added the GSD tag) or label change
+        # moves updated_at, so a reply from Intel shows up as a change here.
+        "url": "https://api.github.com/repos/intel/compute-runtime/issues/1057",
+        "link": "https://github.com/intel/compute-runtime/issues/1057",
     },
 ]
 
