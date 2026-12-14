@@ -1,10 +1,54 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (513 on November 26, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (514 on December 14, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
 ## Resolved Items
+
+### TD-596: The GPU Memory Pool Grows Until It Fills the Budget
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 14, 2026 | GPU / GPUManager | Code fix, checked on ai-machine (MEDIUM, created November 26, 2026) |
+
+Description:
+Found November 26, 2026: qmassa showed ai-machine's world-model trainer (768 wide, 16 layers) holding 16 GB of the Arc, against
+roughly 3-4 GB of weights, gradients, Adam moments and activations (an estimate). TD-390's SYCL pool keeps every block a `GPUMemory`
+releases and reuses one only for the same `pool_size()`, whose 512-byte steps ran up to 1 MiB. A text's temporaries (attention
+scores, activations, gradients) are sized by its token count, so texts of varying length keep asking for new sizes, and the pool was
+trimmed only when live plus cached memory reached the budget, `GPU_MEMORY_FRACTION` (0.9) of the card: 22 GB on ai-machine. Measured
+on the oneAPI CPU device (768 wide, 12 heads, 4 layers, 40 texts, a 1.6 GB budget): about 600 MB live throughout, while the cache
+grew by about 30 MB per text to the budget (972 MB cached at text 31), was freed all at once (a full queue wait) and grew again. So
+the trainer's footprint swings up to the budget, which can starve any other process on the card, and nothing reported live and
+cached memory. CUDA's stream-ordered pool had the same shape: its release threshold was the whole budget.
+
+Action Items:
+
+- [x] Coarser size steps (512 bytes only up to 64 KiB, then an eighth of the next power of two), and a request takes the smallest
+      cached block up to a quarter larger, returned at its own size (`live_block_size_`).
+- [x] Cap the cache: `GPU_POOL_CACHE_MB` (default 1024, 0 = none; `incremental_trainer` and `chatbot_api_server` apply it). Past it,
+      the least recently released blocks are evicted to three quarters of it and freed, without waiting, once a barrier queued
+      behind them completes. CUDA: the pool's release threshold.
+- [x] Report it: `GPUManager::memory_summary()` ("X MB in use (peak Y MB), Z MB cached (limit L MB)"), logged once per epoch by
+      the LeJEPA pass and `ChatbotTrainer`. (November 26, 2026; the same 40 texts: cached memory levels off at 224-253 MB, live and
+      its peak unchanged at about 600 and 700 MB. Tests: `GPUManagerTest.TheCacheStaysUnderItsLimit`,
+      `ARequestTakesASlightlyLargerCachedBlock`, `PeakAndSummaryReportWhatAnEpochHeld`, `GPUManagerPoolSize.FineStepsEndAt64KiB`,
+      `ConfigTest.GpuPoolCacheDefaultFileEnvAndRange`.)
+- [x] On ai-machine: the trainer's "[lejepa] GPU memory" lines and qmassa with the new package; record what training really holds.
+      (Package `220e6e03`. qmassa showed 6 GB, steady, against 16 GB before (November 26, 2026). The per-epoch lines on December 2
+      and December 8 were identical: "4262 MB in use (peak 5967 MB), 911 MB cached (limit 1024 MB)". So the cache stays under its
+      limit and nothing grows from one epoch to the next, and qmassa's 6 GB is the peak use plus the cache. The memory in use is what
+      the pass holds, not the pool: the world model's weights, gradients and two Adam moments (about 140 million parameters, about
+      2.2 GB; an estimate from the architecture) and every text's token IDs, uploaded once for the whole pass (TD-589; the
+      TinyStories file alone is about 2 GB of text). The 600 MB measured on the CPU device was a 4-layer model on 40 texts.)
+
+Location in code: `src/gpu/sycl/GPUUtils_SYCL.hpp` (`allocate_block()`, `release_block()`, `evict_cached_locked()`),
+`src/gpu/GPUUtils.hpp` (the release threshold).
+
+Related: TD-390 (archived), TD-595, TD-383.
+
+---
 
 ### TD-595: GPU Attention Training Copies Every Head's Rows One at a Time
 
