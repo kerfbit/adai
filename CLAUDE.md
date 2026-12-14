@@ -456,7 +456,7 @@ already-resolved items kept as historical design-rationale footnotes, not pendin
 trusting a `grep TD-NNN` alone; its Recommended Execution Order says what to take next. Resolved items,
 with the history these rows used to carry, are in
 [TECHNICAL_DEBT_RESOLVED.md](docs/development/archive/TECHNICAL_DEBT_RESOLVED.md). Currently open items
-(84 on November 26, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
+(83 on December 14, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
 reference doc that tracks it):
 
 | Tag | Description |
@@ -543,5 +543,4 @@ reference doc that tracks it):
 | TD-592 (LOW) | `FtpDataServer` Doesn't Implement `REST`, So Downloads Can't Resume. Left: Implement `REST <offset>` (`350`, applied to the next `RETR`, reset after it) and advertise it in `FEAT` (and 3 more). See [FtpDataServer.md](docs/development/reference/source/FtpDataServer.md). |
 | TD-593 (LOW) | One Failed Download Fails the Whole Training Pass. Left: Report each file's download result and train the files that arrived, releasing the failed ones (and 3 more). See [DataTransport.md](docs/development/reference/source/DataTransport.md). |
 | TD-594 (MEDIUM) | A Download That Outlasts Its FTP Token Can't Be Retried. Left: Let a retry get a fresh token from the registry instead of logging in again with the expired one (and 4 more; until then raise `ftp_token_ttl_minutes`). See [DataTransport.md](docs/development/reference/source/DataTransport.md). |
-| TD-596 (MEDIUM) | The GPU Memory Pool Grows Until It Fills the Budget. Code fix landed November 26, 2026 (best-fit reuse, `GPU_POOL_CACHE_MB` cap, per-epoch GPU memory log). Left: check the world-model trainer's footprint on ai-machine (16 GB in qmassa before). See [GPUUtils_SYCL.md](docs/development/reference/source/GPUUtils_SYCL.md). |
 | TD-597 (MEDIUM) | A GPU Build Can't Train a Chatbot Without a GPU. Left: bind the device optimizer only when `GPUManager::is_available()` and fall back to the host path (and 1 more). See [ChatbotTrainer.md](docs/development/reference/source/ChatbotTrainer.md). |
