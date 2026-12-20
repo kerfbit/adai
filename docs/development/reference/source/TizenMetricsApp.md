@@ -1,15 +1,16 @@
 # `tizen-metrics-app` — Source File Reference
 
-- **Files:** [`tizen-metrics-app/js/app.js`](../../../../tizen-metrics-app/js/app.js) (1,395 lines), [`js/chart.js`](../../../../tizen-metrics-app/js/chart.js) (229), [`js/navigation.js`](../../../../tizen-metrics-app/js/navigation.js) (249), [`index.html`](../../../../tizen-metrics-app/index.html) (413), [`css/style.css`](../../../../tizen-metrics-app/css/style.css) (961), [`config.xml`](../../../../tizen-metrics-app/config.xml) (33)
+- **Files:** [`tizen-metrics-app/js/app.js`](../../../../tizen-metrics-app/js/app.js) (1,395 lines), [`js/chart.js`](../../../../tizen-metrics-app/js/chart.js) (229), [`js/navigation.js`](../../../../tizen-metrics-app/js/navigation.js) (249), [`index.html`](../../../../tizen-metrics-app/index.html) (413), [`css/style.css`](../../../../tizen-metrics-app/css/style.css) (961), [`config.xml`](../../../../tizen-metrics-app/config.xml) (33); packaging and install: [`deploy.sh`](../../../../tizen-metrics-app/deploy.sh) (67), [`get_samsung_dist_cert.py`](../../../../tizen-metrics-app/get_samsung_dist_cert.py) (437), [`get_tv_duid.sh`](../../../../tizen-metrics-app/get_tv_duid.sh) (188), [`certs/`](../../../../tizen-metrics-app/certs/) (`gen_distributor.sh` 194, `rebuild_p12.sh` 32, `rebuild_p12_legacy.sh` 39, `register_profile.sh` 18, `register_profile_official.sh` 26, `profiles.xml` 32, the public `.crt` certificates, `tv_duid.txt`), and the signing leftovers `author-signature.xml`, `signature1.xml`, `.manifest.tmp` (§8)
 - **Built into:** nothing in CMake. It is a Tizen TV web app (`config.xml`: TV profile, `required_version` 3.0, the `internet` privilege, `<access origin="*">`), packaged and installed with the Tizen tools ([`deploy.sh`](../../../../tizen-metrics-app/deploy.sh), [SAMSUNG_TV_INSTALL_GUIDE.md](../../../../tizen-metrics-app/SAMSUNG_TV_INSTALL_GUIDE.md)); `index.html` also opens in a desktop browser for testing
 - **Status tags:** `app.js` `beta` 0.12.0 (capped by TD-559 until its sample-quality view is checked on a TV); `chart.js` `stable` 1.1.0; `navigation.js` `stable` 1.0.0
 - **Tests:** [`tests/tizen/`](../../../../tests/tizen/) with Node's built-in `node:test` (no npm packages; TD-049), one ctest entry per file when `node` is found: `TizenJsTests_chart` (9), `TizenJsTests_navigation` (19), `TizenJsTests_app` (44, `app.js`'s helpers extracted from the real file), `TizenJsTests_app_dashboard` (29, the whole of `app.js` run against stub `fetch`, timers, DOM and remote keys). The DOM and canvas stubs are [`tests/tizen/dom_stub.js`](../../../../tests/tizen/dom_stub.js)
-- **User guide:** [tizen-metrics-app/README.md](../../../../tizen-metrics-app/README.md)
+- **User guides:** [tizen-metrics-app/README.md](../../../../tizen-metrics-app/README.md), [SAMSUNG_TV_INSTALL_GUIDE.md](../../../../tizen-metrics-app/SAMSUNG_TV_INSTALL_GUIDE.md)
+- **Scope:** the whole folder, under the reference-doc convention in `CLAUDE.md` since December 20, 2026. The scripts have no tests and no status tags (the file status standard covers `tizen-metrics-app/js/` only)
 - **Server side:** [TrainingMetricsAPI](TrainingMetricsAPI.md); endpoint catalogue in [TRAINING_METRICS_API.md](../../TRAINING_METRICS_API.md)
-- **Last traced against the code:** 2026-12-20
+- **Last traced against the code:** 2026-12-20 (the packaging, signing and install files first traced the same day)
 
 > Code-traced reference. Behaviour marked **tested** is covered by `tests/tizen/`. Nothing here has been checked on a TV
-> or the Tizen emulator; the gaps in §8 come from reading the code.
+> or the Tizen emulator; the gaps in §9 come from reading the code.
 
 ---
 
@@ -210,12 +211,76 @@ focused element carries the `focused` class. All of this is **tested** with fake
 
 ---
 
-## 8. Known gaps and gotchas
+## 8. Packaging, signing and installing
+
+A Tizen TV installs a signed `.wgt` package. It carries two signatures, made by the `tizen` CLI from a *security profile*: an
+author signature (the developer's key, the same one for every upgrade of the app) and a distributor signature, which a retail TV
+in developer mode accepts only from a certificate Samsung issued for that TV's DUID. Nothing here is checked by a test, so all of
+this section is from reading the files.
+
+**`config.xml`** (the widget manifest): application id `AdaiMtrcs1.trainingmetrics` in package `AdaiMtrcs1`, TV profile,
+`required_version` 3.0, `index.html` as content, `icon.png`, the `internet` privilege, `<access origin="*" subdomains="true"/>`
+(network access to any host, which the `metrics_api_server` address in Settings needs), landscape, no context menu, no background
+running, and `hwkey-event="enable"` so the remote's keys reach the page (§7).
+
+**`deploy.sh`** is the route the README gives, and the one with a recorded install (its header: a Samsung UN55DU7200DXZA on
+Tizen 8.0). With Tizen Studio's CLI and the Samsung Tizen extension installed, it:
+1. points the CLI at the extension's `profiles.xml`;
+2. copies only `config.xml`, `index.html`, `icon.png`, `css/` and `js/` to `/tmp/adai-stage`, and deletes any old signatures there;
+3. packages and signs that directory with the `ADAI Samsung` profile into `/tmp/adai-wgt`, then renames the result to `adai.wgt`
+   (a space in the file name makes the TV's `pkgcmd` fail);
+4. connects `sdb` to `192.168.1.17:26101` (`TV_SERIAL`), asks the extension's local service (`localhost:45653`) to
+   *permit-to-install* with the author `.p12` in the extension's keystore, installs, and launches the app unless given `--no-launch`.
+
+It stops at the first failing command (`set -e`), except the rename and permit-to-install steps, whose failures it ignores.
+
+**Getting a distributor certificate.** Two routes are in the folder:
+- **`get_samsung_dist_cert.py`**, Samsung's own: it opens a Samsung account login in the browser and takes the OAuth code on a
+  local callback server; makes an RSA-2048 key and a CSR with the TV's DUID (`2DCIFS3MMTRFM`, hard-coded) as a subject
+  alternative name, under `certs/samsung_dist/` (`distributor.raw.key`, then the encrypted `distributor.pri`); posts the CSR to
+  Samsung's certificate service (`svdca.samsungqbe.com`, `v1` for the device profile, then `v3` for the certificate) with the
+  access token; builds `samsung-distributor.p12`; registers an `AdaiSamsung` profile with it and the extension's author `.p12`;
+  then stages, packages and installs as `deploy.sh` does, to `10.0.0.10:26101`. It turns off TLS verification for the Samsung
+  request (§9), and passes keystore passwords to `openssl` on the command line.
+- **`certs/gen_distributor.sh [DUID]`** makes a key and a *self-signed* ten-year distributor certificate (CN `ADAI Distributor
+  (<DUID>)`, or `(dev)` without one) and a `.p12` that appends the Tizen SDK's distributor CA to the chain without being signed by
+  it. A retail TV checks the distributor against Samsung's CA, which is why the Python route exists.
+
+**`get_tv_duid.sh [TV_IP]`** (default `10.0.0.10`) asks the TV for its DUID through `sdb`: `sdb duid`, then a probe script pushed
+to and run on the TV (`duid`, `/etc/duid`, the network interfaces' MAC addresses), and as a last resort the SHA-1 of the TV's MAC
+address from the local ARP table, which it warns is a guess. It accepts only a 40-hex-digit DUID from the first two, and writes
+whatever it found to `certs/tv_duid.txt` (§9).
+
+**`certs/`, the rest.** `rebuild_p12.sh` and `rebuild_p12_legacy.sh` rebuild the author and `90629FEC` distributor `.p12` files from
+their `.key` and `.crt` (the legacy one with SHA-1/3DES, for older tools) and rewrite their `.pwd` files; `register_profile.sh`
+registers an `AdaiTV` profile from those, and `register_profile_official.sh` one that uses the Tizen SDK's public distributor
+signer instead. `profiles.xml` is such a profile file: one profile, `AdaiTV` (active), with the author `.p12`, the `90629FEC`
+distributor `.p12` and an empty second distributor, by absolute path. The `.key`, `.p12` and `.pwd` files are local
+and gitignored (`/tizen-metrics-app/certs/*.key`, `*.p12`, `*.pwd`) since September 10, 2026; before that they were committed (§9).
+The profile names differ by script (`ADAI Samsung`, `AdaiSamsung`, `AdaiTV`), and so do the TV addresses (`192.168.1.17` in
+`deploy.sh`, `10.0.0.10` in the other two); every script uses absolute paths under one user's home directory.
+
+**Signing leftovers at the top of the folder.** `author-signature.xml`, `signature1.xml` and `.manifest.tmp` are tracked output of
+an early signing run over the whole folder rather than a staged copy: their signed file lists include `README.md`, the guides,
+`deploy.sh` and every file in `certs/`, the private keys and password files included. A package built from the folder itself (after the
+README's "Import into Tizen Studio" step, which now says to package with `deploy.sh`) would carry `certs/` the same way; `deploy.sh` and the Python script stage only the
+app's files.
+
+---
+
+## 9. Known gaps and gotchas
 
 | Item | Status | Tracked as |
 |---|---|---|
 | The sample-quality card and panel haven't been checked on a TV or the Tizen emulator (§5: a desktop browser against a real server) | Code landed | [TD-559](../../guides/TECHNICAL_DEBT.md#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) |
 | Whether the TV's runtime enforces CORS, and which `Origin` it sends, hasn't been checked on a device. If it does, that origin must be in `METRICS_API_CORS_ALLOWED_ORIGINS`, which is empty by default | Unverified | [TD-526](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-526-metrics-api-accepts-cross-origin-writes-and-reads-from-any-web-page) (resolved; its note on the Tizen app) |
+| The Tizen author and distributor private keys, their `.p12` keystores and their `.pwd` password files were committed from March 8 to September 10, 2026 and remain in the history of both remotes, including the public `kerfbit` mirror. September 10 only untracked them; neither rotated nor purged (left to the Samsung developer account's owner) | Open | [TD-602](../../guides/TECHNICAL_DEBT.md#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history) |
+| Keystore passwords are still in tracked files: `certs/profiles.xml`, `certs/rebuild_p12.sh`, `certs/rebuild_p12_legacy.sh`, `certs/register_profile.sh`, `certs/register_profile_official.sh` (its SDK-public distributor password is the SDK's own) and `get_samsung_dist_cert.py`. The September 10 commit described these files as not secret | Open | [TD-603](../../guides/TECHNICAL_DEBT.md#td-603-tizen-keystore-passwords-are-still-in-tracked-files) |
+| `get_samsung_dist_cert.py` turns off TLS verification (`CERT_NONE`, no hostname check) for the request that sends the Samsung OAuth access token and the CSR | Open | [TD-604](../../guides/TECHNICAL_DEBT.md#td-604-get_samsung_dist_certpy-sends-the-samsung-oauth-token-without-verifying-tls) |
+| Its private key goes to `certs/samsung_dist/distributor.raw.key` and `distributor.pri`, which the `.gitignore` patterns (top-level `certs/*.key`, `*.p12`, `*.pwd`) don't cover; the directory doesn't exist yet | Open | [TD-605](../../guides/TECHNICAL_DEBT.md#td-605-get_samsung_dist_certpy-writes-its-private-key-where-gitignore-doesnt-reach) |
+| `author-signature.xml`, `signature1.xml` and `.manifest.tmp` are stale, tracked output of signing the whole folder, keys included (§8) | Open | [TD-606](../../guides/TECHNICAL_DEBT.md#td-606-stale-tizen-signing-output-is-tracked-at-the-top-of-the-app-folder) |
+| `get_tv_duid.sh` accepts only a 40-hex-digit DUID, while this TV's (in `deploy.sh` and the Python script) is 13 characters; its MAC-hash fallback writes a guessed DUID to `certs/tv_duid.txt`, from which a distributor certificate would be wrong | Open | [TD-607](../../guides/TECHNICAL_DEBT.md#td-607-get_tv_duidsh-rejects-this-tvs-duid-and-can-save-a-guessed-one) |
+| The scripts disagree on the TV's address and profile name and use absolute paths under one home directory (§8) | Cosmetic | — |
 | Red, Info and the media keys are registered and emitted but nothing handles them | Harmless | — |
 | `index.html`'s default host field and loading URL say `192.168.1.100`; `openSettings()` and `init()` overwrite both with the stored host | Cosmetic | — |
 | The session picker's rendering and the 404/slow-retry paths aren't tested; `tests/tizen/` covers the helpers, the dashboard update, polling, Settings, the picker's Cancel/Back and sample quality | Partly tested | TD-559 caps `app.js` at `beta` |
@@ -228,7 +293,7 @@ Cancel ([TD-601](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-601-cancelling-sett
 
 ---
 
-## 9. History
+## 10. History
 
 - **June 2026:** session picker, picker polling, navigation scope locked to overlays.
 - **September 10–12, 2026:** TD-132 and TD-133 fixed; TD-153 (XSS) fixed; TD-049 added the `tests/tizen/` suite and
@@ -245,3 +310,7 @@ Cancel ([TD-601](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-601-cancelling-sett
 - **December 20, 2026 (TD-559):** per-sample quality: the Sample Quality card, the Lowest-Scoring Pairs panel and their fetch
   (§5), checked in a desktop browser against a real `metrics_api_server`. `app.js` 0.12.0; `app_test.js` 44 and
   `app_dashboard_test.js` 29 tests. This document was re-traced then.
+- **December 20, 2026 (scope):** the reference-doc convention in `CLAUDE.md` now covers `tizen-metrics-app/`, and this document the
+  whole folder: §8 traces the manifest and the packaging, signing and install scripts, and §9 gains their gaps (the committed keys
+  found on September 10, the passwords still tracked, the unverified TLS request, the stale signing output, the DUID script). The
+  README's build steps were corrected the same day (`deploy.sh`'s TV address, where the host is set, and building with `deploy.sh`).

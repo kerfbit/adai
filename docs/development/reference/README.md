@@ -91,7 +91,7 @@ This directory contains reference materials, technical specifications, and imple
   - [SQLiteMetricsDatabase](source/SQLiteMetricsDatabase.md) (`src/SQLiteMetricsDatabase.{hpp,cpp}`; default metrics store and backend factory)
   - [StartupSweep](source/StartupSweep.md) (`src/StartupSweep.hpp`; `incremental_trainer`'s stale-download cleanup)
   - [TextGenerator](source/TextGenerator.md) (`src/TextGenerator.{hpp,cpp}`; greedy, sampling, top-k, nucleus and beam decoding)
-  - [TizenMetricsApp](source/TizenMetricsApp.md) (`tizen-metrics-app/js/{app,chart,navigation}.js`, `index.html`; the Samsung TV metrics dashboard, chatbot and LeJEPA layouts)
+  - [TizenMetricsApp](source/TizenMetricsApp.md) (the whole `tizen-metrics-app/` folder: `js/{app,chart,navigation}.js`, `index.html`, `css/`, `config.xml`, and the packaging, signing and install scripts; the Samsung TV metrics dashboard)
   - [TokenEmbedding](source/TokenEmbedding.md) (`src/TokenEmbedding.{hpp,cpp}`; learnable token lookup table)
   - [TrainerAdminAPI](source/TrainerAdminAPI.md) (`src/TrainerAdminAPI.{hpp,cpp}`; per-pass admin HTTP API behind `trainer_service`)
   - [TrainerAdminConfig](source/TrainerAdminConfig.md) (`src/TrainerAdminConfig.{hpp,cpp}`; the `PUT /admin/config` body parser shared by the trainer's two admin handlers)

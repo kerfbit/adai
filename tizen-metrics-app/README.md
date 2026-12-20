@@ -101,6 +101,8 @@ tizen-metrics-app/
 3. Select this `tizen-metrics-app/` folder
 4. Choose **TV** profile, version **6.0+**
 
+Use the project for editing and the emulator; package for a TV with `deploy.sh` (step 4), which leaves out `certs/`.
+
 ### 2. Generate Icon
 
 Create a 512×512 PNG icon and save as `icon.png` in this folder.  
@@ -115,13 +117,14 @@ convert -size 512x512 xc:#0d1117 \
 
 ### 3. Configure API Host
 
-Edit the default host/port in `js/app.js`, or use the in-app Settings at runtime:
+Set the host and port in the in-app Settings (press **Blue**); they are kept in the TV's `localStorage`. The built-in default,
+used until then, is in `js/app.js`:
 
 ```js
 // js/app.js, top of file
 var Config = {
-    host: '192.168.1.100',   // ← change to your training machine IP
-    port: '8081',
+    host:         localStorage.getItem('adai_host')     || '192.168.1.16',   // ← your metrics_api_server
+    port:         localStorage.getItem('adai_port')     || '8081',
     ...
 };
 ```
@@ -136,7 +139,9 @@ bash deploy.sh
 bash deploy.sh --no-launch
 ```
 
-The script targets the TV at `10.0.0.10` by default. Edit `TV_SERIAL` at the top of `deploy.sh` to change the target device.
+The script targets the TV at `192.168.1.17:26101`. Edit `TV_SERIAL` at the top of `deploy.sh` to change the target device.
+Build with `deploy.sh` rather than by importing this folder into Tizen Studio: the script packages only the app's files, while a
+project built from the whole folder also packages `certs/`, including the local signing keys.
 
 ### 5. Run via Browser (testing)
 
