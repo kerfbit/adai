@@ -121,7 +121,7 @@
 
         <!-- Current Loss Card -->
         <div class="card focusable highlight" id="card-loss" tabindex="0">
-            <div class="card-label">TRAINING LOSS</div>
+            <div class="card-label" id="loss-label">TRAINING LOSS</div>
             <div class="value-gauge-row">
                 <div class="card-value large" id="loss-value">—</div>
                 <div class="gauge-wrap" id="gauge-loss"></div>
@@ -139,7 +139,7 @@
         </div>
 
         <!-- Validation Loss Card -->
-        <div class="card focusable highlight-accent" id="card-val-loss" tabindex="0">
+        <div class="card focusable highlight-accent chatbot-only" id="card-val-loss" tabindex="0">
             <div class="card-label">VALIDATION LOSS</div>
             <div class="card-value large" id="val-loss-value">—</div>
             <div class="metric-row">
@@ -154,13 +154,29 @@
             </div>
         </div>
 
+        <!-- SIGReg Loss Card — replaces Validation Loss in a LeJEPA session (no validation split) -->
+        <div class="card focusable highlight-accent lejepa-only" id="card-sigreg" tabindex="0">
+            <div class="card-label">SIGREG LOSS</div>
+            <div class="card-value large" id="sigreg-loss-value">—</div>
+            <div class="metric-row">
+                <div class="metric-mini">
+                    <div class="mini-label">PRED/TARGET COS</div>
+                    <div class="mini-value accent" id="cosine-sim-value">—</div>
+                </div>
+                <div class="metric-mini">
+                    <div class="mini-label">MASKING RATIO</div>
+                    <div class="mini-value" id="masking-ratio-value">—</div>
+                </div>
+            </div>
+        </div>
+
         <!-- Loss Chart -->
         <div class="card card-chart focusable" id="card-chart" tabindex="0">
             <div class="card-label">LOSS HISTORY</div>
             <canvas id="loss-chart" width="580" height="200"></canvas>
             <div id="chart-legend">
-                <span class="legend-item legend-train">&#9679; Train</span>
-                <span class="legend-item legend-val">&#9679; Validation</span>
+                <span class="legend-item legend-train" id="legend-train">&#9679; Train</span>
+                <span class="legend-item legend-val" id="legend-val">&#9679; Validation</span>
             </div>
         </div>
 
@@ -176,7 +192,7 @@
         </div>
 
         <!-- Perplexity Card -->
-        <div class="card focusable" id="card-perplexity" tabindex="0">
+        <div class="card focusable chatbot-only" id="card-perplexity" tabindex="0">
             <div class="card-label">PERPLEXITY</div>
             <div class="value-gauge-row">
                 <div class="card-value medium" id="perplexity-value">—</div>
@@ -190,6 +206,18 @@
                 <div class="metric-mini">
                     <div class="mini-label">VAL ACCURACY</div>
                     <div class="mini-value" id="val-accuracy-value">—</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIGReg Variance Card — replaces Perplexity in a LeJEPA session -->
+        <div class="card focusable lejepa-only" id="card-sigreg-variance" tabindex="0">
+            <div class="card-label">SIGREG PROJECTION VARIANCE</div>
+            <div class="card-value medium" id="sigreg-variance-mean-value">—</div>
+            <div class="metric-row">
+                <div class="metric-mini">
+                    <div class="mini-label">STDDEV ACROSS DIRECTIONS</div>
+                    <div class="mini-value" id="sigreg-variance-stddev-value">—</div>
                 </div>
             </div>
         </div>
@@ -227,7 +255,7 @@
         </div>
 
         <!-- Generation Quality Card (TD-016) -->
-        <div class="card focusable" id="card-gen-quality" tabindex="0">
+        <div class="card focusable chatbot-only" id="card-gen-quality" tabindex="0">
             <div class="card-label">GENERATION QUALITY
                 <span class="gen-quality-badge disabled" id="gen-quality-status">DISABLED</span>
             </div>

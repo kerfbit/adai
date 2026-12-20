@@ -203,3 +203,195 @@ test('gateSummary (TD-341): no gated path, or an older server without the fields
     assert.equal(gateSummary([null, null], [null]), '—');
     assert.equal(gateSummary([], [null, 0.1]), 'L1 —/0.10', 'arrays of different lengths are read to the longer one');
 });
+
+// ---------------------------------------------------------------------------------------------
+// LeJEPA world-model sessions (--objective=lejepa). LeJEPATrainingPass.cpp pushes under the
+// stable key "lejepa-<model>", reports predictor_loss as the per-sample and per-epoch loss,
+// validation_loss and perplexity as 0 (the server turns a 0 perplexity into exp(loss)),
+// gradient_variance/weight_update_ratio as literal 0, and SIGReg loss plus the advanced
+// diagnostics only per epoch (current_predictor_loss stays -1 until the first epoch ends).
+// SIGReg loss is an unbiased estimate that can be slightly negative (TD-503), so its -1 is not
+// a sentinel on its own: predictor_loss >= 0 says the pair arrived. The cosine similarity's
+// range [-1, 1] contains its sentinel, so masking_ratio >= 0 says the advanced bundle arrived.
+// ---------------------------------------------------------------------------------------------
+
+// Arrays built in the vm context have another realm's Array.prototype; compare plain copies.
+const plain = (x) => JSON.parse(JSON.stringify(x));
+
+const LEJEPA_HELPERS = ['fmt', 'isLejepaSession', 'lejepaDisplay', 'advancedText', 'chartSeries'];
+
+test('isLejepaSession: a reported predictor loss marks the session as LeJEPA', () => {
+    const { isLejepaSession } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    assert.equal(isLejepaSession({ current_predictor_loss: 0.42 }, '3-host'), true);
+    assert.equal(isLejepaSession({ current_predictor_loss: 0 }, null), true, 'a real zero loss counts');
+});
+
+test('isLejepaSession: the lejepa- session key marks it before the first epoch ends', () => {
+    const { isLejepaSession } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    assert.equal(isLejepaSession({ current_predictor_loss: -1 }, 'lejepa-world-model-v1'), true);
+    assert.equal(isLejepaSession(null, 'lejepa-world-model'), true);
+});
+
+test('isLejepaSession: an ordinary chatbot session is not LeJEPA', () => {
+    const { isLejepaSession } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    assert.equal(isLejepaSession({ current_predictor_loss: -1 }, '1-ai-machi'), false);
+    assert.equal(isLejepaSession({}, null), false, 'an older server without the field');
+    assert.equal(isLejepaSession(null, null), false);
+    assert.equal(isLejepaSession({ current_predictor_loss: -1 }, 'my-lejepa-ish'), false,
+                 'only the prefix the trainer uses counts');
+});
+
+test('lejepaDisplay: formats the SIGReg loss and advanced diagnostics', () => {
+    const { lejepaDisplay } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const d = lejepaDisplay(
+        { current_predictor_loss: 0.5, current_sigreg_loss: 0.0123 },
+        {
+            current_masking_ratio: 0.25,
+            current_predictor_target_cosine_sim: 0.875,
+            current_sigreg_variance_mean: 1.01,
+            current_sigreg_variance_stddev: 0.05,
+        });
+    assert.equal(d.sigregLoss, '0.0123');
+    assert.equal(d.maskingRatio, '25.0%');
+    assert.equal(d.cosineSim, '0.8750');
+    assert.equal(d.varianceMean, '1.0100');
+    assert.equal(d.varianceStddev, '0.0500');
+});
+
+test('lejepaDisplay: a slightly negative SIGReg loss is a real value, not missing', () => {
+    const { lejepaDisplay } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    assert.equal(lejepaDisplay({ current_predictor_loss: 0.5, current_sigreg_loss: -0.002 }, null).sigregLoss,
+                 '-0.0020');
+    assert.equal(lejepaDisplay({ current_predictor_loss: 0.5, current_sigreg_loss: -1 }, null).sigregLoss,
+                 '-1.0000', 'with a predictor loss present, -1 is a measured value');
+});
+
+test('lejepaDisplay: before the first epoch ends everything is the dash', () => {
+    const { lejepaDisplay } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const d = lejepaDisplay({ current_predictor_loss: -1, current_sigreg_loss: -1 }, null);
+    assert.equal(d.sigregLoss, '—');
+    assert.equal(d.maskingRatio, '—');
+    assert.equal(d.cosineSim, '—');
+    assert.equal(d.varianceMean, '—');
+    assert.equal(d.varianceStddev, '—');
+    const none = lejepaDisplay(null, undefined);
+    assert.equal(none.sigregLoss, '—');
+});
+
+test('lejepaDisplay: a -1 cosine similarity is shown when the advanced bundle arrived', () => {
+    const { lejepaDisplay } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const shown = lejepaDisplay({ current_predictor_loss: 0.5, current_sigreg_loss: 0.1 },
+                                { current_masking_ratio: 0.3, current_predictor_target_cosine_sim: -1,
+                                  current_sigreg_variance_mean: 1, current_sigreg_variance_stddev: 0 });
+    assert.equal(shown.cosineSim, '-1.0000');
+    const notSent = lejepaDisplay({ current_predictor_loss: 0.5, current_sigreg_loss: 0.1 },
+                                  { current_masking_ratio: -1, current_predictor_target_cosine_sim: -1,
+                                    current_sigreg_variance_mean: -1, current_sigreg_variance_stddev: -1 });
+    assert.equal(notSent.cosineSim, '—');
+    assert.equal(notSent.maskingRatio, '—');
+    assert.equal(notSent.varianceMean, '—');
+});
+
+test('advancedText: a chatbot session shows gradient variance and weight update ratio', () => {
+    const { advancedText } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const t = advancedText({ gradient_variance: 0.00012, weight_update_ratio: 0.002 }, false);
+    assert.equal(t.gradVariance, '0.000120');
+    assert.equal(t.weightUpdate, '0.002000');
+    assert.equal(advancedText({ gradient_variance: 0, weight_update_ratio: 0 }, false).weightUpdate, '0.000000',
+                 'TD-132: a real zero is not "no data"');
+    assert.equal(advancedText({ weight_update_ratio: 0.00001234 }, false).weightUpdate, '1.234e-5');
+    assert.equal(advancedText({}, false).weightUpdate, '—');
+});
+
+test('advancedText: a LeJEPA session never shows its placeholder zeros', () => {
+    const { advancedText } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const t = advancedText({ gradient_variance: 0, weight_update_ratio: 0 }, true);
+    assert.equal(t.gradVariance, '—');
+    assert.equal(t.weightUpdate, '—');
+});
+
+test('chartSeries: chatbot epochs mode plots train and validation epoch losses', () => {
+    const { chartSeries } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const s = chartSeries('epochs', { epoch_losses: [3, 2], epoch_validation_losses: [3.5, 2.5] }, null, null, false);
+    assert.deepEqual(plain(s.train), [3, 2]);
+    assert.deepEqual(plain(s.val), [3.5, 2.5]);
+    assert.equal(s.labels, undefined);
+    assert.equal(s.trainName, 'Train');
+    assert.equal(s.valName, 'Validation');
+});
+
+test('chartSeries: chatbot samples mode plots per-sample loss, dropping uncomputed validation', () => {
+    const { chartSeries } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const s = chartSeries('samples', null,
+                          { records: [{ epoch: 1, sample: 1, loss: 4, validation_loss: 0 },
+                                      { epoch: 1, sample: 2, loss: 3.5, validation_loss: 3.9 }] },
+                          null, false);
+    assert.deepEqual(plain(s.train), [4, 3.5]);
+    assert.deepEqual(plain(s.val), [null, 3.9]);
+    assert.deepEqual(plain(s.labels), ['E1:1', 'E1:2']);
+});
+
+test('chartSeries: nothing to plot yields null', () => {
+    const { chartSeries } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    assert.equal(chartSeries('epochs', null, null, null, false), null);
+    assert.equal(chartSeries('epochs', null, null, null, true), null);
+});
+
+test('chartSeries: LeJEPA epochs mode plots predictor against SIGReg loss, not the zero validation', () => {
+    const { chartSeries } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const s = chartSeries('epochs',
+                          { epoch_losses: [0.9, 0.7, 0.5], epoch_validation_losses: [0, 0, 0] },
+                          null,
+                          { epoch_predictor_losses: [0.9, -1, 0.5], epoch_sigreg_losses: [0.02, -1, -0.001] },
+                          true);
+    assert.deepEqual(plain(s.train), [0.9, null, 0.5], 'an epoch that reported nothing is a gap');
+    assert.deepEqual(plain(s.val), [0.02, null, -0.001], 'a negative SIGReg loss is plotted');
+    assert.equal(s.trainName, 'Predictor');
+    assert.equal(s.valName, 'SIGReg');
+});
+
+test('chartSeries: LeJEPA epochs mode before /metrics/lejepa answers plots the predictor loss alone', () => {
+    const { chartSeries } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const s = chartSeries('epochs', { epoch_losses: [0.9, 0.7], epoch_validation_losses: [0, 0] }, null, null, true);
+    assert.deepEqual(plain(s.train), [0.9, 0.7]);
+    assert.deepEqual(plain(s.val), []);
+    assert.equal(s.trainName, 'Predictor');
+});
+
+test('chartSeries: LeJEPA samples mode plots per-sample predictor loss with no second series', () => {
+    const { chartSeries } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    const s = chartSeries('samples', null,
+                          { records: [{ epoch: 1, sample: 1, loss: 0.8, validation_loss: 0 },
+                                      { epoch: 1, sample: 2, loss: 0.7, validation_loss: 0 }] },
+                          { epoch_predictor_losses: [], epoch_sigreg_losses: [] }, true);
+    assert.deepEqual(plain(s.train), [0.8, 0.7]);
+    assert.deepEqual(plain(s.val), []);
+    assert.equal(s.trainName, 'Predictor');
+});
+
+// The dashboard swaps chatbot-only cards for LeJEPA ones; every element it writes must exist.
+test('index.html: the LeJEPA cards and relabelled elements exist, marked for the objective swap', () => {
+    const html = require('fs').readFileSync(
+        require('path').resolve(__dirname, '..', '..', 'tizen-metrics-app', 'index.html'), 'utf8');
+    ['loss-label', 'card-sigreg', 'sigreg-loss-value', 'masking-ratio-value', 'cosine-sim-value',
+     'card-sigreg-variance', 'sigreg-variance-mean-value', 'sigreg-variance-stddev-value',
+     'legend-train', 'legend-val'].forEach((id) => {
+        assert.ok(html.includes('id="' + id + '"'), 'missing id ' + id);
+    });
+    const classOf = (id) => {
+        const m = html.match(new RegExp('<[^>]*id="' + id + '"[^>]*>'));
+        assert.ok(m, 'missing element ' + id);
+        return m[0];
+    };
+    ['card-sigreg', 'card-sigreg-variance'].forEach((id) => {
+        assert.ok(/class="[^"]*lejepa-only/.test(classOf(id)), id + ' must be lejepa-only');
+    });
+    ['card-val-loss', 'card-perplexity', 'card-gen-quality'].forEach((id) => {
+        assert.ok(/class="[^"]*chatbot-only/.test(classOf(id)), id + ' must be chatbot-only');
+    });
+    const css = require('fs').readFileSync(
+        require('path').resolve(__dirname, '..', '..', 'tizen-metrics-app', 'css', 'style.css'), 'utf8');
+    assert.ok(/\.lejepa-only\s*\{[^}]*display:\s*none/.test(css), 'lejepa-only hidden by default');
+    assert.ok(/\.objective-lejepa\s+\.chatbot-only\s*\{[^}]*display:\s*none/.test(css),
+              'chatbot-only hidden in a LeJEPA session');
+});

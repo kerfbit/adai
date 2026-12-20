@@ -6,9 +6,9 @@
    API docs: /docs/TRAINING_METRICS_API.md
    ============================================================ */
 
-// @adai-status: beta        (capped by TD-559; tests/tizen covers its helpers, not the dashboard-update, polling or settings UI — see TECHNICAL_DEBT.md)
-// @adai-version: 0.9.0
-// @adai-reviewed: 2026-11-14
+// @adai-status: beta        (capped by TD-559; tests/tizen covers its helpers and the dashboard update for chatbot and LeJEPA sessions, not polling retries or the settings UI — see TECHNICAL_DEBT.md)
+// @adai-version: 0.10.0
+// @adai-reviewed: 2026-12-20
 
 (function(window) {
     'use strict';
@@ -36,6 +36,7 @@
         epochLosses:      [],
         epochValLosses:   [],
         activeSessionKey: localStorage.getItem('adai_session_key') || null,
+        objectiveLejepa:  false,  /* the layout currently shown: LeJEPA world model or chatbot */
     };
 
     /* -------------------------------------------------------
@@ -62,12 +63,22 @@
         throughputValue:    $('throughput-value'),
 
         /* Loss metrics */
+        lossLabel:          $('loss-label'),
         lossValue:          $('loss-value'),
         runningLossValue:   $('running-loss-value'),
         bestEpochValue:     $('best-epoch-value'),
         valLossValue:       $('val-loss-value'),
         bestValLossValue:   $('best-val-loss-value'),
         runningValLossValue:$('running-val-loss-value'),
+
+        /* LeJEPA world-model cards (shown instead of validation loss / perplexity) */
+        sigregLossValue:    $('sigreg-loss-value'),
+        cosineSimValue:     $('cosine-sim-value'),
+        maskingRatioValue:  $('masking-ratio-value'),
+        sigregVarMeanValue: $('sigreg-variance-mean-value'),
+        sigregVarStdValue:  $('sigreg-variance-stddev-value'),
+        legendTrain:        $('legend-train'),
+        legendVal:          $('legend-val'),
 
         /* Aux metrics */
         lrValue:            $('lr-value'),
@@ -167,6 +178,95 @@
             parts.push('L' + l + ' ' + fmt(w, 2) + '/' + fmt(m, 2));
         }
         return parts.length ? parts.join(' ') : '—';
+    }
+
+    /* LeJEPA world-model sessions (--objective=lejepa, LeJEPATrainingPass.cpp). Such a pass pushes
+       under the stable key "lejepa-<model>" and reports predictor_loss as its loss; it has no
+       validation split (validation_loss 0, so the server's perplexity is exp(predictor_loss),
+       meaningless here), sends gradient_variance/weight_update_ratio as literal 0, and reports
+       SIGReg loss plus the advanced diagnostics only at epoch end (GET .../metrics/lejepa).
+       current_predictor_loss stays -1 until the first epoch ends, hence the key check too. */
+    function isLejepaSession(current, sessionKey) {
+        if (current && typeof current.current_predictor_loss === 'number' &&
+                current.current_predictor_loss >= 0) return true;
+        return typeof sessionKey === 'string' && sessionKey.indexOf('lejepa-') === 0;
+    }
+
+    /* Display strings for the LeJEPA cards. SIGReg loss can be slightly negative (TD-503), so
+       its -1 isn't a sentinel: a predictor loss >= 0 says the pair arrived. The cosine
+       similarity's range [-1, 1] holds its own sentinel, so masking_ratio >= 0 says the
+       advanced bundle arrived (the server gates on the same fields). Uses fmt(). */
+    function lejepaDisplay(current, lejepa) {
+        var hasPair = !!(current && current.current_predictor_loss >= 0);
+        var hasAdv  = !!(lejepa && lejepa.current_masking_ratio >= 0);
+        return {
+            sigregLoss:     hasPair ? fmt(current.current_sigreg_loss) : '—',
+            maskingRatio:   hasAdv ? fmt(lejepa.current_masking_ratio * 100, 1) + '%' : '—',
+            cosineSim:      hasAdv ? fmt(lejepa.current_predictor_target_cosine_sim) : '—',
+            varianceMean:   hasAdv ? fmt(lejepa.current_sigreg_variance_mean) : '—',
+            varianceStddev: hasAdv ? fmt(lejepa.current_sigreg_variance_stddev) : '—',
+        };
+    }
+
+    /* Gradient variance and weight update ratio. TD-132: a real 0 isn't "no data" for a chatbot
+       session; a LeJEPA pass sends both as placeholder zeros, so they read as not measured.
+       Uses fmt(). */
+    function advancedText(current, lejepa) {
+        if (lejepa) return { gradVariance: '—', weightUpdate: '—' };
+        var wur = current.weight_update_ratio;
+        return {
+            gradVariance: fmt(current.gradient_variance, 6),
+            weightUpdate: (wur != null && !isNaN(wur))
+                ? (wur !== 0 && wur < 0.0001 ? wur.toExponential(3) : fmt(wur, 6))
+                : '—',
+        };
+    }
+
+    /* What the loss chart plots: {train, val, labels, trainName, valName}, or null with
+       nothing to plot. A LeJEPA session's epoch_validation_losses are all 0, so its epochs
+       view plots predictor against SIGReg loss from /metrics/lejepa (an epoch that reported
+       neither, -1 predictor loss, is a gap) and its samples view the predictor loss alone. */
+    function chartSeries(mode, epochData, historyData, lejepaData, lejepa) {
+        var trainName = lejepa ? 'Predictor' : 'Train';
+        var valName   = lejepa ? 'SIGReg'    : 'Validation';
+        if (mode === 'samples' && historyData && historyData.records && historyData.records.length > 0) {
+            var records = historyData.records;
+            return {
+                train: records.map(function(r) { return typeof r.loss === 'number' ? r.loss : null; }),
+                /* validation_loss is 0 when not yet computed for that sample, and always for LeJEPA */
+                val: lejepa ? [] : records.map(function(r) {
+                    return (typeof r.validation_loss === 'number' && r.validation_loss > 0)
+                        ? r.validation_loss : null;
+                }),
+                labels: records.map(function(r) { return 'E' + r.epoch + ':' + r.sample; }),
+                trainName: trainName,
+                valName: valName,
+            };
+        }
+        if (lejepa && lejepaData && lejepaData.epoch_predictor_losses &&
+                lejepaData.epoch_predictor_losses.length > 0) {
+            var pred = lejepaData.epoch_predictor_losses;
+            var sig  = lejepaData.epoch_sigreg_losses || [];
+            return {
+                train: pred.map(function(v) { return v >= 0 ? v : null; }),
+                val: pred.map(function(v, i) {
+                    return (v >= 0 && typeof sig[i] === 'number') ? sig[i] : null;
+                }),
+                labels: undefined,
+                trainName: trainName,
+                valName: valName,
+            };
+        }
+        if (epochData) {
+            return {
+                train: epochData.epoch_losses || [],
+                val: lejepa ? [] : (epochData.epoch_validation_losses || []),
+                labels: undefined,
+                trainName: trainName,
+                valName: valName,
+            };
+        }
+        return null;
     }
 
     function fmtInt(val) {
@@ -398,7 +498,20 @@
     /* -------------------------------------------------------
        Dashboard update
     ------------------------------------------------------- */
-    function applyMetrics(current, epochData, historyData) {
+    /* Swap the card layout between a chatbot and a LeJEPA world-model session. Hidden cards
+       leave D-pad navigation at nav.refresh(); not while an overlay owns the nav scope. */
+    function setObjective(lejepa) {
+        if (lejepa === State.objectiveLejepa) return;
+        State.objectiveLejepa = lejepa;
+        document.body.classList.toggle('objective-lejepa', lejepa);
+        setText(UI.lossLabel, lejepa ? 'PREDICTOR LOSS' : 'TRAINING LOSS');
+        if (!State.settingsOpen && !State.pickerOpen) nav.refresh();
+    }
+
+    function applyMetrics(current, epochData, historyData, lejepaData) {
+        var lejepa = isLejepaSession(current, State.activeSessionKey);
+        setObjective(lejepa);
+
         /* --- Sample progress --- */
         var sample    = current.current_sample  || 0;
         var totSample = current.total_samples   || 0;
@@ -430,7 +543,9 @@
         setText(UI.lossValue,          fmt(current.current_loss));
         setText(UI.runningLossValue,   fmt(current.running_loss));
         setText(UI.bestEpochValue,     fmt(current.best_epoch, 0));
-        applyRangeColor(UI.lossValue, current.current_loss, 2.0, 4.0);
+        /* The bands are for token cross-entropy; a LeJEPA embedding-space loss has no such scale */
+        if (lejepa) UI.lossValue.classList.remove('val-good', 'val-warn', 'val-error');
+        else        applyRangeColor(UI.lossValue, current.current_loss, 2.0, 4.0);
         updateGauge('gauge-loss', current.current_loss, 0, 6);
 
         /* --- Validation Loss --- */
@@ -438,6 +553,16 @@
         setText(UI.bestValLossValue,       fmt(current.best_validation_loss));
         setText(UI.runningValLossValue,    fmt(current.running_validation_loss));
         applyRangeColor(UI.valLossValue, current.current_validation_loss, 2.5, 5.0);
+
+        /* --- LeJEPA: SIGReg loss and advanced diagnostics (per epoch) --- */
+        if (lejepa) {
+            var lj = lejepaDisplay(current, lejepaData);
+            setText(UI.sigregLossValue,    lj.sigregLoss);
+            setText(UI.cosineSimValue,     lj.cosineSim);
+            setText(UI.maskingRatioValue,  lj.maskingRatio);
+            setText(UI.sigregVarMeanValue, lj.varianceMean);
+            setText(UI.sigregVarStdValue,  lj.varianceStddev);
+        }
 
         /* --- Aux --- */
         setText(UI.lrValue,            fmtLR(current.current_learning_rate));
@@ -456,21 +581,12 @@
         setText(UI.valAccuracyValue, (valAcc !== undefined && valAcc !== null && valAcc >= 0) ? fmt(valAcc * 100, 1) + '%' : '—');
 
         /* --- Advanced Diagnostics (TD-013) --- */
-        setText(UI.gradVarianceValue, fmt(current.gradient_variance, 6));
+        var adv = advancedText(current, lejepa);
+        setText(UI.gradVarianceValue, adv.gradVariance);
         var ctr = current.compute_time_ratio;
         setText(UI.computeRatioValue, (ctr != null && !isNaN(ctr)) ? fmt(ctr * 100, 1) + '%' : '—');
-        /* TD-132: the two branches of this trailing ternary used to both return '—'
-           regardless of whether wur was really 0 or actually missing/NaN — so a
-           genuine weight_update_ratio of exactly 0.0 (the server's real initial
-           value before any optimizer step, see MetricsPushClient.cpp's
-           buf_weight_update_ratio_ default) was indistinguishable from "no data",
-           unlike every sibling metric here (e.g. computeRatioValue two lines up),
-           which correctly display a real zero. */
-        var wur = current.weight_update_ratio;
-        var wurStr = (wur != null && !isNaN(wur))
-            ? (wur !== 0 && wur < 0.0001 ? wur.toExponential(3) : fmt(wur, 6))
-            : '—';
-        setText(UI.weightUpdateValue, wurStr);
+        /* TD-132: a genuine weight_update_ratio of 0 is shown, not read as "no data" (advancedText) */
+        setText(UI.weightUpdateValue, adv.weightUpdate);
 
         /* --- Activation Saturation (TD-013) --- */
         var sat = current.activation_saturation_ratio;
@@ -586,29 +702,10 @@
         }
 
         /* --- Chart --- */
-        if (chart) {
-            var chartTl, chartVl, chartLabels;
-            if (Config.chartMode === 'samples' &&
-                    historyData && historyData.records && historyData.records.length > 0) {
-                var records = historyData.records;
-                chartTl = records.map(function(r) {
-                    return typeof r.loss === 'number' ? r.loss : null;
-                });
-                chartVl = records.map(function(r) {
-                    /* validation_loss is 0 when not yet computed for that sample */
-                    return (typeof r.validation_loss === 'number' && r.validation_loss > 0)
-                        ? r.validation_loss : null;
-                });
-                chartLabels = records.map(function(r) {
-                    return 'E' + r.epoch + ':' + r.sample;
-                });
-            } else if (epochData) {
-                chartTl     = epochData.epoch_losses             || [];
-                chartVl     = epochData.epoch_validation_losses  || [];
-                chartLabels = undefined;
-            }
-            if (chartTl) chart.update(chartTl, chartVl, chartLabels);
-        }
+        var series = chartSeries(Config.chartMode, epochData, historyData, lejepaData, lejepa);
+        if (chart && series) chart.update(series.train, series.val, series.labels);
+        setText(UI.legendTrain, '\u25CF ' + (series ? series.trainName : (lejepa ? 'Predictor' : 'Train')));
+        setText(UI.legendVal,   '\u25CF ' + (series ? series.valName   : (lejepa ? 'SIGReg' : 'Validation')));
 
         /* Footer */
         UI.lastUpdate.textContent = 'Last update: ' + nowString();
@@ -641,7 +738,14 @@
             ? fetchJSON(histPath)
             : Promise.resolve(null);
 
-        Promise.all([p1, p2, p3])
+        /* A LeJEPA session's SIGReg loss history and advanced diagnostics live on their own route */
+        var p4 = p1.then(function(current) {
+            if (!isLejepaSession(current, key)) return null;
+            return fetchJSON(base ? base + '/metrics/lejepa' : '/api/metrics/lejepa')
+                .catch(function() { return null; });
+        });
+
+        Promise.all([p1, p2, p3, p4])
             .then(function(results) {
                 var wasSlowPolling = State.retryCount >= State.maxRetry;
                 State.retryCount = 0;
@@ -660,7 +764,7 @@
                     updatePollLabel();
                 }
 
-                applyMetrics(results[0], results[1], results[2]);
+                applyMetrics(results[0], results[1], results[2], results[3]);
             })
             .catch(function(err) {
                 State.connected = false;
@@ -891,6 +995,7 @@
 
             var statusClass = s.is_training ? 'badge-active' : 'badge-done';
             var statusText  = s.is_training ? 'TRAINING' : 'IDLE';
+            var worldModel  = isLejepaSession(null, s.key);
             var epochStr    = s.total_epochs > 0 ? (s.current_epoch + ' / ' + s.total_epochs) : '—';
             var lossStr     = (s.current_loss   && s.current_loss   > 0) ? s.current_loss.toFixed(4)   : '—';
             var valStr      = (s.current_validation_loss && s.current_validation_loss > 0)
@@ -901,12 +1006,13 @@
                   '<span class="session-item-key">' + escapeHtml(s.key) + '</span>' +
                   '<div class="session-item-badges">' +
                     (s.key === activeKey ? '<span class="session-current-label">WATCHING</span>' : '') +
+                    (worldModel ? '<span class="badge badge-objective">WORLD MODEL</span>' : '') +
                     '<span class="badge ' + statusClass + '">' + statusText + '</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="session-item-stats">' +
                   '<span class="session-stat"><span class="session-stat-label">Epoch</span>' + epochStr + '</span>' +
-                  '<span class="session-stat"><span class="session-stat-label">Loss</span>'  + lossStr  + '</span>' +
+                  '<span class="session-stat"><span class="session-stat-label">' + (worldModel ? 'Pred' : 'Loss') + '</span>' + lossStr + '</span>' +
                   '<span class="session-stat"><span class="session-stat-label">Val</span>'   + valStr   + '</span>' +
                 '</div>';
 

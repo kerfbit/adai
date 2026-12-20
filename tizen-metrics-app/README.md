@@ -38,6 +38,14 @@ Connects to the ADAI `metrics_api_server` over your local network and displays l
 - **Remote-friendly**: full D-pad navigation, no mouse/keyboard needed
 - **Settings overlay**: configure API host, port, and poll interval via TV remote
 - **Auto-reconnect**: retries on connection loss with visual status indicator
+- **LeJEPA world-model sessions** (`incremental_trainer --objective=lejepa`, session key
+  `lejepa-<model>`): the dashboard switches layout. The loss card shows the predictor loss; SIGReg
+  loss (with predictor/target cosine similarity and masking ratio) replaces validation loss, SIGReg
+  projection variance replaces perplexity, and the generation-quality card is hidden, since such a
+  pass has no validation split and generates no text. Gradient variance and weight update ratio
+  show `—` (the pass sends placeholder zeros). The chart's epoch view plots predictor against
+  SIGReg loss. The session picker marks these sessions `WORLD MODEL`. SIGReg loss and the
+  diagnostics arrive once per epoch, so they show `—` until the first epoch ends.
 
 ## Prerequisites
 
@@ -165,6 +173,7 @@ Settings are persisted in `localStorage` across app restarts.
 | `GET /health`               | Initial connectivity check      |
 | `GET /api/metrics/current`  | All real-time metrics           |
 | `GET /api/session/epochs`   | Per-epoch loss history (chart)  |
+| `GET /api/sessions/{key}/metrics/lejepa` | LeJEPA sessions only: SIGReg loss, diagnostics and their per-epoch history |
 
 See [TRAINING_METRICS_API.md](../docs/TRAINING_METRICS_API.md) for full API reference.
 

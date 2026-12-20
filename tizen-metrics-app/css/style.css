@@ -870,3 +870,14 @@ html, body {
     border-top: 1px solid var(--border);
     justify-content: center;
 }
+
+/* ============================================================
+   Objective swap: a LeJEPA world-model session (body.objective-lejepa)
+   hides the chatbot-only cards (validation loss, perplexity, generation
+   quality) and shows its own. Hidden cards drop out of D-pad navigation
+   at the next nav.refresh().
+   ============================================================ */
+.lejepa-only { display: none; }
+.objective-lejepa .lejepa-only { display: block; }
+.objective-lejepa .chatbot-only { display: none; }
+.badge-objective { color: var(--accent-purple); border-color: var(--accent-purple); }

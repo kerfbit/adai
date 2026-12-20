@@ -1642,6 +1642,7 @@ if(NODE_EXECUTABLE)
         chart_test.js
         navigation_test.js
         app_test.js
+        app_dashboard_test.js
     )
         string(REPLACE "_test.js" "" _js_test_name "${_js_test}")
         add_test(NAME TizenJsTests_${_js_test_name}
