@@ -36,7 +36,8 @@ Connects to the ADAI `metrics_api_server` over your local network and displays l
 - **Epoch loss chart**: smooth bezier curves for training and validation loss history
 - **Session stats**: total samples trained, best epoch, elapsed/remaining time
 - **Remote-friendly**: full D-pad navigation, no mouse/keyboard needed
-- **Settings overlay**: configure API host, port, and poll interval via TV remote
+- **Settings overlay**: configure API host, port, poll interval and chart mode via TV remote. The poll interval is
+  **Auto** by default (it follows the trainer's throughput, between 0.2 and 5 s) or a fixed 1, 2, 5 or 10 s, which is kept
 - **Auto-reconnect**: retries on connection loss with visual status indicator
 - **LeJEPA world-model sessions** (`incremental_trainer --objective=lejepa`, session key
   `lejepa-<model>`): the dashboard switches layout. The loss card shows the predictor loss; SIGReg
@@ -161,7 +162,7 @@ Press **Blue** or navigate to the **⚙ Settings** card and press **OK**:
 
 - **API Host / IP** — IP address of the training machine
 - **API Port** — Port of `metrics_api_server` (default: 8081)
-- **Poll Interval** — How often to refresh: 1s / 2s / 5s / 10s
+- **Poll Interval** — How often to refresh: Auto (the default: follows the trainer's throughput) or a fixed 1s / 2s / 5s / 10s
 - **Chart Mode** — By Epoch or By Sample
 
 Settings are persisted in `localStorage` across app restarts.

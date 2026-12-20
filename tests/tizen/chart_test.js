@@ -71,13 +71,28 @@ test('LossChart: draw() plots points at the exact coordinates xFor()/yFor() comp
     );
 });
 
-test('LossChart: a series with only one valid point draws no line/area/points for it', () => {
+test('LossChart (TD-600): a series with one valid point draws that point, with no line', () => {
     const { chart, ctx } = makeChart({ width: 580, height: 200 });
     chart.update([5], []);
-    // drawSeries() returns early when validPoints.length < 2 — the single-point train series
-    // should contribute no arc/bezierCurveTo calls, even though grid/axis drawing still happens.
-    assert.equal(calls(ctx, 'arc').length, 0);
-    assert.equal(calls(ctx, 'bezierCurveTo').length, 0);
+    // One value: a zero range is taken as 1 for the 12% padding, so [4.88, 5.12] and the point sits
+    // mid-height (y = 20 + 132/2); numPoints is at least 2, so x is pad.left.
+    const expectedY = 20 + 132 / 2;
+    assert.equal(calls(ctx, 'arc').length, 1, 'one point marker');
+    assert.ok(hasCallNear(ctx, 'arc', 64, expectedY));
+    assert.equal(calls(ctx, 'bezierCurveTo').length, 0, 'no line through a single point');
+});
+
+test('LossChart (TD-600): a lone finite value among gaps is drawn too', () => {
+    const { chart, ctx } = makeChart({ width: 580, height: 200 });
+    chart.update([1, 2], [null, 0.5]);
+    // The train series draws two points and a line, the validation series its one point.
+    assert.equal(calls(ctx, 'arc').length, 3);
+});
+
+test('LossChart (TD-600): update() takes the empty-state text', () => {
+    const { chart, ctx } = makeChart();
+    chart.update([], [], undefined, 'No sample data yet');
+    assert.deepEqual(calls(ctx, 'fillText').map((c) => c.args[0]), ['No sample data yet']);
 });
 
 test('LossChart: non-finite values (NaN/Infinity) are filtered out of the plotted range', () => {

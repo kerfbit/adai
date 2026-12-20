@@ -6,9 +6,9 @@ are in [TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md).
 ## Overview
 
 **Last Updated:** December 20, 2026
-**Active Items:** 87 (7 high, 18 medium, 62 low)
+**Active Items:** 83 (7 high, 18 medium, 58 low)
 **Future Enhancements:** 16 open (19 listed: 1 withdrawn, 1 done, 1 moot)
-**Resolved Items:** 514 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
+**Resolved Items:** 518 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
 **Deferred Decisions:** 3
 
 **How items move (November 14, 2026).** An item stays here while any of its action items is open, a fix that has landed in code
@@ -17,23 +17,24 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 2026, 253 items whose fixes had landed with nothing left to do moved there, together with the dated notes in this overview about
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
-**Where things stand.** Of the 87 open items:
+**Where things stand.** Of the 83 open items:
 - **21 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
   retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); and 5 on Android
   releases and devices, a deployment cutover and a walk-through against a live server.
-- **66 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+- **62 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
 
-**December 20, 2026:** Filed [TD-598](#td-598-tizen-dashboard-overrides-and-then-saves-over-the-chosen-poll-interval) to
-[TD-601](#td-601-cancelling-settings-from-the-session-picker-leaves-the-tizen-dashboard-on-no-session) (all LOW), found tracing the
-Tizen TV dashboard for its new reference doc, [TizenMetricsApp.md](../reference/source/TizenMetricsApp.md): the poll interval chosen
-in Settings is overridden and then saved over, polls overlap and can show older results over newer ones, the loss chart draws
-nothing for a single point, and cancelling Settings from the session picker leaves the dashboard on no session.
+**December 20, 2026:** Filed and closed [TD-598](../archive/TECHNICAL_DEBT_RESOLVED.md#td-598-tizen-dashboard-overrides-and-then-saves-over-the-chosen-poll-interval)
+to [TD-601](../archive/TECHNICAL_DEBT_RESOLVED.md#td-601-cancelling-settings-from-the-session-picker-leaves-the-tizen-dashboard-on-no-session)
+(all LOW), found tracing the Tizen TV dashboard for its new reference doc, [TizenMetricsApp.md](../reference/source/TizenMetricsApp.md).
+The dashboard now has an **Auto** poll interval and keeps a fixed choice (TD-598), polls one at a time and drops answers for a
+session no longer watched (TD-599), draws a lone chart point (TD-600), and returns to the session picker when Settings closes with no
+session (TD-601). Not checked on a TV.
 
 **December 14, 2026:** Closed [TD-596](../archive/TECHNICAL_DEBT_RESOLVED.md#td-596-the-gpu-memory-pool-grows-until-it-fills-the-budget)
 (MEDIUM): ai-machine's world-model trainer logged the same GPU memory after its first two epochs, 4,262 MB in use (peak 5,967 MB)
@@ -270,7 +271,7 @@ verified TD-387 at the cache level and TD-389's SYCL findings; both were amended
 
 ## Recommended Execution Order
 
-Rewritten November 14, 2026 for the open items (87 since TD-598 to TD-601 and TD-591 to TD-597 were filed and TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
+Rewritten November 14, 2026 for the open items (83 since TD-591 to TD-601 were filed and TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
 appear twice, where a run and code work are split. The earlier order, a log of the training-fix, data-delivery, trainer-speed, model-features, metrics and generation runs and of the
 per-file tiers, is in the archive's [archived execution-order notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-execution-order-notes).
 Re-derive this order when items move rather than trusting it blindly.
@@ -374,8 +375,6 @@ as TD-426 and TD-467 were:
 
 - [TD-558](#td-558-android-ops-dashboard-doesnt-show-per-sample-quality-reports) (LOW): per-sample quality reports in the Android ops dashboard.
 - [TD-559](#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) (LOW): the same on the Tizen TV dashboard.
-- Tizen TV dashboard polling and chart: [TD-599](#td-599-tizen-dashboard-polls-overlap-pile-up-and-can-show-older-results-over-newer-ones) (LOW, overlapping polls), [TD-598](#td-598-tizen-dashboard-overrides-and-then-saves-over-the-chosen-poll-interval) (LOW, the poll interval),
-  [TD-601](#td-601-cancelling-settings-from-the-session-picker-leaves-the-tizen-dashboard-on-no-session) (LOW, no session after Cancel) and [TD-600](#td-600-tizen-loss-chart-draws-nothing-for-a-single-point) (LOW, a one-point chart); one change, before TD-559.
 
 ### 10. Owner decisions, deferred features and process
 
@@ -478,10 +477,6 @@ as TD-426 and TD-467 were:
   - [TD-593: One Failed Download Fails the Whole Training Pass](#td-593-one-failed-download-fails-the-whole-training-pass)
   - [TD-594: A Download That Outlasts Its FTP Token Can't Be Retried](#td-594-a-download-that-outlasts-its-ftp-token-cant-be-retried)
   - [TD-597: A GPU Build Can't Train a Chatbot Without a GPU](#td-597-a-gpu-build-cant-train-a-chatbot-without-a-gpu)
-  - [TD-598: Tizen Dashboard Overrides and Then Saves Over the Chosen Poll Interval](#td-598-tizen-dashboard-overrides-and-then-saves-over-the-chosen-poll-interval)
-  - [TD-599: Tizen Dashboard Polls Overlap, Pile Up and Can Show Older Results Over Newer Ones](#td-599-tizen-dashboard-polls-overlap-pile-up-and-can-show-older-results-over-newer-ones)
-  - [TD-600: Tizen Loss Chart Draws Nothing for a Single Point](#td-600-tizen-loss-chart-draws-nothing-for-a-single-point)
-  - [TD-601: Cancelling Settings From the Session Picker Leaves the Tizen Dashboard on No Session](#td-601-cancelling-settings-from-the-session-picker-leaves-the-tizen-dashboard-on-no-session)
 - [Resolved Items](#resolved-items) (218 items — see [archive](../archive/TECHNICAL_DEBT_RESOLVED.md); re-derive from the Overview's own Resolved Items count above rather than trusting this number blindly — it has drifted stale before)
 - [Future Improvements](#future-improvements)
   - [Performance Optimizations](#performance-optimizations)
@@ -4880,140 +4875,6 @@ Related: TD-468 (archived), TD-547.
 
 ---
 
-### TD-598: Tizen Dashboard Overrides and Then Saves Over the Chosen Poll Interval
-
-| Priority | Status | Component | Created | Effort Estimate |
-|----------|--------|-----------|---------|------------------|
-| LOW | Open | Tizen / Metrics dashboard | December 20, 2026 | 1-2 hours |
-
-Description:
-Found December 20, 2026, tracing the app for [TizenMetricsApp.md](../reference/source/TizenMetricsApp.md). `applyMetrics()` calls
-`adaptPollInterval(samples_per_second)` on every poll, which sets `Config.pollInterval` to `1000 / sps` ms (clamped to 200–5000 ms)
-whenever that differs from the current interval by more than 10%. So while a trainer reports throughput, the interval picked in
-Settings (1, 2, 5 or 10 s) is ignored. Worse, `openSettings()` highlights only the button equal to `Config.pollInterval`, so with an
-adapted interval none is highlighted, and `saveSettings()`, finding no selected button, keeps `Config.pollInterval` and writes it to
-`localStorage` as `adai_poll`. Saving Settings for any other reason (a new host) then stores, say, 437 ms as the user's choice, which
-is also what the slow-retry recovery restores.
-
-Action Items:
-
-- [ ] Keep the user's choice apart from the interval in use (e.g. `Config.userPollInterval`, the only value written to `adai_poll`),
-      and add an `Auto` interval button that enables `adaptPollInterval()`; with a fixed interval chosen, don't adapt.
-- [ ] Highlight the user's choice in `openSettings()`, not the interval in use.
-- [ ] Test (`tests/tizen/app_dashboard_test.js`): a poll reporting `samples_per_second` with a fixed interval chosen leaves the
-      interval alone; saving Settings after adapting stores the chosen interval, not the adapted one.
-- [ ] Update `TizenMetricsApp.md` §3 and §7, and `tizen-metrics-app/README.md`.
-
-Location in code: `tizen-metrics-app/js/app.js` (`adaptPollInterval()`, `openSettings()`, `saveSettings()`, `poll()`'s slow-retry
-recovery).
-
-Files to Modify:
-
-- `tizen-metrics-app/js/app.js`, `tizen-metrics-app/index.html` (the `Auto` button)
-- `tests/tizen/app_dashboard_test.js`
-
-Related: TD-599, TD-559.
-
----
-
-### TD-599: Tizen Dashboard Polls Overlap, Pile Up and Can Show Older Results Over Newer Ones
-
-| Priority | Status | Component | Created | Effort Estimate |
-|----------|--------|-----------|---------|------------------|
-| LOW | Open | Tizen / Metrics dashboard | December 20, 2026 | 1-2 hours |
-
-Description:
-Found December 20, 2026, tracing the app. `poll()` runs from `setInterval()` and doesn't check whether the previous poll has finished,
-and each poll starts two to four requests. `fetchJSON()`'s 5 s timeout rejects its promise but doesn't abort the `fetch`, which goes
-on running. At the shortest interval `adaptPollInterval()` sets (200 ms, TD-598) and a slow or stalled server, up to 25 polls can be
-in flight at once, all still holding connections after their timeouts. Since every poll that succeeds calls `applyMetrics()`, a
-slow older poll that answers after a newer one puts older values back on the screen.
-
-Action Items:
-
-- [ ] Schedule the next poll when the current one settles (a `setTimeout` chain instead of `setInterval`), or skip a tick while a poll
-      is in flight.
-- [ ] Number each poll and ignore results older than the latest applied (needed anyway for Green's immediate poll).
-- [ ] Abort the request on timeout with `AbortController` where the TV's WebKit has it (check Tizen 3.0's), keeping the reject as the
-      fallback.
-- [ ] Test (`tests/tizen/app_dashboard_test.js`, with a stub `fetch` that holds its answer): no second poll starts while one is in
-      flight, and a late answer from an older poll doesn't overwrite a newer one.
-- [ ] Update `TizenMetricsApp.md` §3 and §7.
-
-Location in code: `tizen-metrics-app/js/app.js` (`poll()`, `startPolling()`, `fetchJSON()`, `adaptPollInterval()`).
-
-Files to Modify:
-
-- `tizen-metrics-app/js/app.js`
-- `tests/tizen/app_dashboard_test.js`
-
-Related: TD-598.
-
----
-
-### TD-600: Tizen Loss Chart Draws Nothing for a Single Point
-
-| Priority | Status | Component | Created | Effort Estimate |
-|----------|--------|-----------|---------|------------------|
-| LOW | Open | Tizen / Metrics dashboard | December 20, 2026 | 1 hour |
-
-Description:
-Found December 20, 2026, tracing the app. `LossChart.draw()`'s `drawSeries()` returns when a series has fewer than two finite points,
-so after a session's first epoch the epochs view shows its axes and grid, scaled to that one value, with no point on them; the same
-happens to a series whose values are all gaps but one (e.g. LeJEPA's SIGReg loss after one epoch). With no finite value at all the
-chart says `No epoch data yet`, also in samples mode, where it is samples that are missing.
-
-Action Items:
-
-- [ ] Draw a lone point as its marker (no line or fill) in `drawSeries()`.
-- [ ] Let `update()` take the empty-state text, so samples mode says `No sample data yet`.
-- [ ] Test (`tests/tizen/chart_test.js`): a one-point series draws one `arc`; the empty text follows the mode.
-- [ ] `chart.js` is `stable` 1.0.0: bump its version, and update `TizenMetricsApp.md` §5 and §7.
-
-Location in code: `tizen-metrics-app/js/chart.js` (`draw()`, `drawSeries()`, `_drawEmpty()`), `tizen-metrics-app/js/app.js`
-(`applyMetrics()`'s chart update).
-
-Files to Modify:
-
-- `tizen-metrics-app/js/chart.js`, `tizen-metrics-app/js/app.js`
-- `tests/tizen/chart_test.js`
-
-Related: TD-049 (archived: the chart tests).
-
----
-
-### TD-601: Cancelling Settings From the Session Picker Leaves the Tizen Dashboard on No Session
-
-| Priority | Status | Component | Created | Effort Estimate |
-|----------|--------|-----------|---------|------------------|
-| LOW | Open | Tizen / Metrics dashboard | December 20, 2026 | 1 hour |
-
-Description:
-Found December 20, 2026, tracing the app. Blue in the session picker closes the picker and opens Settings, so a wrong server address
-can be fixed. Save then reopens the picker when no session is selected, but Cancel only closes Settings, leaving the dashboard on
-screen with no session selected and nothing polling. Green there calls `poll()`, whose no-key branch reads the deprecated
-pre-session routes (`/api/metrics/current`, `/api/session/epochs`, `/api/metrics/lejepa`), which `metrics_api_server` answers from
-its `0-default` session, under a badge reading `SESSION —`. That branch is reachable only this way.
-
-Action Items:
-
-- [ ] When Settings closes (Cancel or Back) with no session selected, reopen the picker, as Save does.
-- [ ] Remove `poll()`'s no-key branch, so the app reads only session-scoped routes.
-- [ ] Test (`tests/tizen/app_dashboard_test.js`): with no stored key, Blue then Cancel returns to the picker, and no request goes to
-      a pre-session route.
-- [ ] Update `TizenMetricsApp.md` §2, §3 and §7.
-
-Location in code: `tizen-metrics-app/js/app.js` (`closeSettings()`, `initNavigation()`'s Blue/Back/Green handlers, `poll()`).
-
-Files to Modify:
-
-- `tizen-metrics-app/js/app.js`
-- `tests/tizen/app_dashboard_test.js`
-
-Related: TD-598, TD-599.
-
----
-
 ## Resolved Items
 
 481 items resolved (256 of them moved there on November 14, 2026). See [archive/TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md)
@@ -5542,22 +5403,21 @@ When resolving a debt item:
 
 ### By Priority
 
-Recomputed December 20, 2026 from the 87 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
+Recomputed December 20, 2026 from the 83 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
 that list when an item moves or a new one is filed.
 
 |Priority|Count|Percentage|
 |----------|-------|------------|
 |High|7|8%|
-|Medium|18|21%|
-|Low|62|71%|
+|Medium|18|22%|
+|Low|58|70%|
 
-**Total Active Items:** 87
+**Total Active Items:** 83
 
 ### By Component
 
 |Component|Count|
 |----------------------|-------|
-|Tizen / Metrics dashboard|5|
 |Data / FtpDataServer|3|
 |GPU / Kernels|3|
 |Attention / CrossAttention|2|
@@ -5607,6 +5467,7 @@ that list when an item moves or a new one is filed.
 |Platform / PortableTime|1|
 |RAG / DocumentStore|1|
 |RLHF / RewardModel|1|
+|Tizen / Metrics dashboard|1|
 |Tooling / File status standard|1|
 |Tooling / Toolchain|1|
 |Training / ChatbotTrainer|1|
@@ -5621,7 +5482,7 @@ that list when an item moves or a new one is filed.
 |Transformer / LLMEncoder|1|
 |World Model / SIGReg|1|
 
-**Total Estimated Effort (Active Items):** 237-407 hours as estimated (recomputed December 20, 2026; where an estimate adds
+**Total Estimated Effort (Active Items):** 232-399 hours as estimated (recomputed December 20, 2026; where an estimate adds
 retraining or other work, only its hours). Not counted, having no estimate in hours: TD-014 and
 TD-039 (none given), TD-171 and TD-563 (large: an architecture project and the retraining), TD-554 (1-2 days) and TD-573 (2-4 days,
 plus devices and a release).

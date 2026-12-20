@@ -395,3 +395,26 @@ test('index.html: the LeJEPA cards and relabelled elements exist, marked for the
     assert.ok(/\.objective-lejepa\s+\.chatbot-only\s*\{[^}]*display:\s*none/.test(css),
               'chatbot-only hidden in a LeJEPA session');
 });
+
+// TD-598: the stored poll setting. 0 = Auto (follow the throughput); a fixed interval is one of the
+// Settings buttons; anything else (unset, or a value the old bug saved, TD-598) reads as Auto.
+test('parsePollSetting (TD-598): the Settings buttons are fixed intervals, anything else is Auto', () => {
+    const { parsePollSetting } = extractFunctions(APP_JS, ['parsePollSetting']);
+    assert.equal(parsePollSetting('1000'), 1000);
+    assert.equal(parsePollSetting('2000'), 2000);
+    assert.equal(parsePollSetting('5000'), 5000);
+    assert.equal(parsePollSetting('10000'), 10000);
+    assert.equal(parsePollSetting('0'), 0);
+    assert.equal(parsePollSetting(null), 0, 'unset: Auto');
+    assert.equal(parsePollSetting('437'), 0, 'an adapted value the old bug saved: Auto');
+    assert.equal(parsePollSetting('banana'), 0);
+});
+
+test('chartSeries (TD-600): the empty-state text follows the chart mode', () => {
+    const { chartSeries } = extractFunctions(APP_JS, LEJEPA_HELPERS);
+    assert.equal(chartSeries('samples', { epoch_losses: [] }, { records: [] }, null, false).emptyText,
+                 'No sample data yet');
+    assert.equal(chartSeries('epochs', { epoch_losses: [] }, null, null, false).emptyText, 'No epoch data yet');
+    assert.equal(chartSeries('epochs', null, null, { epoch_predictor_losses: [0.5], epoch_sigreg_losses: [0.1] }, true)
+        .emptyText, 'No epoch data yet');
+});

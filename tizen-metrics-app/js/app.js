@@ -6,8 +6,8 @@
    API docs: /docs/TRAINING_METRICS_API.md
    ============================================================ */
 
-// @adai-status: beta        (capped by TD-559; tests/tizen covers its helpers and the dashboard update for chatbot and LeJEPA sessions, not polling retries or the settings UI — see TECHNICAL_DEBT.md)
-// @adai-version: 0.10.0
+// @adai-status: beta        (capped by TD-559; tests/tizen covers its helpers, the dashboard update, polling and Settings, not the picker's rendering or the retry paths — see TECHNICAL_DEBT.md)
+// @adai-version: 0.11.0
 // @adai-reviewed: 2026-12-20
 
 (function(window) {
@@ -19,16 +19,23 @@
     var Config = {
         host:         localStorage.getItem('adai_host')     || '192.168.1.16',
         port:         localStorage.getItem('adai_port')     || '8081',
-        pollInterval: parseInt(localStorage.getItem('adai_poll') || '2000', 10),
+        /* TD-598: the interval chosen in Settings, 0 = Auto (follow the throughput); only this is
+           stored. pollInterval is the interval in use: the fixed choice, or Auto's adapted one. */
+        pollSetting:  parsePollSetting(localStorage.getItem('adai_poll')),
+        pollInterval: 0,
         chartMode:    localStorage.getItem('adai_chart')    || 'epochs',
     };
+
+    Config.pollInterval = Config.pollSetting || 2000;
 
     var State = {
         connected:        false,
         training:         false,
         settingsOpen:     false,
         pickerOpen:       false,
-        pollTimer:        null,
+        pollTimer:        null,   /* the next poll's setTimeout (TD-599: one poll at a time) */
+        pollInFlight:     false,
+        pollGen:          0,      /* bumped by stopPolling(): answers from an older generation are dropped */
         pickerPollTimer:  null,
         retryCount:       0,
         maxRetry:         10,   // after this many failures, slow-poll at 5 s but keep trying
@@ -180,6 +187,14 @@
         return parts.length ? parts.join(' ') : '—';
     }
 
+    /* TD-598: the stored poll setting. 0 = Auto; a fixed interval is one of the Settings buttons.
+       Anything else, unset or a value the old code saved after adapting (it stored the adapted
+       interval as the user's choice), reads as Auto. */
+    function parsePollSetting(stored) {
+        var v = parseInt(stored, 10);
+        return [1000, 2000, 5000, 10000].indexOf(v) !== -1 ? v : 0;
+    }
+
     /* LeJEPA world-model sessions (--objective=lejepa, LeJEPATrainingPass.cpp). Such a pass pushes
        under the stable key "lejepa-<model>" and reports predictor_loss as its loss; it has no
        validation split (validation_loss 0, so the server's perplexity is exp(predictor_loss),
@@ -229,6 +244,8 @@
     function chartSeries(mode, epochData, historyData, lejepaData, lejepa) {
         var trainName = lejepa ? 'Predictor' : 'Train';
         var valName   = lejepa ? 'SIGReg'    : 'Validation';
+        /* TD-600: what the chart says with nothing to plot follows the mode asked for */
+        var emptyText = mode === 'samples' ? 'No sample data yet' : 'No epoch data yet';
         if (mode === 'samples' && historyData && historyData.records && historyData.records.length > 0) {
             var records = historyData.records;
             return {
@@ -241,6 +258,7 @@
                 labels: records.map(function(r) { return 'E' + r.epoch + ':' + r.sample; }),
                 trainName: trainName,
                 valName: valName,
+                emptyText: emptyText,
             };
         }
         if (lejepa && lejepaData && lejepaData.epoch_predictor_losses &&
@@ -255,6 +273,7 @@
                 labels: undefined,
                 trainName: trainName,
                 valName: valName,
+                emptyText: emptyText,
             };
         }
         if (epochData) {
@@ -264,6 +283,7 @@
                 labels: undefined,
                 trainName: trainName,
                 valName: valName,
+                emptyText: emptyText,
             };
         }
         return null;
@@ -476,12 +496,19 @@
         timeout = timeout || 5000;
         var url = apiBase() + endpoint;
 
+        /* TD-599: abort the request on timeout where the runtime has AbortController, so a
+           stalled request doesn't keep its connection; the reject alone is the fallback. */
+        var controller = (typeof AbortController === 'function') ? new AbortController() : null;
+        var init = { mode: 'cors', cache: 'no-cache' };
+        if (controller) init.signal = controller.signal;
+
         return new Promise(function(resolve, reject) {
             var abortTimer = setTimeout(function() {
+                if (controller) controller.abort();
                 reject(new Error('Timeout: ' + url));
             }, timeout);
 
-            fetch(url, { mode: 'cors', cache: 'no-cache' })
+            fetch(url, init)
                 .then(function(r) {
                     clearTimeout(abortTimer);
                     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -703,7 +730,7 @@
 
         /* --- Chart --- */
         var series = chartSeries(Config.chartMode, epochData, historyData, lejepaData, lejepa);
-        if (chart && series) chart.update(series.train, series.val, series.labels);
+        if (chart && series) chart.update(series.train, series.val, series.labels, series.emptyText);
         setText(UI.legendTrain, '\u25CF ' + (series ? series.trainName : (lejepa ? 'Predictor' : 'Train')));
         setText(UI.legendVal,   '\u25CF ' + (series ? series.valName   : (lejepa ? 'SIGReg' : 'Validation')));
 
@@ -723,32 +750,34 @@
     /* -------------------------------------------------------
        Polling
     ------------------------------------------------------- */
+    /* TD-599: polls run one at a time. The next one is scheduled when the current one settles
+       (scheduleNextPoll()), a poll asked for while one is in flight (Green) is skipped, and
+       stopPolling() bumps State.pollGen so an answer for a session no longer watched is dropped.
+       TD-601: only session-scoped routes are read; with no session there is nothing to poll. */
     function poll() {
-        var key  = State.activeSessionKey;
-        var base = key ? '/api/sessions/' + key : null;
-        var p1 = base
-            ? fetchJSON(base + '/metrics/current')
-            : fetchJSON('/api/metrics/current');
-        var p2 = base
-            ? fetchJSON(base + '/epochs').catch(function() { return null; })
-            : fetchJSON('/api/session/epochs');
+        var key = State.activeSessionKey;
+        if (!key || State.pollInFlight) return;
+        State.pollInFlight = true;
+        var gen  = State.pollGen;
+        var base = '/api/sessions/' + key;
+
+        var p1 = fetchJSON(base + '/metrics/current');
+        var p2 = fetchJSON(base + '/epochs').catch(function() { return null; });
         /* Only fetch per-sample history when the chart is in samples mode */
-        var histPath = base ? (base + '/metrics/history?max_records=200') : '/api/metrics/history?max_records=200';
         var p3 = Config.chartMode === 'samples'
-            ? fetchJSON(histPath)
+            ? fetchJSON(base + '/metrics/history?max_records=200')
             : Promise.resolve(null);
 
         /* A LeJEPA session's SIGReg loss history and advanced diagnostics live on their own route */
         var p4 = p1.then(function(current) {
             if (!isLejepaSession(current, key)) return null;
-            return fetchJSON(base ? base + '/metrics/lejepa' : '/api/metrics/lejepa')
-                .catch(function() { return null; });
+            return fetchJSON(base + '/metrics/lejepa').catch(function() { return null; });
         });
 
         Promise.all([p1, p2, p3, p4])
             .then(function(results) {
-                var wasSlowPolling = State.retryCount >= State.maxRetry;
-                State.retryCount = 0;
+                if (gen !== State.pollGen) return;
+                State.retryCount = 0;   /* also ends the slow-retry delay (nextPollDelay()) */
                 State.connected  = true;
                 setConnected('connected', 'Connected');
 
@@ -756,21 +785,14 @@
                     UI.loadingOverlay.classList.add('hidden');
                 }
 
-                // Restore normal poll interval if we were in slow-retry mode
-                if (wasSlowPolling) {
-                    stopPolling();
-                    Config.pollInterval = parseInt(localStorage.getItem('adai_poll') || '2000', 10);
-                    State.pollTimer = setInterval(poll, Config.pollInterval);
-                    updatePollLabel();
-                }
-
                 applyMetrics(results[0], results[1], results[2], results[3]);
             })
             .catch(function(err) {
+                if (gen !== State.pollGen) return;
                 State.connected = false;
 
                 /* Session evicted on server — re-open picker */
-                if (State.activeSessionKey && err.message && err.message.indexOf('HTTP 404') !== -1) {
+                if (err.message && err.message.indexOf('HTTP 404') !== -1) {
                     setConnected('disconnected', 'Session lost');
                     openPicker();
                     return;
@@ -782,54 +804,69 @@
                     // Fast-retry phase: show countdown
                     setConnected('connecting', 'Reconnecting (' + State.retryCount + ')');
                 } else {
-                    // Slow-retry phase: keep polling at 5 s, display offline + attempt count
+                    // Slow-retry phase: keep polling at 5 s at most, display offline + attempt count
                     setConnected('disconnected', 'Offline — retrying (' + State.retryCount + ')');
-                    // Slow down to 5 s if we haven't already
-                    if (Config.pollInterval < 5000) {
-                        stopPolling();
-                        Config.pollInterval = 5000;
-                        State.pollTimer = setInterval(poll, Config.pollInterval);
-                        updatePollLabel();
-                    }
                 }
                 // Last-known data remains on screen — do NOT call applyMetrics here.
 
                 console.warn('[ADAI] Poll error:', err.message);
+            })
+            .then(function() {
+                if (gen !== State.pollGen) return;
+                State.pollInFlight = false;
+                scheduleNextPoll();
             });
     }
 
-    /* Adapt poll interval to match data production rate (1000 / sps ms).
-       Clamped to [200 ms, 5000 ms]. Only restarts timer when the new interval
-       differs from the current one by more than 10 %. */
+    /* The delay before the next poll: the interval in use, or at least 5 s once maxRetry polls in a
+       row have failed (until one succeeds). */
+    function nextPollDelay() {
+        return State.retryCount >= State.maxRetry
+            ? Math.max(5000, Config.pollInterval)
+            : Config.pollInterval;
+    }
+
+    function scheduleNextPoll() {
+        if (State.pollTimer) clearTimeout(State.pollTimer);
+        State.pollTimer = setTimeout(function() {
+            State.pollTimer = null;
+            poll();
+        }, nextPollDelay());
+        updatePollLabel();
+    }
+
+    /* Auto only (TD-598): follow the data production rate, 1000 / sps ms clamped to [200 ms,
+       5000 ms], when that differs from the interval in use by more than 10 %. The next poll is
+       scheduled with it. A fixed interval chosen in Settings is kept. */
     function adaptPollInterval(sps) {
+        if (Config.pollSetting !== 0) return;
         if (!sps || sps <= 0 || isNaN(sps)) return;
         var newInterval = Math.max(200, Math.min(5000, Math.round(1000 / sps)));
         if (Math.abs(newInterval - Config.pollInterval) / Config.pollInterval > 0.10) {
             Config.pollInterval = newInterval;
-            stopPolling();
-            State.pollTimer = setInterval(poll, Config.pollInterval);
-            updatePollLabel();
         }
     }
 
     function updatePollLabel() {
-        var sps = Config.pollInterval > 0 ? (1000 / Config.pollInterval).toFixed(2) : '—';
+        var delay = nextPollDelay();
         UI.pollIntervalLabel.textContent =
-            'Polling: ' + (Config.pollInterval / 1000).toFixed(2) + 's  (' + sps + ' polls/s)';
+            'Polling: ' + (delay / 1000).toFixed(2) + 's  (' + (1000 / delay).toFixed(2) + ' polls/s' +
+            (Config.pollSetting === 0 ? ', auto' : '') + ')';
     }
 
     function startPolling() {
         stopPolling();
-        poll(); /* immediate first poll */
-        State.pollTimer = setInterval(poll, Config.pollInterval);
+        poll(); /* immediate first poll; the next is scheduled when it settles */
         updatePollLabel();
     }
 
     function stopPolling() {
         if (State.pollTimer) {
-            clearInterval(State.pollTimer);
+            clearTimeout(State.pollTimer);
             State.pollTimer = null;
         }
+        State.pollGen++;
+        State.pollInFlight = false;
     }
 
     function stopPickerPoll() {
@@ -854,7 +891,7 @@
         /* Highlight current interval */
         document.querySelectorAll('.settings-btn[data-interval]').forEach(function(btn) {
             var iv = parseInt(btn.getAttribute('data-interval'), 10);
-            btn.classList.toggle('selected', iv === Config.pollInterval);
+            btn.classList.toggle('selected', iv === Config.pollSetting);   /* the choice, not the interval in use */
         });
 
         /* Highlight current chart mode */
@@ -866,11 +903,18 @@
         nav.focusById('api-host-input');
     }
 
-    function closeSettings() {
+    function hideSettings() {
         State.settingsOpen = false;
         UI.settingsOverlay.classList.add('hidden');
         nav.refresh();
         nav.focusById('card-settings');
+    }
+
+    /* Cancel or Back. TD-601: with no session selected (Settings opened from the picker with Blue)
+       go back to the picker, as Save does, rather than to a dashboard with nothing to show. */
+    function closeSettings() {
+        hideSettings();
+        if (!State.activeSessionKey) openPicker();
     }
 
     function saveSettings() {
@@ -879,7 +923,13 @@
 
         /* Read selected interval */
         var selInterval = document.querySelector('.settings-btn.selected[data-interval]');
-        if (selInterval) Config.pollInterval = parseInt(selInterval.getAttribute('data-interval'), 10);
+        if (selInterval) {
+            var wasAuto = Config.pollSetting === 0;
+            Config.pollSetting = parsePollSetting(selInterval.getAttribute('data-interval'));
+            /* A fixed choice is used as is; switching to Auto starts from 2 s, staying on it keeps
+               the interval it has adapted to. */
+            Config.pollInterval = Config.pollSetting || (wasAuto ? Config.pollInterval : 2000);
+        }
 
         /* Read selected chart mode */
         var selChart = document.querySelector('.settings-btn.selected[data-chart]');
@@ -887,10 +937,10 @@
 
         localStorage.setItem('adai_host',  Config.host);
         localStorage.setItem('adai_port',  Config.port);
-        localStorage.setItem('adai_poll',  String(Config.pollInterval));
+        localStorage.setItem('adai_poll',  String(Config.pollSetting));
         localStorage.setItem('adai_chart', Config.chartMode);
 
-        closeSettings();
+        hideSettings();
 
         /* Reconnect — if no session is selected, go back to the picker so it
            fetches the session list from the (possibly new) host. */

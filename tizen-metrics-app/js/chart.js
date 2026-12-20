@@ -4,8 +4,8 @@
    ============================================================ */
 
 // @adai-status: stable
-// @adai-version: 1.0.0
-// @adai-reviewed: 2026-09-12
+// @adai-version: 1.1.0
+// @adai-reviewed: 2026-12-20
 
 (function(window) {
     'use strict';
@@ -63,11 +63,14 @@
      * @param {number[]} valLosses
      * @param {string[]} [xLabels] Optional per-point x-axis labels (1-based, same
      *   length as the longer series). When omitted the chart labels epochs as E1, E2…
+     * @param {string} [emptyText] What to say with nothing to plot (TD-600); default
+     *   "No epoch data yet".
      */
-    LossChart.prototype.update = function(trainLosses, valLosses, xLabels) {
+    LossChart.prototype.update = function(trainLosses, valLosses, xLabels, emptyText) {
         this.trainLosses = trainLosses || [];
         this.valLosses   = valLosses   || [];
         this.xLabels     = xLabels     || null;
+        this.emptyText   = emptyText   || null;
         this.draw();
     };
 
@@ -167,13 +170,16 @@
                     validPoints.push({ x: xFor(p), y: yFor(losses[p]) });
                 }
             }
-            if (validPoints.length < 2) return;
+            if (validPoints.length === 0) return;
 
-            /* Filled area */
-            ctx.beginPath();
-            ctx.moveTo(validPoints[0].x, pad.top + plotH);
-            for (var fp = 0; fp < validPoints.length; fp++) {
-                ctx.lineTo(validPoints[fp].x, validPoints[fp].y);
+            /* TD-600: a lone point (the first epoch, or one value among gaps) gets its marker
+               alone; an area and a line need two. */
+            if (validPoints.length >= 2) {
+                /* Filled area */
+                ctx.beginPath();
+                ctx.moveTo(validPoints[0].x, pad.top + plotH);
+                for (var fp = 0; fp < validPoints.length; fp++) {
+                    ctx.lineTo(validPoints[fp].x, validPoints[fp].y);
             }
             ctx.lineTo(validPoints[validPoints.length - 1].x, pad.top + plotH);
             ctx.closePath();
@@ -194,6 +200,7 @@
             ctx.strokeStyle = lineColor;
             ctx.lineWidth   = 2.5;
             ctx.stroke();
+            }
 
             /* Points */
             for (var pp = 0; pp < validPoints.length; pp++) {
@@ -214,7 +221,7 @@
         ctx.font         = '24px sans-serif';
         ctx.textAlign    = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('No epoch data yet', w / 2, h / 2);
+        ctx.fillText(this.emptyText || 'No epoch data yet', w / 2, h / 2);
     };
 
     window.LossChart = LossChart;

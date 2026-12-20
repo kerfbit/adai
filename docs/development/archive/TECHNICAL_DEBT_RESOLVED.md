@@ -1,10 +1,163 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (514 on December 14, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (518 on December 20, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
 ## Resolved Items
+
+### TD-601: Cancelling Settings From the Session Picker Leaves the Tizen Dashboard on No Session
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 20, 2026 | Tizen / Metrics dashboard | Code fix (LOW, created December 20, 2026) |
+
+Description:
+Found December 20, 2026, tracing the app. Blue in the session picker closes the picker and opens Settings, so a wrong server address
+can be fixed. Save then reopens the picker when no session is selected, but Cancel only closes Settings, leaving the dashboard on
+screen with no session selected and nothing polling. Green there calls `poll()`, whose no-key branch reads the deprecated
+pre-session routes (`/api/metrics/current`, `/api/session/epochs`, `/api/metrics/lejepa`), which `metrics_api_server` answers from
+its `0-default` session, under a badge reading `SESSION —`. That branch is reachable only this way.
+
+Action Items:
+
+- [x] When Settings closes (Cancel or Back) with no session selected, reopen the picker, as Save does. (`closeSettings()` (Cancel,
+      Back) reopens the picker when no session is selected; Save uses `hideSettings()` and opens the picker itself, once.)
+- [x] Remove `poll()`'s no-key branch, so the app reads only session-scoped routes. (Removed: with no session `poll()` does nothing,
+      and every request is `/api/sessions/{key}/…`.)
+- [x] Test (`tests/tizen/app_dashboard_test.js`): with no stored key, Blue then Cancel returns to the picker, and no request goes to a
+      pre-session route. (`app_dashboard_test.js`: Blue then Cancel, and Blue then Back, return to the picker; no request reaches a
+      pre-session route; Save with no session fetches the session list once.)
+- [x] Update `TizenMetricsApp.md` §2, §3 and §7. (Done.)
+
+Location in code: `tizen-metrics-app/js/app.js` (`closeSettings()`, `initNavigation()`'s Blue/Back/Green handlers, `poll()`).
+
+Files to Modify:
+
+- `tizen-metrics-app/js/app.js`
+- `tests/tizen/app_dashboard_test.js`
+
+Related: TD-598, TD-599.
+
+---
+
+### TD-600: Tizen Loss Chart Draws Nothing for a Single Point
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 20, 2026 | Tizen / Metrics dashboard | Code fix (LOW, created December 20, 2026) |
+
+Description:
+Found December 20, 2026, tracing the app. `LossChart.draw()`'s `drawSeries()` returns when a series has fewer than two finite points,
+so after a session's first epoch the epochs view shows its axes and grid, scaled to that one value, with no point on them; the same
+happens to a series whose values are all gaps but one (e.g. LeJEPA's SIGReg loss after one epoch). With no finite value at all the
+chart says `No epoch data yet`, also in samples mode, where it is samples that are missing.
+
+Action Items:
+
+- [x] Draw a lone point as its marker (no line or fill) in `drawSeries()`. (`drawSeries()` draws the markers of any finite points, and
+      the area and line only for two or more.)
+- [x] Let `update()` take the empty-state text, so samples mode says `No sample data yet`. (`update(train, val, labels, emptyText)`;
+      `chartSeries()` gives `No sample data yet` in samples mode, `No epoch data yet` otherwise.)
+- [x] Test (`tests/tizen/chart_test.js`): a one-point series draws one `arc`; the empty text follows the mode. (`chart_test.js`: one
+      point draws one marker mid-height and no line, a lone value among gaps is drawn, `update()` takes the text; `app_test.js` and
+      `app_dashboard_test.js`: the text follows the mode.)
+- [x] `chart.js` is `stable` 1.0.0: bump its version, and update `TizenMetricsApp.md` §5 and §7. (`chart.js` 1.1.0; the doc updated.)
+
+Location in code: `tizen-metrics-app/js/chart.js` (`draw()`, `drawSeries()`, `_drawEmpty()`), `tizen-metrics-app/js/app.js`
+(`applyMetrics()`'s chart update).
+
+Files to Modify:
+
+- `tizen-metrics-app/js/chart.js`, `tizen-metrics-app/js/app.js`
+- `tests/tizen/chart_test.js`
+
+Related: TD-049 (archived: the chart tests).
+
+---
+
+### TD-599: Tizen Dashboard Polls Overlap, Pile Up and Can Show Older Results Over Newer Ones
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 20, 2026 | Tizen / Metrics dashboard | Code fix (LOW, created December 20, 2026) |
+
+Description:
+Found December 20, 2026, tracing the app. `poll()` runs from `setInterval()` and doesn't check whether the previous poll has finished,
+and each poll starts two to four requests. `fetchJSON()`'s 5 s timeout rejects its promise but doesn't abort the `fetch`, which goes
+on running. At the shortest interval `adaptPollInterval()` sets (200 ms, TD-598) and a slow or stalled server, up to 25 polls can be
+in flight at once, all still holding connections after their timeouts. Since every poll that succeeds calls `applyMetrics()`, a
+slow older poll that answers after a newer one puts older values back on the screen.
+
+Action Items:
+
+- [x] Schedule the next poll when the current one settles (a `setTimeout` chain instead of `setInterval`), or skip a tick while a poll
+      is in flight. (`poll()` returns at once while one is in flight (`State.pollInFlight`), and `scheduleNextPoll()` sets a
+      `setTimeout` when a poll settles; the slow-retry delay (at least 5 s after 10 failures) is worked out there (`nextPollDelay()`),
+      so the interval is no longer overwritten and restored.)
+- [x] Number each poll and ignore results older than the latest applied (needed anyway for Green's immediate poll). (`stopPolling()`
+      bumps `State.pollGen`; a poll's answer from an older generation is dropped, including its scheduling. With one poll at a time,
+      that case is a switch of session (or a Settings save) while a poll is in flight.)
+- [x] Abort the request on timeout with `AbortController` where the TV's WebKit has it (check Tizen 3.0's), keeping the reject as the
+      fallback. (`fetchJSON()` aborts on timeout through `AbortController` when the runtime has it. Not checked on a TV: where it is
+      missing, the reject is the fallback and the request runs to its own end, as before.)
+- [x] Test (`tests/tizen/app_dashboard_test.js`, with a stub `fetch` that holds its answer): no second poll starts while one is in
+      flight, and a late answer from an older poll doesn't overwrite a newer one. (`app_dashboard_test.js`: no second poll from the
+      timer or Green while one is in flight, the next poll scheduled once it settles, a late answer for the previous session dropped,
+      a timed-out request's signal aborted.)
+- [x] Update `TizenMetricsApp.md` §3 and §7. (Done.)
+
+Location in code: `tizen-metrics-app/js/app.js` (`poll()`, `startPolling()`, `fetchJSON()`, `adaptPollInterval()`).
+
+Files to Modify:
+
+- `tizen-metrics-app/js/app.js`
+- `tests/tizen/app_dashboard_test.js`
+
+Related: TD-598.
+
+---
+
+### TD-598: Tizen Dashboard Overrides and Then Saves Over the Chosen Poll Interval
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 20, 2026 | Tizen / Metrics dashboard | Code fix (LOW, created December 20, 2026) |
+
+Description:
+Found December 20, 2026, tracing the app for [TizenMetricsApp.md](../reference/source/TizenMetricsApp.md). `applyMetrics()` calls
+`adaptPollInterval(samples_per_second)` on every poll, which sets `Config.pollInterval` to `1000 / sps` ms (clamped to 200–5000 ms)
+whenever that differs from the current interval by more than 10%. So while a trainer reports throughput, the interval picked in
+Settings (1, 2, 5 or 10 s) is ignored. Worse, `openSettings()` highlights only the button equal to `Config.pollInterval`, so with an
+adapted interval none is highlighted, and `saveSettings()`, finding no selected button, keeps `Config.pollInterval` and writes it to
+`localStorage` as `adai_poll`. Saving Settings for any other reason (a new host) then stores, say, 437 ms as the user's choice, which
+is also what the slow-retry recovery restores.
+
+Action Items:
+
+- [x] Keep the user's choice apart from the interval in use (e.g. `Config.userPollInterval`, the only value written to `adai_poll`),
+      and add an `Auto` interval button that enables `adaptPollInterval()`; with a fixed interval chosen, don't adapt.
+      (`Config.pollSetting` (0 = Auto) is the only value written to `adai_poll`; `Config.pollInterval` is the interval in use. An
+      **Auto** button (`data-interval="0"`, the default) enables `adaptPollInterval()`, which a fixed choice now skips. A stored value
+      that isn't a button's (unset, or one the old code saved after adapting) reads as Auto (`parsePollSetting()`).)
+- [x] Highlight the user's choice in `openSettings()`, not the interval in use. (`openSettings()` highlights `Config.pollSetting`.)
+- [x] Test (`tests/tizen/app_dashboard_test.js`): a poll reporting `samples_per_second` with a fixed interval chosen leaves the
+      interval alone; saving Settings after adapting stores the chosen interval, not the adapted one. (`app_dashboard_test.js`: Auto
+      adapts, a fixed 5 s doesn't, saving after adapting stores `0`, a fixed choice is kept, `437` reads as Auto, choosing 10 s polls
+      every 10 s; `app_test.js`: `parsePollSetting()`.)
+- [x] Update `TizenMetricsApp.md` §3 and §7, and `tizen-metrics-app/README.md`. (Both updated.)
+
+Location in code: `tizen-metrics-app/js/app.js` (`adaptPollInterval()`, `openSettings()`, `saveSettings()`, `poll()`'s slow-retry
+recovery).
+
+Files to Modify:
+
+- `tizen-metrics-app/js/app.js`, `tizen-metrics-app/index.html` (the `Auto` button)
+- `tests/tizen/app_dashboard_test.js`
+
+Related: TD-599, TD-559.
+
+---
 
 ### TD-596: The GPU Memory Pool Grows Until It Fills the Budget
 
