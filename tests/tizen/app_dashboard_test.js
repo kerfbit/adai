@@ -50,6 +50,23 @@ async function startApp(opts) {
     const timers = [];
     let nextTimer = 1;
     const buttons = settingsButtons();
+    const clock = { now: 1700000000000 };
+    class FakeDate extends Date {
+        static now() { return clock.now; }
+    }
+    // An element whose innerHTML reflects escaped textContent, so escapeHtml() really escapes.
+    const createElement = () => {
+        const e = createFakeElement();
+        let text = '';
+        Object.defineProperty(e, 'textContent', {
+            get() { return text; },
+            set(v) {
+                text = String(v);
+                e.innerHTML = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            },
+        });
+        return e;
+    };
 
     function selectButtons(selector, firstOnly) {
         const m = /^\.settings-btn(\.selected)?\[data-(interval|chart)\]$/.exec(selector);
@@ -63,7 +80,7 @@ async function startApp(opts) {
         getElementById: el,
         querySelectorAll: (sel) => selectButtons(sel, false),
         querySelector: (sel) => selectButtons(sel, true),
-        createElement: () => createFakeElement(),
+        createElement,
         addEventListener(type, cb) { (docListeners[type] = docListeners[type] || []).push(cb); },
     };
     const store = Object.assign({}, opts.store);
@@ -122,12 +139,13 @@ async function startApp(opts) {
         TVNav,
         LossChart,
         Promise,
+        Date: FakeDate,
     });
     (docListeners.DOMContentLoaded || []).forEach((cb) => cb());
     await settle();
 
     const d = {
-        el, store, requests, charted, buttons, document,
+        el, store, requests, charted, buttons, document, clock, routes,
         text: (id) => el(id).textContent,
         count: (p) => requests.filter((r) => r.path === p).length,
         activeTimers: () => timers.filter((t) => !t.cleared),
@@ -415,4 +433,111 @@ test('TD-601: Saving Settings with no session opens the picker once', async () =
     await d.click('settings-save-btn');
     assert.ok(!isHidden(d, 'session-picker-overlay'));
     assert.equal(d.count('/api/sessions') - before, 1, 'one session-list fetch, not two');
+});
+
+// ------------------------------------------------------------------------------------------------
+// TD-559: per-sample quality reports (GET …/metrics/sample-quality)
+// ------------------------------------------------------------------------------------------------
+
+const SQ = '/api/sessions/' + CHAT_KEY + '/metrics/sample-quality';
+const sqReport = (epoch, split, mean, lowest) => ({
+    timestamp: 1793830000, epoch, source: 'loss', split, count: 40,
+    mean, min: mean / 2, p10: mean * 0.7, median: mean * 1.1, p90: mean * 1.5, max: mean * 2, lowest: lowest || [],
+});
+const sqRoutes = (extra) => Object.assign(chatRoutes({ current_epoch: 2 }), {
+    [SQ]: {
+        session_key: CHAT_KEY, count: 4, reports: [
+            sqReport(1, 'train', 0.2), sqReport(1, 'validation', 0.15),
+            sqReport(2, 'train', 0.45),
+            sqReport(2, 'validation', 0.05, [
+                { quality: 0.011, input_text: '<b>bold</b> question', target_text: 'an answer' },
+                { quality: 0.02, input_text: 'second', target_text: 'x'.repeat(500) },
+            ]),
+        ],
+    },
+}, extra);
+
+test('TD-559: index.html has the sample-quality card and the lowest-pairs panel', () => {
+    ['card-sample-quality', 'sq-source-label', 'sq-train-mean', 'sq-train-p10', 'sq-train-median',
+     'sq-val-mean', 'sq-val-p10', 'sq-val-median', 'lowest-pairs-overlay', 'lowest-pairs-panel',
+     'lowest-pairs-subtitle', 'lowest-pairs-list'].forEach((id) => {
+        assert.ok(INDEX_HTML.includes('id="' + id + '"'), 'missing id ' + id);
+    });
+    const card = INDEX_HTML.match(/<[^>]*id="card-sample-quality"[^>]*>/)[0];
+    assert.ok(/class="[^"]*focusable/.test(card), 'reachable with the remote');
+    assert.ok(/class="[^"]*chatbot-only/.test(card), 'a LeJEPA pass sends no sample-quality reports');
+});
+
+test('TD-559: a chatbot session shows the latest epoch\'s train and validation scores on 0-100', async () => {
+    const d = await startApp({ key: CHAT_KEY, routes: sqRoutes() });
+    assert.equal(d.count(SQ), 1);
+    assert.equal(d.text('sq-source-label'), 'LOSS · EPOCH 2');
+    assert.equal(d.text('sq-train-mean'), '45.0');
+    assert.equal(d.text('sq-train-p10'), '31.5');
+    assert.equal(d.text('sq-train-median'), '49.5');
+    assert.equal(d.text('sq-val-mean'), '5.0');
+    assert.ok(d.el('sq-train-mean').classList.contains('val-good'), '>= 30 is good, as for BLEU/ROUGE');
+    assert.ok(d.el('sq-val-mean').classList.contains('val-error'), '< 10 is poor');
+});
+
+test('TD-559: the report is fetched again only when the epoch changes or 30 s have passed', async () => {
+    const d = await startApp({ key: CHAT_KEY, routes: sqRoutes() });
+    await d.fire(2000);
+    assert.equal(d.count(SQ), 1, 'same epoch, 2 s later: not again');
+    d.routes['/api/sessions/' + CHAT_KEY + '/metrics/current'] =
+        Object.assign({}, d.routes['/api/sessions/' + CHAT_KEY + '/metrics/current'], { current_epoch: 3 });
+    await d.fire(2000);
+    assert.equal(d.count(SQ), 2, 'a new epoch');
+    await d.fire(2000);
+    assert.equal(d.count(SQ), 2);
+    d.clock.now += 30000;
+    await d.fire(2000);
+    assert.equal(d.count(SQ), 3, '30 s later');
+});
+
+test('TD-559: an older server without the route (404) leaves the dashboard working', async () => {
+    const d = await startApp({ key: CHAT_KEY, routes: chatRoutes() });   // no sample-quality route
+    assert.equal(d.count(SQ), 1);
+    assert.equal(d.text('loss-value'), '2.5000', 'the poll still succeeded');
+    assert.ok(!d.requests.some((r) => r.path === '/api/sessions'), 'a 404 here is not a lost session (no picker)');
+    assert.equal(d.text('sq-source-label'), 'NOT REPORTED');
+    assert.equal(d.text('sq-val-mean'), '—');
+});
+
+test('TD-559: a failed refetch keeps the last report on screen', async () => {
+    const d = await startApp({ key: CHAT_KEY, routes: sqRoutes() });
+    delete d.routes[SQ];
+    d.clock.now += 30000;
+    await d.fire(2000);
+    assert.equal(d.count(SQ), 2);
+    assert.equal(d.text('sq-train-mean'), '45.0');
+});
+
+test('TD-559: a LeJEPA session never asks for sample-quality reports', async () => {
+    const d = await startApp({ key: LEJEPA_KEY, routes: lejepaRoutes });
+    assert.ok(!d.requests.some((r) => r.path.indexOf('/metrics/sample-quality') !== -1));
+});
+
+test('TD-559: OK on the card lists the lowest-scoring pairs, escaped and clipped; Back closes it', async () => {
+    const d = await startApp({ key: CHAT_KEY, routes: sqRoutes() });
+    await d.ok(d.el('card-sample-quality'));
+    assert.ok(!isHidden(d, 'lowest-pairs-overlay'));
+    assert.match(d.text('lowest-pairs-subtitle'), /validation/i);
+    const items = d.el('lowest-pairs-list')._children;
+    assert.equal(items.length, 2);
+    assert.match(items[0].innerHTML, /1\.1/, 'the score on 0-100');
+    assert.ok(items[0].innerHTML.includes('&lt;b&gt;bold&lt;/b&gt;'), 'input text escaped');
+    assert.ok(!items[0].innerHTML.includes('<b>bold'), 'no markup from the server');
+    assert.ok(items[0].className.includes('focusable'), 'each pair is reachable with the remote');
+    assert.ok(!items[1].innerHTML.includes('x'.repeat(300)), 'long text clipped');
+    assert.ok(items[1].innerHTML.includes('\u2026'));
+    await d.key('back');
+    assert.ok(isHidden(d, 'lowest-pairs-overlay'));
+});
+
+test('TD-559: the panel says so when no pairs were reported', async () => {
+    const d = await startApp({ key: CHAT_KEY, routes: chatRoutes() });
+    await d.ok(d.el('card-sample-quality'));
+    assert.ok(!isHidden(d, 'lowest-pairs-overlay'));
+    assert.match(d.el('lowest-pairs-list').innerHTML, /No pairs reported yet/);
 });

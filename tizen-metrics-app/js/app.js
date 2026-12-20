@@ -6,8 +6,8 @@
    API docs: /docs/TRAINING_METRICS_API.md
    ============================================================ */
 
-// @adai-status: beta        (capped by TD-559; tests/tizen covers its helpers, the dashboard update, polling and Settings, not the picker's rendering or the retry paths — see TECHNICAL_DEBT.md)
-// @adai-version: 0.11.0
+// @adai-status: beta        (capped by TD-559 until its sample-quality view is checked on a TV; tests/tizen covers its helpers, the dashboard update, polling, Settings and sample quality, not the picker's rendering or the retry paths — see TECHNICAL_DEBT.md)
+// @adai-version: 0.12.0
 // @adai-reviewed: 2026-12-20
 
 (function(window) {
@@ -44,6 +44,9 @@
         epochValLosses:   [],
         activeSessionKey: localStorage.getItem('adai_session_key') || null,
         objectiveLejepa:  false,  /* the layout currently shown: LeJEPA world model or chatbot */
+        sampleQuality:    null,   /* TD-559: latestSampleQuality() of the last report fetched */
+        sqFetch:          null,   /* {epoch, time} of the last sample-quality fetch */
+        pairsOpen:        false,  /* the lowest-pairs panel */
     };
 
     /* -------------------------------------------------------
@@ -86,6 +89,18 @@
         sigregVarStdValue:  $('sigreg-variance-stddev-value'),
         legendTrain:        $('legend-train'),
         legendVal:          $('legend-val'),
+
+        /* Per-sample quality (TD-559) */
+        sqSourceLabel:      $('sq-source-label'),
+        sqTrainMean:        $('sq-train-mean'),
+        sqTrainP10:         $('sq-train-p10'),
+        sqTrainMedian:      $('sq-train-median'),
+        sqValMean:          $('sq-val-mean'),
+        sqValP10:           $('sq-val-p10'),
+        sqValMedian:        $('sq-val-median'),
+        lowestPairsOverlay: $('lowest-pairs-overlay'),
+        lowestPairsSubtitle:$('lowest-pairs-subtitle'),
+        lowestPairsList:    $('lowest-pairs-list'),
 
         /* Aux metrics */
         lrValue:            $('lr-value'),
@@ -287,6 +302,66 @@
             };
         }
         return null;
+    }
+
+    /* TD-559: per-sample quality reports (GET .../metrics/sample-quality), oldest first, one per
+       epoch, source ("loss": exp(-loss) every epoch; "generation": BLEU-4 / 100, once after
+       training) and split ("train"/"validation"). Scores are in [0, 1], higher is better; a
+       statistic that wasn't finite is null. The newest report picks the source and epoch shown; the
+       lowest-scoring pairs come from its validation report when there is one. */
+    function latestSampleQuality(data) {
+        var reports = (data && data.reports) || [];
+        if (reports.length === 0) return null;
+        var newest = reports[reports.length - 1];
+        var find = function(split) {
+            for (var i = reports.length - 1; i >= 0; i--) {
+                var r = reports[i];
+                if (r.epoch === newest.epoch && r.source === newest.source && r.split === split) return r;
+            }
+            return null;
+        };
+        var train = find('train');
+        var validation = find('validation');
+        var from = validation || train || newest;
+        return {
+            source: newest.source,
+            epoch: newest.epoch,
+            train: train,
+            validation: validation,
+            lowestSplit: from.split,
+            lowest: from.lowest || [],
+        };
+    }
+
+    /* The card's strings, scores shown on 0-100 like BLEU/ROUGE (one decimal), with the 0-100
+       score kept for applyGenQualColor(); a null statistic or missing split is the dash. Uses fmt(). */
+    function sampleQualityDisplay(sq) {
+        var cell = function(report, field) {
+            var v = report ? report[field] : null;
+            if (typeof v !== 'number' || !isFinite(v)) return { text: '—', score: null };
+            return { text: fmt(v * 100, 1), score: v * 100 };
+        };
+        var t = sq ? sq.train : null;
+        var v = sq ? sq.validation : null;
+        return {
+            label: sq ? String(sq.source).toUpperCase() + ' · EPOCH ' + sq.epoch : 'NOT REPORTED',
+            trainMean: cell(t, 'mean'), trainP10: cell(t, 'p10'), trainMedian: cell(t, 'median'),
+            valMean:   cell(v, 'mean'), valP10:   cell(v, 'p10'), valMedian:   cell(v, 'median'),
+        };
+    }
+
+    /* Reports arrive once per epoch, so fetch on the first poll, when the epoch changes, or every
+       30 s (a generation report comes after training, when the epoch no longer changes). */
+    function sampleQualityDue(last, epoch, now) {
+        if (!last) return true;
+        return last.epoch !== epoch || now - last.time >= 30000;
+    }
+
+    /* Cut text to at most n characters, the last an ellipsis, for a 10-foot UI. */
+    function clipText(str, n) {
+        if (str === null || str === undefined) return '';
+        str = String(str);
+        return str.length <= n ? str : str.slice(0, n - 1) + '\u2026';
     }
 
     function fmtInt(val) {
@@ -738,6 +813,61 @@
         UI.lastUpdate.textContent = 'Last update: ' + nowString();
     }
 
+    function applySampleQuality() {
+        var d = sampleQualityDisplay(State.sampleQuality);
+        setText(UI.sqSourceLabel, d.label);
+        [[UI.sqTrainMean, d.trainMean], [UI.sqTrainP10, d.trainP10], [UI.sqTrainMedian, d.trainMedian],
+         [UI.sqValMean, d.valMean], [UI.sqValP10, d.valP10], [UI.sqValMedian, d.valMedian]].forEach(function(c) {
+            if (!c[0]) return;
+            setText(c[0], c[1].text);
+            applyGenQualColor(c[0], c[1].score);
+        });
+    }
+
+    /* TD-559: the lowest-scoring pairs of the latest report, one focusable item each; Back closes. */
+    function openLowestPairs() {
+        var sq = State.sampleQuality;
+        State.pairsOpen = true;
+        UI.lowestPairsOverlay.classList.remove('hidden');
+        UI.lowestPairsSubtitle.textContent = sq
+            ? String(sq.source).toUpperCase() + ' · epoch ' + sq.epoch + ' · ' + sq.lowestSplit + ' split, lowest first'
+            : 'No report yet';
+        var list = UI.lowestPairsList;
+        list.innerHTML = '';
+        var pairs = sq ? sq.lowest : [];
+        var panel = document.getElementById('lowest-pairs-panel');
+        nav.refresh(panel);
+        if (pairs.length === 0) {
+            list.innerHTML = '<div class="session-empty">No pairs reported yet.</div>';
+            return;
+        }
+        pairs.forEach(function(pair, i) {
+            var el = document.createElement('div');
+            el.id        = 'pair-item-' + i;
+            el.className = 'pair-item focusable';
+            el.tabIndex  = 0;
+            el.innerHTML =
+                '<div class="pair-score">' + fmt(pair.quality * 100, 1) + '</div>' +
+                '<div class="pair-body">' +
+                  '<div class="pair-line"><span class="pair-label">IN</span>' + escapeHtml(clipText(pair.input_text, 160)) + '</div>' +
+                  '<div class="pair-line"><span class="pair-label">OUT</span>' + escapeHtml(clipText(pair.target_text, 160)) + '</div>' +
+                '</div>';
+            list.appendChild(el);
+        });
+        /* As for the session picker: measure after the next paint (Tizen's WebKit) */
+        requestAnimationFrame(function() {
+            nav.refresh(panel);
+            nav.focusById('pair-item-0');
+        });
+    }
+
+    function closeLowestPairs() {
+        State.pairsOpen = false;
+        UI.lowestPairsOverlay.classList.add('hidden');
+        nav.refresh();
+        nav.focusById('card-sample-quality');
+    }
+
     function setText(el, val) {
         if (!el) return;
         var s = (val === null || val === undefined) ? '—' : String(val);
@@ -774,7 +904,16 @@
             return fetchJSON(base + '/metrics/lejepa').catch(function() { return null; });
         });
 
-        Promise.all([p1, p2, p3, p4])
+        /* TD-559: a chatbot session's sample-quality reports, now and then. undefined = not
+           fetched this time or failed (a 404 from an older server too): keep what is shown. */
+        var p5 = p1.then(function(current) {
+            if (isLejepaSession(current, key)) return undefined;
+            if (!sampleQualityDue(State.sqFetch, current.current_epoch, Date.now())) return undefined;
+            State.sqFetch = { epoch: current.current_epoch, time: Date.now() };
+            return fetchJSON(base + '/metrics/sample-quality').catch(function() { return undefined; });
+        });
+
+        Promise.all([p1, p2, p3, p4, p5])
             .then(function(results) {
                 if (gen !== State.pollGen) return;
                 State.retryCount = 0;   /* also ends the slow-retry delay (nextPollDelay()) */
@@ -786,6 +925,8 @@
                 }
 
                 applyMetrics(results[0], results[1], results[2], results[3]);
+                if (results[4] !== undefined) State.sampleQuality = latestSampleQuality(results[4]);
+                applySampleQuality();
             })
             .catch(function(err) {
                 if (gen !== State.pollGen) return;
@@ -856,6 +997,8 @@
 
     function startPolling() {
         stopPolling();
+        State.sqFetch = null;          /* a new session (or server): fetch its reports afresh */
+        State.sampleQuality = null;
         poll(); /* immediate first poll; the next is scheduled when it settles */
         updatePollLabel();
     }
@@ -1119,6 +1262,10 @@
                 openPicker();
                 return;
             }
+            if (el.id === 'card-sample-quality') {
+                openLowestPairs();
+                return;
+            }
             /* TD-133: settings-save-btn/settings-cancel-btn deliberately have NO
                special case here, unlike card-settings/card-session above. TVNav's
                own _onKeyDown (navigation.js) already calls the focused element's
@@ -1155,6 +1302,7 @@
         });
 
         nav.on('back', function() {
+            if (State.pairsOpen) { closeLowestPairs(); return; }
             if (State.pickerOpen) {
                 /* Only leave picker if a session is already selected */
                 if (State.activeSessionKey) { closePicker(); startPolling(); }
@@ -1164,6 +1312,7 @@
         });
 
         nav.on('blue', function() {
+            if (State.pairsOpen) closeLowestPairs();
             if (State.pickerOpen) {
                 /* Allow settings access from within the picker so the user
                    can correct the server address when the picker can't connect. */
@@ -1178,6 +1327,7 @@
         });
 
         nav.on('yellow', function() {
+            if (State.pairsOpen) closeLowestPairs();
             if (!State.settingsOpen) openPicker();
         });
     }

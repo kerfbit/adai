@@ -1,15 +1,15 @@
 # `tizen-metrics-app` — Source File Reference
 
-- **Files:** [`tizen-metrics-app/js/app.js`](../../../../tizen-metrics-app/js/app.js) (1,245 lines), [`js/chart.js`](../../../../tizen-metrics-app/js/chart.js) (229), [`js/navigation.js`](../../../../tizen-metrics-app/js/navigation.js) (249), [`index.html`](../../../../tizen-metrics-app/index.html) (380), [`css/style.css`](../../../../tizen-metrics-app/css/style.css) (883), [`config.xml`](../../../../tizen-metrics-app/config.xml) (33)
+- **Files:** [`tizen-metrics-app/js/app.js`](../../../../tizen-metrics-app/js/app.js) (1,395 lines), [`js/chart.js`](../../../../tizen-metrics-app/js/chart.js) (229), [`js/navigation.js`](../../../../tizen-metrics-app/js/navigation.js) (249), [`index.html`](../../../../tizen-metrics-app/index.html) (413), [`css/style.css`](../../../../tizen-metrics-app/css/style.css) (961), [`config.xml`](../../../../tizen-metrics-app/config.xml) (33)
 - **Built into:** nothing in CMake. It is a Tizen TV web app (`config.xml`: TV profile, `required_version` 3.0, the `internet` privilege, `<access origin="*">`), packaged and installed with the Tizen tools ([`deploy.sh`](../../../../tizen-metrics-app/deploy.sh), [SAMSUNG_TV_INSTALL_GUIDE.md](../../../../tizen-metrics-app/SAMSUNG_TV_INSTALL_GUIDE.md)); `index.html` also opens in a desktop browser for testing
-- **Status tags:** `app.js` `beta` 0.11.0 (capped by TD-559); `chart.js` `stable` 1.1.0; `navigation.js` `stable` 1.0.0
-- **Tests:** [`tests/tizen/`](../../../../tests/tizen/) with Node's built-in `node:test` (no npm packages; TD-049), one ctest entry per file when `node` is found: `TizenJsTests_chart` (9), `TizenJsTests_navigation` (19), `TizenJsTests_app` (38, `app.js`'s helpers extracted from the real file), `TizenJsTests_app_dashboard` (21, the whole of `app.js` run against stub `fetch`, timers, DOM and remote keys). The DOM and canvas stubs are [`tests/tizen/dom_stub.js`](../../../../tests/tizen/dom_stub.js)
+- **Status tags:** `app.js` `beta` 0.12.0 (capped by TD-559 until its sample-quality view is checked on a TV); `chart.js` `stable` 1.1.0; `navigation.js` `stable` 1.0.0
+- **Tests:** [`tests/tizen/`](../../../../tests/tizen/) with Node's built-in `node:test` (no npm packages; TD-049), one ctest entry per file when `node` is found: `TizenJsTests_chart` (9), `TizenJsTests_navigation` (19), `TizenJsTests_app` (44, `app.js`'s helpers extracted from the real file), `TizenJsTests_app_dashboard` (29, the whole of `app.js` run against stub `fetch`, timers, DOM and remote keys). The DOM and canvas stubs are [`tests/tizen/dom_stub.js`](../../../../tests/tizen/dom_stub.js)
 - **User guide:** [tizen-metrics-app/README.md](../../../../tizen-metrics-app/README.md)
 - **Server side:** [TrainingMetricsAPI](TrainingMetricsAPI.md); endpoint catalogue in [TRAINING_METRICS_API.md](../../TRAINING_METRICS_API.md)
 - **Last traced against the code:** 2026-12-20
 
 > Code-traced reference. Behaviour marked **tested** is covered by `tests/tizen/`. Nothing here has been checked on a TV
-> or the Tizen emulator; the gaps in §7 come from reading the code.
+> or the Tizen emulator; the gaps in §8 come from reading the code.
 
 ---
 
@@ -23,8 +23,9 @@ session's metrics and shows them in three columns of cards, plus a loss chart. I
 | Header | Session badge (`<key>  ACTIVE` / `IDLE`), connection dot and label, clock | — |
 | Left column | Epoch and sample progress bars, ETA and elapsed time, throughput, the Advanced Diagnostics card | `…/metrics/current` |
 | Middle column | Training (or predictor) loss with a dial gauge, validation loss *or* SIGReg loss, the loss chart | `…/metrics/current`, `…/epochs`, `…/metrics/history`, `…/metrics/lejepa` |
-| Right column | Learning rate, perplexity *or* SIGReg variance, gradient norm, session totals (OK opens the picker), generation quality, Settings | `…/metrics/current` |
+| Right column | Learning rate, perplexity *or* SIGReg variance, gradient norm, session totals (OK opens the picker), generation quality, sample quality (OK lists the lowest-scoring pairs; §5), Settings | `…/metrics/current`, `…/metrics/sample-quality` |
 | Session picker | Every session the server holds, training ones first | `GET /api/sessions` |
+| Lowest-scoring pairs | The latest sample-quality report's worst pairs (§5) | — |
 | Settings | Host, port, poll interval, chart mode | — |
 
 Every route is session-scoped, `/api/sessions/{key}/…`. Keys are inserted into paths unencoded; the server's routes only
@@ -64,7 +65,8 @@ Auto) and reconnects, or opens the picker when no session is selected. Cancel an
 when no session is selected, as after Blue in the picker (`closeSettings()`; TD-601). All of this is **tested**. The Save/Cancel buttons are handled only by their
 own click listeners, since `TVNav` already calls `.click()` on OK (TD-133: they used to fire twice).
 
-**Remote keys** (`initNavigation()`): OK on the Settings or Session card opens that overlay; Back closes Settings, or the
+**Remote keys** (`initNavigation()`): OK on the Settings or Session card opens that overlay, on the Sample Quality card the
+lowest-pairs panel (§5); Back closes that panel, then Settings, or the
 picker when a session is already selected (then polling restarts); Blue opens Settings, from the picker too, so a wrong
 address can be fixed; Green refreshes (the picker's list, or one immediate poll); Yellow opens the picker.
 
@@ -73,7 +75,7 @@ address can be fixed; Green refreshes (the picker's list, or one immediate poll)
 ## 3. Polling (`app.js`)
 
 `poll()` reads one session's routes, `/api/sessions/{key}/…`; with no session selected it does nothing ([TD-601](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-601-cancelling-settings-from-the-session-picker-leaves-the-tizen-dashboard-on-no-session)
-removed the branch that read the deprecated pre-session routes). It starts up to four requests through `fetchJSON()` (a
+removed the branch that read the deprecated pre-session routes). It starts up to five requests through `fetchJSON()` (a
 `fetch` with `mode: 'cors'`, `cache: 'no-cache'`, rejected after 5 s or on a non-2xx status, and on timeout aborted through
 `AbortController` where the runtime has one):
 
@@ -83,6 +85,7 @@ removed the branch that read the deprecated pre-session routes). It starts up to
 | 2 | `…/epochs` | always | `null` (no chart update) |
 | 3 | `…/metrics/history?max_records=200` | chart mode `samples` | the poll fails |
 | 4 | `…/metrics/lejepa` | after #1, when the session is LeJEPA (§4) | `null` |
+| 5 | `…/metrics/sample-quality` | after #1, for a chatbot session, when due (§5) | keep what is shown |
 
 **One poll at a time** ([TD-599](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-599-tizen-dashboard-polls-overlap-pile-up-and-can-show-older-results-over-newer-ones)). A poll asked for while one is in flight (the timer, or Green) returns at once.
 When a poll settles, `scheduleNextPoll()` sets a `setTimeout` for the next one. `stopPolling()` (opening the picker,
@@ -120,8 +123,9 @@ and `.chatbot-only` cards under `objective-lejepa`; `nav.refresh()` then drops t
 | Middle, second | Validation loss, best, running average (`chatbot-only`) | SIGReg loss, predictor/target cosine similarity, masking ratio (`lejepa-only`) |
 | Right, second | Perplexity with gauge, validation perplexity and accuracy (`chatbot-only`) | SIGReg projection variance mean and its stddev across directions (`lejepa-only`) |
 | Generation quality | BLEU-4, ROUGE-1/2/L (`chatbot-only`) | hidden: the pass generates no text |
+| Sample quality | §5 (`chatbot-only`) | hidden: the pass sends no sample-quality reports |
 | Gradient variance, weight update ratio | measured values; a real 0 is shown (TD-132) | `—`: the pass sends placeholder zeros |
-| Chart | §5 | §5 |
+| Chart | §6 | §6 |
 
 The LeJEPA values come from `lejepaDisplay(current, lejepa)` (**tested**). SIGReg loss is an unbiased estimate that can be
 slightly negative (TD-503), so −1 isn't a sentinel for it: it is shown whenever a predictor loss is present. The
@@ -142,7 +146,40 @@ progress.
 
 ---
 
-## 5. The loss chart (`chart.js`, `chartSeries()` in `app.js`)
+## 5. Per-sample quality (`app.js`, TD-559)
+
+The trainer reports how well it does on each training pair (TD-273): `source` `loss` scores every pair `exp(-loss)` after each
+epoch, and `source` `generation` scores a generated reply's BLEU-4 / 100 once after training (off by default). Each report covers
+one epoch, source and split, with `count`, `mean`, `min`, `p10`, `median`, `p90`, `max` (in [0, 1], higher is better, `null` when
+not finite) and the lowest-scoring pairs. `GET …/metrics/sample-quality` returns them oldest first.
+
+**Fetching.** `poll()` asks for them for a chatbot session only, as a fifth request after `…/metrics/current`, when
+`sampleQualityDue(last, current_epoch, now)` says so: the first poll, a change of epoch, or 30 s after the last fetch (a
+generation report arrives after training, when the epoch no longer changes). A failure, a 404 from a server without the route
+included, keeps what is shown and never counts as a lost session. `startPolling()` forgets the last report, so a new session
+starts empty. All **tested**, including the 404.
+
+**The card** (`card-sample-quality`, after Generation Quality, `chatbot-only`). `latestSampleQuality()` takes the newest report's
+source and epoch, and finds that epoch's train and validation reports. `sampleQualityDisplay()` labels it `LOSS · EPOCH 2` or
+`GENERATION · EPOCH 9` (`NOT REPORTED` with none) and gives each mean, p10 and median on 0–100 with one decimal, coloured by
+`applyGenQualColor()` (≥ 30 green, ≥ 10 amber, else red); a `null` statistic or a missing split is `—`. All **tested**.
+
+**Lowest-scoring pairs.** OK on the card opens an overlay (`lowest-pairs-overlay`) listing the pairs of that epoch's validation
+report, or its train report when there is no validation one, lowest first: the score on 0–100, then the input and target, each cut
+to 160 characters by `clipText()` and then escaped with `escapeHtml()`, and clamped to two lines by CSS. Each pair is a focusable
+item; D-pad navigation is confined to the panel, the first pair is focused on the next animation frame (as for the picker), and
+Back closes it and returns to the card (Blue and Yellow close it first). With no pairs it says `No pairs reported yet.` All
+**tested**; the escaping with a `<script>` input.
+
+**Checked in a browser, not on a TV** (December 20, 2026): `index.html` in a desktop browser at 1920×1080 against a real
+`metrics_api_server` started with `--cors-allowed-origins` set to the page's origin, with a session and reports pushed by `curl`.
+The card, its colours, the panel (a `<script>` input shown as text, a 400-character target clipped), D-pad and Back, and a new
+epoch's report picked up on the next poll all behaved as above (3 report fetches in 24 polls). As every column was before, the
+right column is taller than the screen; focusing a card scrolls `#main` to it.
+
+---
+
+## 6. The loss chart (`chart.js`, `chartSeries()` in `app.js`)
 
 `chartSeries(mode, epochs, history, lejepa, isLejepa)` (**tested**) picks what to plot, the legend names and the empty-state text, which
 `applyMetrics()` writes into `#legend-train`/`#legend-val`:
@@ -161,7 +198,7 @@ marker alone ([TD-600](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-600-tizen-los
 
 ---
 
-## 6. Remote navigation (`navigation.js`)
+## 7. Remote navigation (`navigation.js`)
 
 `TVNav` listens for `keydown` on the document. `refresh(scope)` collects the `.focusable` elements in `scope` (or the
 document) that have a size, measured with `offsetWidth`/`offsetHeight` first, since Tizen's WebKit can report zero
@@ -173,15 +210,15 @@ focused element carries the `focused` class. All of this is **tested** with fake
 
 ---
 
-## 7. Known gaps and gotchas
+## 8. Known gaps and gotchas
 
 | Item | Status | Tracked as |
 |---|---|---|
-| Per-sample quality reports (`…/metrics/sample-quality`) aren't shown | Open | [TD-559](../../guides/TECHNICAL_DEBT.md#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) |
+| The sample-quality card and panel haven't been checked on a TV or the Tizen emulator (§5: a desktop browser against a real server) | Code landed | [TD-559](../../guides/TECHNICAL_DEBT.md#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) |
 | Whether the TV's runtime enforces CORS, and which `Origin` it sends, hasn't been checked on a device. If it does, that origin must be in `METRICS_API_CORS_ALLOWED_ORIGINS`, which is empty by default | Unverified | [TD-526](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-526-metrics-api-accepts-cross-origin-writes-and-reads-from-any-web-page) (resolved; its note on the Tizen app) |
 | Red, Info and the media keys are registered and emitted but nothing handles them | Harmless | — |
 | `index.html`'s default host field and loading URL say `192.168.1.100`; `openSettings()` and `init()` overwrite both with the stored host | Cosmetic | — |
-| The session picker's rendering and the 404/slow-retry paths aren't tested; `tests/tizen/` covers the helpers, the dashboard update, polling, Settings and the picker's Cancel/Back | Partly tested | TD-559 caps `app.js` at `beta` |
+| The session picker's rendering and the 404/slow-retry paths aren't tested; `tests/tizen/` covers the helpers, the dashboard update, polling, Settings, the picker's Cancel/Back and sample quality | Partly tested | TD-559 caps `app.js` at `beta` |
 
 Fixed earlier: settings buttons firing twice (TD-133), a real 0 weight update ratio shown as `—` (TD-132), session-key
 XSS in the picker (TD-153), no tests (TD-049), BLEU/ROUGE bands on 0–1 (TD-380); December 20, 2026: LeJEPA sessions
@@ -191,7 +228,7 @@ Cancel ([TD-601](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-601-cancelling-sett
 
 ---
 
-## 8. History
+## 9. History
 
 - **June 2026:** session picker, picker polling, navigation scope locked to overlays.
 - **September 10–12, 2026:** TD-132 and TD-133 fixed; TD-153 (XSS) fixed; TD-049 added the `tests/tizen/` suite and
@@ -205,3 +242,6 @@ Cancel ([TD-601](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-601-cancelling-sett
   time on a `setTimeout` chain, stale answers dropped, timed-out requests aborted; a lone chart point drawn and the empty
   text following the mode; Settings closed with no session returns to the picker, and the pre-session routes are no longer
   read. `app.js` 0.11.0, `chart.js` 1.1.0; `app_dashboard_test.js` grew to 21 tests. This document was re-traced then.
+- **December 20, 2026 (TD-559):** per-sample quality: the Sample Quality card, the Lowest-Scoring Pairs panel and their fetch
+  (§5), checked in a desktop browser against a real `metrics_api_server`. `app.js` 0.12.0; `app_test.js` 44 and
+  `app_dashboard_test.js` 29 tests. This document was re-traced then.

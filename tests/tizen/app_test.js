@@ -418,3 +418,76 @@ test('chartSeries (TD-600): the empty-state text follows the chart mode', () => 
     assert.equal(chartSeries('epochs', null, null, { epoch_predictor_losses: [0.5], epoch_sigreg_losses: [0.1] }, true)
         .emptyText, 'No epoch data yet');
 });
+
+// ---------------------------------------------------------------------------------------------
+// TD-559: per-sample quality reports. Reports come oldest first, one per epoch, source ("loss":
+// exp(-loss) each epoch; "generation": BLEU-4/100 once after training) and split; scores are in
+// [0, 1], statistics null when not finite. The card shows the newest report's source and epoch.
+// ---------------------------------------------------------------------------------------------
+
+const SQ_HELPERS = ['fmt', 'latestSampleQuality', 'sampleQualityDisplay', 'sampleQualityDue', 'clipText'];
+const rep = (epoch, source, split, mean) => ({ epoch, source, split, count: 10, mean, min: 0, p10: mean / 2,
+                                                 median: mean, p90: mean, max: 1, lowest: [{ quality: 0.01 }] });
+
+test('latestSampleQuality (TD-559): nothing reported is null', () => {
+    const { latestSampleQuality } = extractFunctions(APP_JS, SQ_HELPERS);
+    assert.equal(latestSampleQuality(null), null);
+    assert.equal(latestSampleQuality({ reports: [] }), null);
+    assert.equal(latestSampleQuality({}), null);
+});
+
+test('latestSampleQuality (TD-559): the newest report picks the source and epoch; both splits of it are found', () => {
+    const { latestSampleQuality } = extractFunctions(APP_JS, SQ_HELPERS);
+    const genTrain = rep(2, 'generation', 'train', 0.3);
+    const genVal = rep(2, 'generation', 'validation', 0.2);
+    const sq = latestSampleQuality({ reports: [rep(1, 'loss', 'train', 0.1), rep(2, 'loss', 'validation', 0.2),
+                                              rep(2, 'loss', 'train', 0.25), genTrain, genVal] });
+    assert.equal(sq.source, 'generation');
+    assert.equal(sq.epoch, 2);
+    assert.equal(sq.train.mean, 0.3);
+    assert.equal(sq.validation.mean, 0.2);
+    assert.equal(sq.lowestSplit, 'validation', 'the lowest pairs come from validation when there is one');
+});
+
+test('latestSampleQuality (TD-559): without a validation report the train one supplies the lowest pairs', () => {
+    const { latestSampleQuality } = extractFunctions(APP_JS, SQ_HELPERS);
+    const sq = latestSampleQuality({ reports: [rep(3, 'loss', 'train', 0.4)] });
+    assert.equal(sq.validation, null);
+    assert.equal(sq.lowestSplit, 'train');
+    assert.equal(sq.lowest.length, 1);
+});
+
+test('sampleQualityDisplay (TD-559): scores on 0-100, nulls as the dash, the source labelled', () => {
+    const { sampleQualityDisplay } = extractFunctions(APP_JS, SQ_HELPERS);
+    const d = sampleQualityDisplay({ source: 'loss', epoch: 4,
+                                     train: { mean: 0.0127, p10: null, median: 0.5 }, validation: null });
+    assert.equal(d.label, 'LOSS · EPOCH 4');
+    assert.equal(d.trainMean.text, '1.3');
+    assert.ok(Math.abs(d.trainMean.score - 1.27) < 1e-9, 'the 0-100 score, for colouring');
+    assert.equal(d.trainP10.text, '—');
+    assert.equal(d.trainP10.score, null);
+    assert.equal(d.trainMedian.text, '50.0');
+    assert.equal(d.valMean.text, '—');
+    assert.equal(sampleQualityDisplay({ source: 'generation', epoch: 9, train: null, validation: null }).label,
+                 'GENERATION · EPOCH 9');
+    const none = sampleQualityDisplay(null);
+    assert.equal(none.label, 'NOT REPORTED');
+    assert.equal(none.valMedian.text, '—');
+});
+
+test('sampleQualityDue (TD-559): first time, a new epoch, or 30 s later', () => {
+    const { sampleQualityDue } = extractFunctions(APP_JS, SQ_HELPERS);
+    assert.equal(sampleQualityDue(null, 1, 1000), true);
+    assert.equal(sampleQualityDue({ epoch: 1, time: 1000 }, 1, 20000), false);
+    assert.equal(sampleQualityDue({ epoch: 1, time: 1000 }, 2, 2000), true);
+    assert.equal(sampleQualityDue({ epoch: 1, time: 1000 }, 1, 31000), true);
+});
+
+test('clipText (TD-559): long text is cut with an ellipsis, short text and nulls pass', () => {
+    const { clipText } = extractFunctions(APP_JS, SQ_HELPERS);
+    assert.equal(clipText('short', 10), 'short');
+    assert.equal(clipText('abcdefghij', 10), 'abcdefghij');
+    assert.equal(clipText('abcdefghijk', 10), 'abcdefghi…');
+    assert.equal(clipText(null, 10), '');
+    assert.equal(clipText(undefined, 10), '');
+});

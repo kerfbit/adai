@@ -279,6 +279,26 @@
             </div>
         </div>
 
+        <!-- Per-Sample Quality Card (TD-559) — OK lists the lowest-scoring pairs -->
+        <div class="card focusable chatbot-only" id="card-sample-quality" tabindex="0">
+            <div class="card-label">SAMPLE QUALITY <span class="card-action-hint">OK&nbsp;▸&nbsp;Lowest&nbsp;pairs</span></div>
+            <div class="sq-source" id="sq-source-label">NOT REPORTED</div>
+            <div class="sq-grid">
+                <div></div>
+                <div class="sq-head">MEAN</div>
+                <div class="sq-head">P10</div>
+                <div class="sq-head">MEDIAN</div>
+                <div class="sq-row-label">Train</div>
+                <div class="stat-value" id="sq-train-mean">—</div>
+                <div class="stat-value" id="sq-train-p10">—</div>
+                <div class="stat-value" id="sq-train-median">—</div>
+                <div class="sq-row-label">Val</div>
+                <div class="stat-value" id="sq-val-mean">—</div>
+                <div class="stat-value" id="sq-val-p10">—</div>
+                <div class="stat-value" id="sq-val-median">—</div>
+            </div>
+        </div>
+
         <!-- Settings Button -->
         <div class="card card-settings focusable" id="card-settings" tabindex="0">
             <div class="settings-icon">&#9881;</div>
@@ -313,6 +333,19 @@
             <span class="key-hint"><span class="key">&#9650;&#9660;</span> Navigate</span>
             <span class="key-hint"><span class="key">OK</span> Watch</span>
             <span class="key-hint"><span class="key key-green">&#9632;</span> Refresh</span>
+        </div>
+    </div>
+</div>
+
+<!-- ===== LOWEST-SCORING PAIRS OVERLAY (TD-559) ===== -->
+<div id="lowest-pairs-overlay" class="overlay hidden">
+    <div id="lowest-pairs-panel">
+        <div class="overlay-title">&#9660; Lowest-Scoring Pairs</div>
+        <div id="lowest-pairs-subtitle" class="session-picker-subtitle">No report yet</div>
+        <div id="lowest-pairs-list"></div>
+        <div class="session-picker-hints">
+            <span class="key-hint"><span class="key">&#9650;&#9660;</span> Navigate</span>
+            <span class="key-hint"><span class="key">BACK</span> Close</span>
         </div>
     </div>
 </div>

@@ -18,16 +18,20 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
 **Where things stand.** Of the 83 open items:
-- **21 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
+- **22 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
-  retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); and 5 on Android
-  releases and devices, a deployment cutover and a walk-through against a live server.
-- **62 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+  retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); and 6 on Android
+  releases and devices, a TV, a deployment cutover and a walk-through against a live server.
+- **61 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
+
+**December 20, 2026:** [TD-559](#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) (LOW): the Tizen dashboard shows
+per-sample quality reports, a Sample Quality card and a Lowest-Scoring Pairs panel, checked in a desktop browser against a real
+`metrics_api_server`; a check on a TV remains.
 
 **December 20, 2026:** Filed and closed [TD-598](../archive/TECHNICAL_DEBT_RESOLVED.md#td-598-tizen-dashboard-overrides-and-then-saves-over-the-chosen-poll-interval)
 to [TD-601](../archive/TECHNICAL_DEBT_RESOLVED.md#td-601-cancelling-settings-from-the-session-picker-leaves-the-tizen-dashboard-on-no-session)
@@ -317,6 +321,7 @@ cased vocabulary (TD-560) need new weights. So the next real training run starts
 - [TD-573](#td-573-what-the-android-apps-need-to-reach-stable) (LOW): the Android `stable` bar; its three setup steps are code work, the rest needs the release and a device.
 - [TD-172](#td-172-incremental_trainers-serve-command-embeds-the-always-on-service-in-the-same-binary-as-its-cli-commands) (MEDIUM): cut a live host over to `trainer_service` (unit file and binaries).
 - [TD-164](#td-164-chatbot-guidemd-needs-a-live-pair-verification-pass) (LOW): walk `chatbot-guide.md` against a live `chatbot_api_server` and `chatbot` pair.
+- [TD-559](#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) (LOW): check the Tizen dashboard's sample-quality card and panel on a TV (or the Tizen emulator); the code landed December 20, 2026.
 
 ### 4. Code work: training and data
 
@@ -374,7 +379,6 @@ as TD-426 and TD-467 were:
 ### 9. Code work: clients
 
 - [TD-558](#td-558-android-ops-dashboard-doesnt-show-per-sample-quality-reports) (LOW): per-sample quality reports in the Android ops dashboard.
-- [TD-559](#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) (LOW): the same on the Tizen TV dashboard.
 
 ### 10. Owner decisions, deferred features and process
 
@@ -4438,7 +4442,7 @@ Files to Modify:
 
 | Priority | Status | Component | Created | Effort Estimate |
 |----------|--------|-----------|---------|------------------|
-| LOW | Open | Tizen / Metrics dashboard | November 4, 2026 | 2-4 hours |
+| LOW | Open — code fix landed December 20, 2026 (a check on a TV remains) | Tizen / Metrics dashboard | November 4, 2026 | 2-4 hours |
 
 Description:
 Filed at the owner's request with TD-273, as TD-558 for the Android app. The Tizen TV dashboard (`tizen-metrics-app/`) polls
@@ -4448,16 +4452,29 @@ trainer now reports aren't on the TV.
 
 Action Items:
 
-- [ ] Fetch `…/metrics/sample-quality` with `fetchJSON()` for the selected session, less often than the live metrics (reports arrive once
-      per epoch, so once per epoch change or every 30 s is enough), and tolerate a 404 from an older `metrics_api_server`.
-- [ ] Show the latest epoch's training and validation `mean`/`p10`/`median` in the auxiliary column, colored like the generation-quality
-      tiles (`applyGenQualColor()`), with the score type (loss or generation) labelled.
-- [ ] A remote-navigable panel (`js/navigation.js` focus handling) listing the latest report's lowest-scoring pairs: score, input and
-      target, escaped with `escapeHtml()` and clipped to a few lines for a 10-foot UI. `null` statistics show as "—".
-- [ ] Optional: plot the per-epoch training/validation `p10` with `js/chart.js` alongside the loss chart.
-- [ ] Check it on the TV (or the Tizen emulator) against a real `metrics_api_server`. The app reads with `fetch(…, {mode: 'cors'})`, so
-      the new route needs the same `METRICS_API_CORS_ALLOWED_ORIGINS` entry as the existing ones (TD-526); no server change is expected.
-- [ ] Update `tizen-metrics-app/README.md` and the file status tags.
+- [x] Fetch `…/metrics/sample-quality` with `fetchJSON()` for the selected session, less often than the live metrics (reports arrive
+      once per epoch, so once per epoch change or every 30 s is enough), and tolerate a 404 from an older `metrics_api_server`.
+      (December 20, 2026: `poll()` fetches it for a chatbot session, never a LeJEPA one, on the first poll, when `current_epoch`
+      changes or 30 s after the last fetch (`sampleQualityDue()`). A failure or a 404 keeps what is shown and isn't a lost session.)
+- [x] Show the latest epoch's training and validation `mean`/`p10`/`median` in the auxiliary column, colored like the
+      generation-quality tiles (`applyGenQualColor()`), with the score type (loss or generation) labelled. (The Sample Quality card,
+      after Generation Quality: the newest report's source and epoch (`LOSS · EPOCH 2`), then train and validation mean/p10/median on
+      0-100 with one decimal, coloured with `applyGenQualColor()`; `latestSampleQuality()`, `sampleQualityDisplay()`. Hidden in a
+      LeJEPA session.)
+- [x] A remote-navigable panel (`js/navigation.js` focus handling) listing the latest report's lowest-scoring pairs: score, input and
+      target, escaped with `escapeHtml()` and clipped to a few lines for a 10-foot UI. `null` statistics show as "—". (OK on the card
+      opens the Lowest-Scoring Pairs overlay: the latest report's validation pairs, else its train pairs, one focusable item each with
+      the score on 0-100, input and target clipped to 160 characters (`clipText()`) and two lines, then escaped; Back closes it.)
+- [x] Optional: plot the per-epoch training/validation `p10` with `js/chart.js` alongside the loss chart. (Not done, by choice: the
+      loss chart has one series pair and a mode setting already, and a p10 history would need a third mode or a second chart that
+      doesn't fit the column. Reopen as its own item if wanted.)
+- [ ] Check it on the TV (or the Tizen emulator) against a real `metrics_api_server`. The app reads with `fetch(…, {mode: 'cors'})`,
+      so the new route needs the same `METRICS_API_CORS_ALLOWED_ORIGINS` entry as the existing ones (TD-526); no server change is
+      expected. (Not done on a TV. Done in a desktop browser at 1920×1080 against a real `metrics_api_server`
+      (`--cors-allowed-origins` set to the page's origin) with pushed reports: the card, its colours, the panel (a `<script>` input
+      shown as text, a long target clipped), D-pad and Back, and the epoch-change refetch (3 report fetches in 24 polls).)
+- [x] Update `tizen-metrics-app/README.md` and the file status tags. (README, `app.js` 0.12.0 and
+      [TizenMetricsApp.md](../reference/source/TizenMetricsApp.md) updated.)
 
 Location in code: `tizen-metrics-app/js/app.js` (`poll()`, `applyMetrics()`), `js/navigation.js`, `js/chart.js`, `index.html`, `css/`.
 

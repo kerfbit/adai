@@ -35,6 +35,9 @@ Connects to the ADAI `metrics_api_server` over your local network and displays l
 - **Progress bars**: epoch and sample progress with percentage
 - **Epoch loss chart**: smooth bezier curves for training and validation loss history
 - **Session stats**: total samples trained, best epoch, elapsed/remaining time
+- **Per-sample quality** (chatbot sessions): the latest epoch's train and validation mean, p10 and median of the trainer's
+  per-pair scores (exp(−loss), or BLEU-4 after training), on 0–100 and coloured like generation quality. Press **OK** on
+  the Sample Quality card to list the lowest-scoring pairs; **Back** closes the list
 - **Remote-friendly**: full D-pad navigation, no mouse/keyboard needed
 - **Settings overlay**: configure API host, port, poll interval and chart mode via TV remote. The poll interval is
   **Auto** by default (it follows the trainer's throughput, between 0.2 and 5 s) or a fixed 1, 2, 5 or 10 s, which is kept
@@ -174,6 +177,7 @@ Settings are persisted in `localStorage` across app restarts.
 | `GET /health`               | Initial connectivity check      |
 | `GET /api/metrics/current`  | All real-time metrics           |
 | `GET /api/session/epochs`   | Per-epoch loss history (chart)  |
+| `GET /api/sessions/{key}/metrics/sample-quality` | Chatbot sessions: per-sample quality reports, on a new epoch or every 30 s |
 | `GET /api/sessions/{key}/metrics/lejepa` | LeJEPA sessions only: SIGReg loss, diagnostics and their per-epoch history |
 
 See [TRAINING_METRICS_API.md](../docs/development/TRAINING_METRICS_API.md) for full API reference, and
