@@ -40,14 +40,12 @@ TV_PORT = "26101"
 TV_DEVICE = f"{TV_HOST}:{TV_PORT}"
 
 AUTHOR_P12 = "/home/rodney/.tizen-extension-platform/server/sdktools/sdk-data/keystore/author/ADAI Dashboard_auth.p12"
-AUTHOR_PASSWORD = "***REMOVED***"
 
 SAMSUNG_CA_DIR = "/home/rodney/.tizen-extension-platform/server/dist/assets/certificate-manager/samsung-tv-ca"
 CA_PUBLIC_CERT = f"{SAMSUNG_CA_DIR}/vd_tizen_dev_public2.crt"
 
 OUTPUT_DIR = Path("/home/rodney/Repos/adai/tizen-metrics-app/certs/samsung_dist")
 DIST_P12 = str(OUTPUT_DIR / "samsung-distributor.p12")
-DIST_PASSWORD = "***REMOVED***"
 
 STAGE_DIR = Path("/tmp/adai-stage")
 WGT_OUT_DIR = Path("/tmp/adai-wgt")
@@ -61,6 +59,34 @@ PROFILE_NAME = "AdaiSamsung"
 SERVICE_ID = "v285zxnl3h"
 SAMSUNG_DIST_URL_V1 = "https://svdca.samsungqbe.com/apis/v1/distributors"
 SAMSUNG_DIST_URL_V3 = "https://svdca.samsungqbe.com/apis/v3/distributors"
+
+
+def keystore_password(env_name: str, p12_path: str, create: bool = False) -> str:
+    """TD-602/TD-603: a keystore's password from the environment, else from the gitignored .pwd file
+    next to the keystore (kept there by certs/rekey_live_keystores.sh). With create, a missing file gets
+    a new random password (mode 600). Passwords are never kept in this file."""
+    value = os.environ.get(env_name)
+    if value:
+        return value
+    pwd_file = Path(p12_path).with_suffix(".pwd")
+    if pwd_file.exists():
+        return pwd_file.read_text().strip()
+    if create:
+        import secrets
+        value = secrets.token_urlsafe(18)
+        pwd_file.parent.mkdir(parents=True, exist_ok=True)
+        pwd_file.write_text(value + "\n")
+        os.chmod(pwd_file, 0o600)
+        return value
+    sys.exit(f"No password for {p12_path}: set {env_name} or create {pwd_file}")
+
+
+def author_password() -> str:
+    return keystore_password("ADAI_AUTHOR_PASSWORD", AUTHOR_P12)
+
+
+def dist_password() -> str:
+    return keystore_password("ADAI_DIST_PASSWORD", DIST_P12, create=True)
 
 # ──────────────────────────────────────────────
 # Step 1: Samsung OAuth
@@ -347,8 +373,8 @@ def register_profile():
     run([
         TIZEN_CLI, "security-profiles", "add",
         "-n", PROFILE_NAME,
-        "-a", AUTHOR_P12, "-p", AUTHOR_PASSWORD,
-        "-d", DIST_P12, "-p", DIST_PASSWORD,
+        "-a", AUTHOR_P12, "-p", author_password(),
+        "-d", DIST_P12, "-p", dist_password(),
         "--distributor", "1",
     ])
     print(f"  ✓ Profile '{PROFILE_NAME}' registered")
@@ -399,7 +425,7 @@ def main():
 
     # Step 2: Generate CSR
     print(f"\n[2] Generating RSA-2048 key + CSR for DUID {DUID}...")
-    pri_path, csr_path = generate_key_and_csr(OUTPUT_DIR, DUID, DIST_PASSWORD)
+    pri_path, csr_path = generate_key_and_csr(OUTPUT_DIR, DUID, dist_password())
 
     # Step 3: Get Samsung cert (v1 then v3)
     print("\n[3] Requesting Samsung distributor certificate...")
@@ -416,7 +442,7 @@ def main():
 
     # Step 4: Build P12
     print("\n[4] Building PKCS#12 keystore...")
-    build_p12(dist_crt_path, pri_path, CA_PUBLIC_CERT, DIST_P12, DIST_PASSWORD)
+    build_p12(dist_crt_path, pri_path, CA_PUBLIC_CERT, DIST_P12, dist_password())
 
     # Step 5: Stage, sign, install
     stage_app()

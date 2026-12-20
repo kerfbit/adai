@@ -14,7 +14,7 @@
         <profileitem
             distributor="0"
             key="/home/rodney/Repos/adai/tizen-metrics-app/certs/adai-author.p12"
-            password="***REMOVED***"
+            password=""
             ca=""
             rootca=""/>
 
@@ -22,7 +22,7 @@
         <profileitem
             distributor="1"
             key="/home/rodney/Repos/adai/tizen-metrics-app/certs/adai-distributor-90629FEC.p12"
-            password="***REMOVED***"
+            password=""
             ca="/home/rodney/tizen-studio/tools/certificate-generator/certificates/distributor/tizen-distributor-ca.cer"
             rootca=""/>
 

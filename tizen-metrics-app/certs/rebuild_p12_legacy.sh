@@ -2,7 +2,7 @@
 # Rebuild p12 files using legacy PBE algorithms compatible with Tizen CLI 2.x (Java)
 set -e
 CERTS=/home/rodney/Repos/adai/tizen-metrics-app/certs
-PASS=***REMOVED***
+PASS="${ADAI_CERT_PASSWORD:-$(cat "${CERTS}/adai-author.pwd")}"  # TD-603: never a literal here
 DIST_CA=/home/rodney/tizen-studio/tools/certificate-generator/certificates/distributor/tizen-distributor-ca.cer
 
 echo "==> Rebuilding adai-author.p12 (legacy algorithms)..."

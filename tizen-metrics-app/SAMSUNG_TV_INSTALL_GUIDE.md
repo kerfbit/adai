@@ -65,7 +65,7 @@ The author cert proves who published the app. Use the Samsung Tizen Extension to
 
 **Working author cert:**  
 - Path: `~/.tizen-extension-platform/server/sdktools/sdk-data/keystore/author/ADAI Dashboard_auth.p12`  
-- Password: `***REMOVED***`  
+- Password: the one you choose (kept only in the keystore's `.pwd` file, never in the repository)  
 - Subject: `CN=Rodney Vanmarter`  
 - Issuer: `O=Tizen Association, OU=Tizen Association, CN=Tizen Developers CA`  
 
@@ -82,7 +82,7 @@ curl -s -X POST http://localhost:45653/api/v1/generateSamsungCert \
   -H "Content-Type: application/json" \
   -d '{
     "profileName": "AdaiDashboard",
-    "password": "***REMOVED***",
+    "password": "<your author keystore password>",
     "certificateType": "distributor",
     "duidList": ["2DCIFS3MMTRFM"],
     "isTVSelected": true,
@@ -110,7 +110,7 @@ curl -s -X POST http://localhost:45653/api/v1/generateSamsungCert \
 **Verify the cert has your DUID:**
 ```bash
 openssl pkcs12 -in ~/SamsungCertificate/AdaiDashboard/distributor.p12 \
-  -passin pass:***REMOVED*** -nokeys -clcerts 2>/dev/null \
+  -passin file:"<author keystore>.pwd" -nokeys -clcerts 2>/dev/null \
   | openssl x509 -noout -text \
   | grep -A2 "Subject Alternative"
 # Expected: URI:URN:tizen:packageid=, URI:URN:tizen:deviceid=2DCIFS3MMTRFM
@@ -149,9 +149,9 @@ $TIZEN security-profiles add \
   -n "ADAI Samsung" \
   -A \
   -a "$AUTHOR_P12" \
-  -p "***REMOVED***" \
+  -p "$(cat "<author keystore>.pwd")" \
   -d "$DIST_P12" \
-  -dp "***REMOVED***"
+  -dp "$(cat "<distributor keystore>.pwd")"
 ```
 
 Verify:

@@ -1498,6 +1498,7 @@ foreach(_script_test IN ITEMS
     package_sycl_test.sh
     ai_machine_deploy_test.sh
     package_sycl_gpu_tests_test.sh
+    rekey_live_keystores_test.sh
     package_windows_test.sh
     run_chatbot_gui_test.sh
     run_chatbot_test.sh

@@ -5,7 +5,7 @@ CERTS=/home/rodney/Repos/adai/tizen-metrics-app/certs
 CERT_BASE=/home/rodney/tizen-studio/tools/certificate-generator/certificates
 
 AUTHOR_P12="${CERTS}/adai-author.p12"
-AUTHOR_PASS=***REMOVED***
+AUTHOR_PASS="${ADAI_CERT_PASSWORD:-$(cat "${CERTS}/adai-author.pwd")}"  # TD-603: never a literal here
 
 DIST_P12="${CERT_BASE}/distributor/sdk-public/tizen-distributor-signer.p12"
 DIST_CA="${CERT_BASE}/distributor/sdk-public/tizen-distributor-ca.cer"

@@ -3,7 +3,7 @@ set -e
 TIZEN=/home/rodney/tizen-studio/tools/ide/bin/tizen
 CERTS=/home/rodney/Repos/adai/tizen-metrics-app/certs
 DIST_CA=/home/rodney/tizen-studio/tools/certificate-generator/certificates/distributor/tizen-distributor-ca.cer
-PASS=***REMOVED***
+PASS="${ADAI_CERT_PASSWORD:-$(cat "${CERTS}/adai-author.pwd")}"  # TD-603: never a literal here
 
 echo "==> Removing old AdaiTV profile (if any)..."
 $TIZEN security-profiles remove -n AdaiTV 2>/dev/null && echo "  removed" || echo "  (not found, ok)"
