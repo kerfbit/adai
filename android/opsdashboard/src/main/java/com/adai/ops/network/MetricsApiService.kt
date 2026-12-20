@@ -1,8 +1,8 @@
 package com.adai.ops.network
 
 // @adai-status: beta        (capped by TD-047 — see TECHNICAL_DEBT.md)
-// @adai-version: 0.4.1
-// @adai-reviewed: 2026-09-23
+// @adai-version: 0.5.0
+// @adai-reviewed: 2026-12-20
 
 
 import com.adai.ops.network.dto.AggregateMetricsDto
@@ -15,6 +15,7 @@ import com.adai.ops.network.dto.MetricsAdminConfigDto
 import com.adai.ops.network.dto.MetricsHealthDto
 import com.adai.ops.network.dto.PaddingEfficiencyDto
 import com.adai.ops.network.dto.SampleHistoryDto
+import com.adai.ops.network.dto.SampleQualityResponseDto
 import com.adai.ops.network.dto.SessionStatusDto
 import com.adai.ops.network.dto.SessionsResponseDto
 import com.adai.ops.network.dto.SimpleStatusDto
@@ -72,6 +73,10 @@ interface MetricsApiService {
 
     @GET("api/sessions/{key}/metrics/padding-efficiency")
     suspend fun paddingEfficiency(@Path("key") key: String): PaddingEfficiencyDto
+
+    /** TD-558: per-sample quality reports (TD-273); 404 from a metrics_api_server older than November 4, 2026. */
+    @GET("api/sessions/{key}/metrics/sample-quality")
+    suspend fun sampleQuality(@Path("key") key: String): SampleQualityResponseDto
 
     @GET("api/sessions/{key}/metrics/lejepa")
     suspend fun lejepaMetrics(@Path("key") key: String): LejepaMetricsDto

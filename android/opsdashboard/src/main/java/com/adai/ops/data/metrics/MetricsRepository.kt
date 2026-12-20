@@ -1,8 +1,8 @@
 package com.adai.ops.data.metrics
 
 // @adai-status: beta        (capped by TD-047 — see TECHNICAL_DEBT.md)
-// @adai-version: 0.4.1
-// @adai-reviewed: 2026-09-23
+// @adai-version: 0.5.0
+// @adai-reviewed: 2026-12-20
 
 
 import com.adai.ops.network.ApiClientProvider
@@ -18,6 +18,7 @@ import com.adai.ops.network.dto.MetricsAdminConfigDto
 import com.adai.ops.network.dto.MetricsHealthDto
 import com.adai.ops.network.dto.PaddingEfficiencyDto
 import com.adai.ops.network.dto.SampleHistoryDto
+import com.adai.ops.network.dto.SampleQualityResponseDto
 import com.adai.ops.network.dto.SessionStatusDto
 import com.adai.ops.network.dto.SessionsResponseDto
 import com.adai.ops.network.dto.SimpleStatusDto
@@ -71,6 +72,10 @@ class MetricsRepository(
 
     suspend fun paddingEfficiency(key: String): ApiResult<PaddingEfficiencyDto> =
         safeApiCall { service().paddingEfficiency(key) }
+
+    /** TD-558: [ApiResult.NotFound] from a server without the route (older than November 4, 2026). */
+    suspend fun sampleQuality(key: String): ApiResult<SampleQualityResponseDto> =
+        safeApiCall { service().sampleQuality(key) }
 
     suspend fun lejepaMetrics(key: String): ApiResult<LejepaMetricsDto> =
         safeApiCall { service().lejepaMetrics(key) }

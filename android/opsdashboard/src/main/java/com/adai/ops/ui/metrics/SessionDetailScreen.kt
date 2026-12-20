@@ -1,8 +1,8 @@
 package com.adai.ops.ui.metrics
 
 // @adai-status: beta        (TD-048 — SessionDetailScreenConfirmActionTest.kt now covers the admin-action confirm-dialog flow; real-device run still unverified, see below)
-// @adai-version: 0.4.0
-// @adai-reviewed: 2026-11-14
+// @adai-version: 0.5.0
+// @adai-reviewed: 2026-12-20
 
 
 import androidx.compose.foundation.layout.Arrangement
@@ -203,7 +203,11 @@ private fun SessionDetailContent(
                 item { AdvancedDiagnosticsSection(it) }
                 item { HorizontalDivider() }
                 item { GenerationQualitySection(it) }
+                item { HorizontalDivider() }
             }
+
+            // TD-558: per-sample quality reports (chatbot sessions only).
+            sampleQualityItems(state.sampleQuality)
 
             if (epochs != null && epochs.epoch_losses.size >= 2) {
                 item {

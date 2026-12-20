@@ -2,6 +2,8 @@ package com.adai.ops.ui.metrics
 
 import com.adai.ops.data.metrics.MetricsRepository
 import com.adai.ops.network.dto.CurrentMetricsDto
+import com.adai.ops.network.dto.SampleQualityReportDto
+import com.adai.ops.network.dto.SampleQualityResponseDto
 import com.adai.ops.network.dto.SessionStatusDto
 import com.adai.ops.settings.OpsSettings
 import com.adai.ops.testutil.FakeApiClientProvider
@@ -137,5 +139,79 @@ class SessionDetailViewModelTest {
         viewModel.dismissActionMessage()
 
         assertNull(viewModel.uiState.value.actionMessage)
+    }
+
+    // ---- TD-558: per-sample quality reports -------------------------------------------------
+
+    @Test
+    fun `a chatbot session's sample-quality reports are read with the per-session history`() = runTest {
+        val service = FakeMetricsApiService(
+            currentMetricsResponse = { CurrentMetricsDto(current_loss = 0.5) },
+            sampleQualityResponse = {
+                SampleQualityResponseDto(reports = listOf(SampleQualityReportDto(epoch = 2, source = "loss", split = "train", mean = 0.3)))
+            },
+        )
+        val viewModel = SessionDetailViewModel("session-1", repository(service), FakeSettingsRepository())
+
+        val pollJob = backgroundScope.launch { viewModel.poll() }
+        testScheduler.runCurrent()
+
+        assertEquals(listOf("session-1"), service.sampleQualityCalls)
+        assertEquals(0.3, viewModel.uiState.value.sampleQuality!!.reports.single().mean!!, 0.0)
+        pollJob.cancel()
+    }
+
+    @Test
+    fun `an older server without the route reads as no reports, not an error or an eviction`() = runTest {
+        val service = FakeMetricsApiService(
+            currentMetricsResponse = { CurrentMetricsDto(current_loss = 0.5) },
+            sampleQualityResponse = { throw httpException(404) },
+        )
+        val viewModel = SessionDetailViewModel("session-1", repository(service), FakeSettingsRepository())
+        val events = mutableListOf<SessionDetailEvent>()
+        backgroundScope.launch { viewModel.events.collect { events += it } }
+
+        val pollJob = backgroundScope.launch { viewModel.poll() }
+        testScheduler.runCurrent()
+
+        val state = viewModel.uiState.value
+        assertTrue(state.sampleQuality!!.reports.isEmpty())
+        assertNull(state.error)
+        assertTrue(events.isEmpty())
+        pollJob.cancel()
+    }
+
+    @Test
+    fun `a failed sample-quality read keeps the error off the screen`() = runTest {
+        val service = FakeMetricsApiService(
+            currentMetricsResponse = { CurrentMetricsDto(current_loss = 0.5) },
+            sampleQualityResponse = { throw httpException(500, "{\"error\":\"boom\"}") },
+        )
+        val viewModel = SessionDetailViewModel("session-1", repository(service), FakeSettingsRepository())
+
+        val pollJob = backgroundScope.launch { viewModel.poll() }
+        testScheduler.runCurrent()
+
+        assertNull(viewModel.uiState.value.error)
+        assertNull(viewModel.uiState.value.sampleQuality)
+        pollJob.cancel()
+    }
+
+    @Test
+    fun `a LeJEPA session never asks for sample-quality reports`() = runTest {
+        val byLoss = FakeMetricsApiService(currentMetricsResponse = { CurrentMetricsDto(current_predictor_loss = 0.4) })
+        val vm1 = SessionDetailViewModel("1-host", repository(byLoss), FakeSettingsRepository())
+        val job1 = backgroundScope.launch { vm1.poll() }
+        testScheduler.runCurrent()
+        assertTrue(byLoss.sampleQualityCalls.isEmpty())
+        job1.cancel()
+
+        // Before its first epoch ends a LeJEPA session has no predictor loss yet; its key says what it is.
+        val byKey = FakeMetricsApiService(currentMetricsResponse = { CurrentMetricsDto(current_predictor_loss = -1.0) })
+        val vm2 = SessionDetailViewModel("lejepa-world-model", repository(byKey), FakeSettingsRepository())
+        val job2 = backgroundScope.launch { vm2.poll() }
+        testScheduler.runCurrent()
+        assertTrue(byKey.sampleQualityCalls.isEmpty())
+        job2.cancel()
     }
 }

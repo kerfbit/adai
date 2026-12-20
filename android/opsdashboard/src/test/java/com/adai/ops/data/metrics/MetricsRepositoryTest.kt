@@ -62,4 +62,14 @@ class MetricsRepositoryTest {
         assertEquals(1, body.size)
         assertTrue(body.getValue("enable_prometheus").jsonPrimitive.boolean)
     }
+
+    // TD-558: an older metrics_api_server has no sample-quality route.
+    @Test
+    fun `sampleQuality surfaces a 404 as NotFound`() = runTest {
+        val fakeService = FakeMetricsApiService(sampleQualityResponse = { throw com.adai.ops.testutil.httpException(404) })
+        val repository = MetricsRepository(FakeApiClientProvider(fakeService), FakeSettingsRepository())
+
+        assertTrue(repository.sampleQuality("s-1") is ApiResult.NotFound)
+        assertEquals(listOf("s-1"), fakeService.sampleQualityCalls)
+    }
 }

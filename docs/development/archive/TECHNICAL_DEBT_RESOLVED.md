@@ -1,10 +1,69 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (518 on December 20, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (519 on December 20, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
 ## Resolved Items
+
+### TD-558: Android Ops Dashboard Doesn't Show Per-Sample Quality Reports
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 20, 2026 | Android / Ops dashboard | Code fix (LOW, created November 4, 2026) |
+
+Description:
+Filed at the owner's request with TD-273. Since TD-273 the trainer sends `metrics_api_server` a per-sample quality report after every
+epoch: for each split, the distribution of each pair's score (`exp(-loss)`, or BLEU-4 / 100 from the opt-in generation backfill) as
+`count`/`mean`/`min`/`p10`/`median`/`p90`/`max`, plus the lowest-scoring pairs with their input and target text. The server serves them at
+`GET /api/sessions/{key}/metrics/sample-quality` (the newest 500, oldest first, in memory) and `…/metrics/db-sample-quality[?limit=N]`
+(the database), documented in [TRAINING_METRICS_API.md](../TRAINING_METRICS_API.md). The Android ops dashboard's session detail screen
+(`SessionDetailScreen.kt`) shows current metrics, advanced diagnostics, generation quality and per-epoch history charts, but nothing
+reads the new route, so the lowest-scoring pairs (the data the model fits worst: noisy, mislabelled or truncated examples) are only
+visible with `curl`.
+
+Action Items:
+
+- [x] `MetricsApiService.sampleQuality(key)` for `GET api/sessions/{key}/metrics/sample-quality`, with `SampleQualityResponseDto`/
+      `SampleQualityReportDto`/`LowQualitySampleDto` (nullable statistics: the server sends `null` for a non-finite value; keep
+      `ignoreUnknownKeys`), a `MetricsRepository.sampleQuality()` and a `sampleQuality` field in `SessionDetailUiState`, refreshed
+      with the other per-session reads in `SessionDetailViewModel`. (December 20, 2026: as named, in `MetricsDtos.kt` with every
+      statistic and `quality` a `Double?`; `SessionDetailViewModel` reads it every fifth tick with the epoch history, not for a LeJEPA
+      session (a predictor loss, or a `lejepa-` key before the first epoch ends); a 404 reads as an empty response, any other failure
+      keeps what is shown and isn't a screen error.)
+- [x] A "Sample quality" section on the session detail screen for chatbot sessions (not LeJEPA ones, which send no reports): for the
+      latest epoch, a row per split and source with count, mean, p10 and median; a per-epoch chart of the training and validation
+      `p10` and `mean` (`MetricHistoryChart`), so a falling worst decile is visible; and the latest report's lowest-scoring pairs as
+      an expandable list showing score, input and target (the server caps texts at 4 KiB; clip further in the list, full text on
+      expand). (`ui/metrics/SampleQualitySection.kt`: `summarizeSampleQuality()` takes the newest report's epoch, a row per source and
+      split (loss before generation, train before validation) with count, mean, p10 and median; `Sample Quality p10` and `mean` charts
+      per epoch of the loss score; the lowest pairs of the newest report's source, its validation report when there is one, clipped to
+      120 characters and expanded on a tap.)
+- [x] Say which score a report is (loss vs generation) and that higher is better; show "No sample-quality reports" for a session that
+      has none (an older trainer, `LOSS_QUALITY_BACKFILL=false`, or a LeJEPA pass), and tolerate a 404 from an older
+      `metrics_api_server`. (Each row reads `Train · loss score`, under `Epoch N · per-pair scores in [0, 1], higher is better`, with
+      a line per source saying what it is; `No sample-quality reports` otherwise.)
+- [x] Tests: DTO parsing including `null` statistics, the ViewModel state, and a Compose UI test of the section (empty, one split,
+      both splits, generation reports), matching the existing session-detail tests. (`SampleQualityDtoTest` (3),
+      `SampleQualitySummaryTest` (8), four `SessionDetailViewModelTest` cases, a `MetricsRepositoryTest` 404 case; seven
+      `SessionDetailScreenTest` cases on the Medium_Phone_API_35 emulator: no reports, a 404, one split, both splits, generation, a
+      pair that expands, and no section for LeJEPA. The six section tests were run once without the section and failed; all 150 unit
+      and 120 instrumented tests pass.)
+- [x] Update the file status tags, and note the section in [TRAINING_METRICS_API.md](../TRAINING_METRICS_API.md)'s sample-quality
+      entry (the ops dashboard has no operator guide of its own). (Tags bumped on the six changed files and the shared fake; the note
+      is in TRAINING_METRICS_API.md.)
+
+Location in code: `android/opsdashboard/src/main/java/com/adai/ops/network/MetricsApiService.kt`, `network/dto/`,
+`data/metrics/MetricsRepository.kt`, `ui/metrics/SessionDetailViewModel.kt`, `ui/metrics/SessionDetailScreen.kt`.
+
+Files to Modify:
+
+- `android/opsdashboard/src/main/java/com/adai/ops/network/MetricsApiService.kt` and a DTO file under `network/dto/`
+- `android/opsdashboard/src/main/java/com/adai/ops/data/metrics/MetricsRepository.kt`
+- `android/opsdashboard/src/main/java/com/adai/ops/ui/metrics/SessionDetailViewModel.kt`, `SessionDetailScreen.kt`
+- the matching tests under `android/opsdashboard/src/test/` (and `androidTest/` for the Compose UI test)
+
+---
 
 ### TD-601: Cancelling Settings From the Session Picker Leaves the Tizen Dashboard on No Session
 
@@ -6191,7 +6250,7 @@ Fix (November 4, 2026): the scores are reported to `metrics_api_server`.
   (the newest 500 in memory) and `GET …/metrics/db-sample-quality[?limit=N]`; a new `sample_quality` table in SQLite and Postgres,
   moved on archive and deleted by retention like the other per-session tables.
 
-Not done: neither dashboard shows the reports yet ([TD-558](../guides/TECHNICAL_DEBT.md#td-558-android-ops-dashboard-doesnt-show-per-sample-quality-reports) for Android, [TD-559](../guides/TECHNICAL_DEBT.md#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) for Tizen), and nothing reads a dataset's own `quality` field (TD-533).
+Not done: neither dashboard shows the reports yet ([TD-558](#td-558-android-ops-dashboard-doesnt-show-per-sample-quality-reports) for Android, [TD-559](../guides/TECHNICAL_DEBT.md#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) for Tizen), and nothing reads a dataset's own `quality` field (TD-533).
 
 Tests: `SampleQualitySummaryTest.StatisticsAndLowestPairs`; `MetricsTrackerWiringTest.ReportsLossQualityEachEpochAndKeepsPairMetadata`
 and `ReportsGenerationQualityAfterTrainingWhenEnabled` (real `train()` runs with a recording reporter); route tests
@@ -26749,7 +26808,7 @@ Unicode mode (one BPE unit per UTF-8 character, ISO/IEC 10646) is the default fo
 (GPT-2-style), applied in new vocabularies only. TD-560 is the tokenizer change, TD-561 a BLEU case mismatch that biases today's scores low
 (fixable now, independent of the rest), TD-562 vocabulary sizing and tooling, TD-563 the rebuild, retrain and deployment order.
 
-**November 4, 2026:** Filed [TD-558](../guides/TECHNICAL_DEBT.md#td-558-android-ops-dashboard-doesnt-show-per-sample-quality-reports) and
+**November 4, 2026:** Filed [TD-558](#td-558-android-ops-dashboard-doesnt-show-per-sample-quality-reports) and
 [TD-559](../guides/TECHNICAL_DEBT.md#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) at the owner's request with TD-273 (LOW): `metrics_api_server` now
 serves per-sample quality reports (`…/metrics/sample-quality`), but neither the Android ops dashboard nor the Tizen TV dashboard reads them.
 

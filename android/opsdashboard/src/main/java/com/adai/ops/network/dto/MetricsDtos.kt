@@ -1,8 +1,8 @@
 package com.adai.ops.network.dto
 
 // @adai-status: beta        (capped by TD-047 — see TECHNICAL_DEBT.md)
-// @adai-version: 0.5.0
-// @adai-reviewed: 2026-11-14
+// @adai-version: 0.6.0
+// @adai-reviewed: 2026-12-20
 
 
 import kotlinx.serialization.Serializable
@@ -224,4 +224,41 @@ data class MetricsAdminConfigDto(
     val enable_prometheus: Boolean = false,
     val staleness_threshold_seconds: Int = 0,
     val allow_control: Boolean = false,
+)
+
+/**
+ * TD-558: GET /api/sessions/{key}/metrics/sample-quality (TD-273). Reports oldest first, one per epoch,
+ * source ("loss": every pair scored exp(-loss) after each epoch; "generation": a generated reply's
+ * BLEU-4 / 100, once after training) and split ("train"/"validation"). Scores are in [0, 1], higher is
+ * better; the server writes a statistic that isn't finite as null, hence the nullable fields.
+ */
+@Serializable
+data class SampleQualityResponseDto(
+    val session_key: String = "",
+    val count: Int = 0,
+    val reports: List<SampleQualityReportDto> = emptyList(),
+)
+
+@Serializable
+data class SampleQualityReportDto(
+    val timestamp: Long = 0,
+    val epoch: Int = 0,
+    val source: String = "",
+    val split: String = "",
+    val count: Int = 0,
+    val mean: Double? = null,
+    val min: Double? = null,
+    val p10: Double? = null,
+    val median: Double? = null,
+    val p90: Double? = null,
+    val max: Double? = null,
+    /** The lowest-scoring pairs, lowest first (the trainer sends 5; texts cut to 4 KiB by the server). */
+    val lowest: List<LowQualitySampleDto> = emptyList(),
+)
+
+@Serializable
+data class LowQualitySampleDto(
+    val quality: Double? = null,
+    val input_text: String = "",
+    val target_text: String = "",
 )

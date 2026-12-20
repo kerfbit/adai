@@ -456,7 +456,7 @@ already-resolved items kept as historical design-rationale footnotes, not pendin
 trusting a `grep TD-NNN` alone; its Recommended Execution Order says what to take next. Resolved items,
 with the history these rows used to carry, are in
 [TECHNICAL_DEBT_RESOLVED.md](docs/development/archive/TECHNICAL_DEBT_RESOLVED.md). Currently open items
-(83 on December 20, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
+(82 on December 20, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
 reference doc that tracks it):
 
 | Tag | Description |
@@ -534,7 +534,6 @@ reference doc that tracks it):
 | TD-547 (MEDIUM) | GPU Training Does the Token Embeddings on the Host. Code fix landed October 19, 2026. Left: Verify on the oneAPI CPU device against the host path, as for TD-468; measure on ai-machine. (CPU device done; ai-machine open.). |
 | TD-553 (LOW) | Per-File Versions Have No Build Number. Left: Get the owner's decision on BUILD's reset behavior (monotonic recommended) (and 5 more). |
 | TD-554 (LOW) | No Aggregate Version per CMake Build. Left: Owner decision: the aggregation rules above (bump-from-baseline vs. another derivation), the build-metadata contents, and where the released… (and 5 more). |
-| TD-558 (LOW) | Android Ops Dashboard Doesn't Show Per-Sample Quality Reports. Left: `MetricsApiService.sampleQuality(key)` for `GET api/sessions/{key}/metrics/sample-quality`, with `SampleQualityResponseDto`/… (and 4 more). |
 | TD-559 (LOW) | Tizen Dashboard Doesn't Show Per-Sample Quality Reports. Code fix landed December 20, 2026 (a Sample Quality card and a Lowest-Scoring Pairs panel). Left: check it on a TV or the Tizen emulator (done in a desktop browser against a real `metrics_api_server`). See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
 | TD-562 (LOW) | Vocabulary Sizing and Tools Assume Lowercase Text. Code fix landed November 4, 2026 (real-data measurement pending). Left: Re-measure the token cost on the real training data (the registry pool) at the chosen vocabulary size before the rebuild, and record it next to the… |
 | TD-563 (MEDIUM) | Rebuild Vocabularies and Retrain With Case, and Deploy in Order. Format refusal landed November 4, 2026; rebuild, retrain and rollout pending (TD-358). Left: Deploy binaries with TD-560 everywhere (`incremental_trainer`/`trainer_service` hosts, `chatbot_api_server`, `vocab_builder`, any tool reading… (and 4 more). |

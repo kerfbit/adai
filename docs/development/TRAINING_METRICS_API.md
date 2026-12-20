@@ -438,6 +438,11 @@ the server keeps at most 20, texts cut to 4 KiB).
    "lowest":[{"quality":0.0089,"input_text":"question 9 about item 27","target_text":"answer 9 for item 63"}]}]}
 ```
 
+**Shown by** the Android ops dashboard's session detail screen (Sample Quality section, TD-558: the latest epoch's rows per source
+and split, per-epoch p10 and mean charts of the loss score, and the lowest-scoring pairs, tap to expand) and the Tizen TV dashboard
+(Sample Quality card and Lowest-Scoring Pairs panel, TD-559). Both show nothing for a LeJEPA session, which sends no reports, and
+treat a 404 from an older server as no reports.
+
 ---
 
 ### `GET /api/sessions/{key}/metrics/generation-quality`

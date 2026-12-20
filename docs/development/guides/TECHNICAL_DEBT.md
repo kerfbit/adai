@@ -6,9 +6,9 @@ are in [TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md).
 ## Overview
 
 **Last Updated:** December 20, 2026
-**Active Items:** 83 (7 high, 18 medium, 58 low)
+**Active Items:** 82 (7 high, 18 medium, 57 low)
 **Future Enhancements:** 16 open (19 listed: 1 withdrawn, 1 done, 1 moot)
-**Resolved Items:** 518 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
+**Resolved Items:** 519 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
 **Deferred Decisions:** 3
 
 **How items move (November 14, 2026).** An item stays here while any of its action items is open, a fix that has landed in code
@@ -17,17 +17,21 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 2026, 253 items whose fixes had landed with nothing left to do moved there, together with the dated notes in this overview about
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
-**Where things stand.** Of the 83 open items:
+**Where things stand.** Of the 82 open items:
 - **22 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
   retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); and 6 on Android
   releases and devices, a TV, a deployment cutover and a walk-through against a live server.
-- **61 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+- **60 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
+
+**December 20, 2026:** Closed [TD-558](../archive/TECHNICAL_DEBT_RESOLVED.md#td-558-android-ops-dashboard-doesnt-show-per-sample-quality-reports)
+(LOW): the Android ops dashboard's session detail screen has a Sample Quality section (rows per source and split, p10 and mean
+charts, the lowest-scoring pairs), tested on the emulator.
 
 **December 20, 2026:** [TD-559](#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) (LOW): the Tizen dashboard shows
 per-sample quality reports, a Sample Quality card and a Lowest-Scoring Pairs panel, checked in a desktop browser against a real
@@ -275,7 +279,7 @@ verified TD-387 at the cache level and TD-389's SYCL findings; both were amended
 
 ## Recommended Execution Order
 
-Rewritten November 14, 2026 for the open items (83 since TD-591 to TD-601 were filed and TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
+Rewritten November 14, 2026 for the open items (82 since TD-591 to TD-601 were filed and TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
 appear twice, where a run and code work are split. The earlier order, a log of the training-fix, data-delivery, trainer-speed, model-features, metrics and generation runs and of the
 per-file tiers, is in the archive's [archived execution-order notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-execution-order-notes).
 Re-derive this order when items move rather than trusting it blindly.
@@ -378,7 +382,7 @@ as TD-426 and TD-467 were:
 
 ### 9. Code work: clients
 
-- [TD-558](#td-558-android-ops-dashboard-doesnt-show-per-sample-quality-reports) (LOW): per-sample quality reports in the Android ops dashboard.
+- None open: TD-558 closed December 20, 2026; TD-559's remaining check on a TV is under 3.
 
 ### 10. Owner decisions, deferred features and process
 
@@ -471,7 +475,6 @@ as TD-426 and TD-467 were:
   - [TD-547: GPU Training Does the Token Embeddings on the Host](#td-547-gpu-training-does-the-token-embeddings-on-the-host)
   - [TD-553: Per-File Versions Have No Build Number](#td-553-per-file-versions-have-no-build-number)
   - [TD-554: No Aggregate Version per CMake Build](#td-554-no-aggregate-version-per-cmake-build)
-  - [TD-558: Android Ops Dashboard Doesn't Show Per-Sample Quality Reports](#td-558-android-ops-dashboard-doesnt-show-per-sample-quality-reports)
   - [TD-559: Tizen Dashboard Doesn't Show Per-Sample Quality Reports](#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports)
   - [TD-562: Vocabulary Sizing and Tools Assume Lowercase Text](#td-562-vocabulary-sizing-and-tools-assume-lowercase-text)
   - [TD-563: Rebuild Vocabularies and Retrain With Case, and Deploy in Order](#td-563-rebuild-vocabularies-and-retrain-with-case-and-deploy-in-order)
@@ -4394,50 +4397,6 @@ Location in code: `CMakeLists.txt`, `src/CMakeLists.txt`, `CMakePresets.json`, `
 
 ---
 
-### TD-558: Android Ops Dashboard Doesn't Show Per-Sample Quality Reports
-
-| Priority | Status | Component | Created | Effort Estimate |
-|----------|--------|-----------|---------|------------------|
-| LOW | Open | Android / Ops dashboard | November 4, 2026 | 3-5 hours |
-
-Description:
-Filed at the owner's request with TD-273. Since TD-273 the trainer sends `metrics_api_server` a per-sample quality report after every
-epoch: for each split, the distribution of each pair's score (`exp(-loss)`, or BLEU-4 / 100 from the opt-in generation backfill) as
-`count`/`mean`/`min`/`p10`/`median`/`p90`/`max`, plus the lowest-scoring pairs with their input and target text. The server serves them at
-`GET /api/sessions/{key}/metrics/sample-quality` (the newest 500, oldest first, in memory) and `…/metrics/db-sample-quality[?limit=N]`
-(the database), documented in [TRAINING_METRICS_API.md](../TRAINING_METRICS_API.md). The Android ops dashboard's session detail screen
-(`SessionDetailScreen.kt`) shows current metrics, advanced diagnostics, generation quality and per-epoch history charts, but nothing
-reads the new route, so the lowest-scoring pairs (the data the model fits worst: noisy, mislabelled or truncated examples) are only
-visible with `curl`.
-
-Action Items:
-
-- [ ] `MetricsApiService.sampleQuality(key)` for `GET api/sessions/{key}/metrics/sample-quality`, with `SampleQualityResponseDto`/
-      `SampleQualityReportDto`/`LowQualitySampleDto` (nullable statistics: the server sends `null` for a non-finite value; keep
-      `ignoreUnknownKeys`), a `MetricsRepository.sampleQuality()` and a `sampleQuality` field in `SessionDetailUiState`, refreshed with the
-      other per-session reads in `SessionDetailViewModel`.
-- [ ] A "Sample quality" section on the session detail screen for chatbot sessions (not LeJEPA ones, which send no reports): for the
-      latest epoch, a row per split and source with count, mean, p10 and median; a per-epoch chart of the training and validation `p10`
-      and `mean` (`MetricHistoryChart`), so a falling worst decile is visible; and the latest report's lowest-scoring pairs as an expandable
-      list showing score, input and target (the server caps texts at 4 KiB; clip further in the list, full text on expand).
-- [ ] Say which score a report is (loss vs generation) and that higher is better; show "No sample-quality reports" for a session that has
-      none (an older trainer, `LOSS_QUALITY_BACKFILL=false`, or a LeJEPA pass), and tolerate a 404 from an older `metrics_api_server`.
-- [ ] Tests: DTO parsing including `null` statistics, the ViewModel state, and a Compose UI test of the section (empty, one split, both
-      splits, generation reports), matching the existing session-detail tests.
-- [ ] Update the file status tags, and note the section in [TRAINING_METRICS_API.md](../TRAINING_METRICS_API.md)'s sample-quality entry (the ops dashboard has no operator guide of its own).
-
-Location in code: `android/opsdashboard/src/main/java/com/adai/ops/network/MetricsApiService.kt`, `network/dto/`,
-`data/metrics/MetricsRepository.kt`, `ui/metrics/SessionDetailViewModel.kt`, `ui/metrics/SessionDetailScreen.kt`.
-
-Files to Modify:
-
-- `android/opsdashboard/src/main/java/com/adai/ops/network/MetricsApiService.kt` and a DTO file under `network/dto/`
-- `android/opsdashboard/src/main/java/com/adai/ops/data/metrics/MetricsRepository.kt`
-- `android/opsdashboard/src/main/java/com/adai/ops/ui/metrics/SessionDetailViewModel.kt`, `SessionDetailScreen.kt`
-- the matching tests under `android/opsdashboard/src/test/` (and `androidTest/` for the Compose UI test)
-
----
-
 ### TD-559: Tizen Dashboard Doesn't Show Per-Sample Quality Reports
 
 | Priority | Status | Component | Created | Effort Estimate |
@@ -5420,16 +5379,16 @@ When resolving a debt item:
 
 ### By Priority
 
-Recomputed December 20, 2026 from the 83 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
+Recomputed December 20, 2026 from the 82 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
 that list when an item moves or a new one is filed.
 
 |Priority|Count|Percentage|
 |----------|-------|------------|
-|High|7|8%|
+|High|7|9%|
 |Medium|18|22%|
-|Low|58|70%|
+|Low|57|70%|
 
-**Total Active Items:** 83
+**Total Active Items:** 82
 
 ### By Component
 
@@ -5456,7 +5415,6 @@ that list when an item moves or a new one is filed.
 |Advanced / Quantization|1|
 |Advanced Features / Integration|1|
 |Android / CI|1|
-|Android / Ops dashboard|1|
 |Android / Testing|1|
 |Android / `app`, `opsdashboard`|1|
 |Build / Versioning|1|
@@ -5499,7 +5457,7 @@ that list when an item moves or a new one is filed.
 |Transformer / LLMEncoder|1|
 |World Model / SIGReg|1|
 
-**Total Estimated Effort (Active Items):** 232-399 hours as estimated (recomputed December 20, 2026; where an estimate adds
+**Total Estimated Effort (Active Items):** 229-394 hours as estimated (recomputed December 20, 2026; where an estimate adds
 retraining or other work, only its hours). Not counted, having no estimate in hours: TD-014 and
 TD-039 (none given), TD-171 and TD-563 (large: an architecture project and the retraining), TD-554 (1-2 days) and TD-573 (2-4 days,
 plus devices and a release).

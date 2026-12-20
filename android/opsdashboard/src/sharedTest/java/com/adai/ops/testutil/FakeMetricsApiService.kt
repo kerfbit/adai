@@ -1,8 +1,8 @@
 package com.adai.ops.testutil
 
 // @adai-status: beta        (in-memory fake backing both plain-JVM and instrumented tests, TD-048)
-// @adai-version: 0.1.0
-// @adai-reviewed: 2026-09-13
+// @adai-version: 0.2.0
+// @adai-reviewed: 2026-12-20
 
 
 import com.adai.ops.network.MetricsApiService
@@ -16,6 +16,7 @@ import com.adai.ops.network.dto.MetricsAdminConfigDto
 import com.adai.ops.network.dto.MetricsHealthDto
 import com.adai.ops.network.dto.PaddingEfficiencyDto
 import com.adai.ops.network.dto.SampleHistoryDto
+import com.adai.ops.network.dto.SampleQualityResponseDto
 import com.adai.ops.network.dto.SessionStatusDto
 import com.adai.ops.network.dto.SessionsResponseDto
 import com.adai.ops.network.dto.SimpleStatusDto
@@ -40,6 +41,7 @@ class FakeMetricsApiService(
     private val epochHistoryResponse: (String) -> EpochHistoryDto = { EpochHistoryDto() },
     private val lejepaMetricsResponse: (String) -> LejepaMetricsDto = { LejepaMetricsDto() },
     private val sampleHistoryResponse: (String, Int) -> SampleHistoryDto = { _, _ -> SampleHistoryDto() },
+    private val sampleQualityResponse: (String) -> SampleQualityResponseDto = { SampleQualityResponseDto() },
     private val endSessionResponse: (String) -> SimpleStatusDto = { SimpleStatusDto() },
     private val getAdminConfigResponse: () -> Response<MetricsAdminConfigDto> =
         { Response.success(MetricsAdminConfigDto()) },
@@ -49,6 +51,7 @@ class FakeMetricsApiService(
 
     val putAdminConfigCalls = mutableListOf<JsonObject>()
     val endSessionCalls = mutableListOf<String>()
+    val sampleQualityCalls = mutableListOf<String>()
 
     override suspend fun listSessions(): SessionsResponseDto = listSessionsResponse()
 
@@ -62,6 +65,11 @@ class FakeMetricsApiService(
 
     override suspend fun sampleHistory(key: String, maxRecords: Int): SampleHistoryDto =
         sampleHistoryResponse(key, maxRecords)
+
+    override suspend fun sampleQuality(key: String): SampleQualityResponseDto {
+        sampleQualityCalls += key
+        return sampleQualityResponse(key)
+    }
 
     override suspend fun dbHistory(key: String, from: String?, to: String?, limit: Int): DbHistoryDto = DbHistoryDto()
 
