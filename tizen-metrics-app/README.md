@@ -175,7 +175,8 @@ Settings are persisted in `localStorage` across app restarts.
 | `GET /api/session/epochs`   | Per-epoch loss history (chart)  |
 | `GET /api/sessions/{key}/metrics/lejepa` | LeJEPA sessions only: SIGReg loss, diagnostics and their per-epoch history |
 
-See [TRAINING_METRICS_API.md](../docs/TRAINING_METRICS_API.md) for full API reference.
+See [TRAINING_METRICS_API.md](../docs/development/TRAINING_METRICS_API.md) for full API reference, and
+[TizenMetricsApp.md](../docs/development/reference/source/TizenMetricsApp.md) for a code-traced reference to this app.
 
 ## Troubleshooting
 

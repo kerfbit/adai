@@ -456,7 +456,7 @@ already-resolved items kept as historical design-rationale footnotes, not pendin
 trusting a `grep TD-NNN` alone; its Recommended Execution Order says what to take next. Resolved items,
 with the history these rows used to carry, are in
 [TECHNICAL_DEBT_RESOLVED.md](docs/development/archive/TECHNICAL_DEBT_RESOLVED.md). Currently open items
-(83 on December 14, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
+(87 on December 20, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
 reference doc that tracks it):
 
 | Tag | Description |
@@ -544,3 +544,7 @@ reference doc that tracks it):
 | TD-593 (LOW) | One Failed Download Fails the Whole Training Pass. Left: Report each file's download result and train the files that arrived, releasing the failed ones (and 3 more). See [DataTransport.md](docs/development/reference/source/DataTransport.md). |
 | TD-594 (MEDIUM) | A Download That Outlasts Its FTP Token Can't Be Retried. Left: Let a retry get a fresh token from the registry instead of logging in again with the expired one (and 4 more; until then raise `ftp_token_ttl_minutes`). See [DataTransport.md](docs/development/reference/source/DataTransport.md). |
 | TD-597 (MEDIUM) | A GPU Build Can't Train a Chatbot Without a GPU. Left: bind the device optimizer only when `GPUManager::is_available()` and fall back to the host path (and 1 more). See [ChatbotTrainer.md](docs/development/reference/source/ChatbotTrainer.md). |
+| TD-598 (LOW) | Tizen Dashboard Overrides and Then Saves Over the Chosen Poll Interval. Left: Keep the user's choice apart from the interval in use, with an `Auto` button enabling `adaptPollInterval()` (and 3 more). See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
+| TD-599 (LOW) | Tizen Dashboard Polls Overlap, Pile Up and Can Show Older Results Over Newer Ones. Left: Schedule the next poll when the current one settles, or skip a tick while one is in flight (and 3 more). See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
+| TD-600 (LOW) | Tizen Loss Chart Draws Nothing for a Single Point. Left: Draw a lone point as its marker in `drawSeries()` (and 3 more). See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
+| TD-601 (LOW) | Cancelling Settings From the Session Picker Leaves the Tizen Dashboard on No Session. Left: When Settings closes with no session selected, reopen the picker, as Save does (and 3 more). See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
