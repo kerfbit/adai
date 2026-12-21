@@ -163,3 +163,6 @@ huggingface_data/*/parquet_info.json
 *.tar.gz
 intel-oneapi-toolkit-*.sh
 /test_encoder_decoder_*.lm_head
+
+# Owner's personal to-do list
+/TODO.md
