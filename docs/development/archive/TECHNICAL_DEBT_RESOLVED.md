@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (521 on December 20, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (522 on December 20, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,46 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-605: `get_samsung_dist_cert.py` Writes Its Private Key Where `.gitignore` Doesn't Reach
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 20, 2026 | Tizen / Packaging | Code fix (LOW, created December 20, 2026) |
+
+Description:
+Filed December 20, 2026, tracing the folder. The script writes the new distributor key to `certs/samsung_dist/distributor.raw.key`
+(unencrypted) and `distributor.pri`, and the keystore to `samsung-distributor.p12`. The `.gitignore` patterns
+(`/tizen-metrics-app/certs/*.key`, `*.p12`, `*.pwd`) match only the top level of `certs/`, and `.pri` isn't among them, so a
+`git add -A` after running it would commit the key, the way TD-602's keys were. The directory doesn't exist yet. The raw key is also
+left on disk after it is encrypted.
+
+Action Items:
+
+- [x] Ignore the whole `tizen-metrics-app/certs/samsung_dist/` directory (and `*.pri`, `*.raw.key` anywhere under `certs/`).
+      (December 20, 2026: `.gitignore` ignores `certs/samsung_dist/` and `*.key`, `*.pri`, `*.p12`, `*.pwd` at any depth under
+      `certs/`; its comment no longer says the old keys are still in history.)
+- [x] Delete `distributor.raw.key` once `distributor.pri` is written (or generate the key encrypted in one step). (One step:
+      `openssl genpkey -aes256`, so no raw key is written at all; the script did delete it, but only once encrypting had
+      succeeded. `build_p12()` no longer writes a decrypted copy to the temp directory either: `openssl pkcs12 -export` reads the
+      encrypted key with `-passin`. The directory is made mode 700, the key and keystore mode 600.)
+- [x] Update TizenMetricsApp.md §9.
+
+Found while testing: `build_p12()` exported with `-legacy` alone, which encrypts the certificates with RC2-40, and then read the
+keystore back without `-legacy`, which OpenSSL 3.0 can't do, so the step always failed here. It now uses SHA1 and 3DES throughout,
+as `rekey_live_keystores.sh` does, and reads it back with `-legacy`.
+
+Tests: `tests/scripts/test_get_samsung_dist_cert.py` (ctest `ScriptsTests_get_samsung_dist_cert`) gained 6: the key, CSR and
+keystore steps run with real `openssl` in a scratch directory, checking after every call that no unencrypted key is there or in the
+temp directory, including when a call fails part-way; the modes; and `git check-ignore` on every file the script writes. Five
+failed against the old code. Not checked: a keystore from a real Samsung-issued certificate with the Tizen CLI (the same
+parameters sign with it in `rekey_live_keystores.sh`).
+
+Location in code: `.gitignore`, `tizen-metrics-app/get_samsung_dist_cert.py` (`generate_key_and_csr()`).
+
+Related: TD-602, TD-603.
+
+---
 
 ### TD-604: `get_samsung_dist_cert.py` Sends the Samsung OAuth Token Without Verifying TLS
 

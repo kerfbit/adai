@@ -183,8 +183,8 @@ def generate_key_and_csr(output_dir: Path, duid: str, password: str):
     """Generate RSA-2048 private key and CSR with DUID as SubjectAltName using OpenSSL."""
     os.environ["ADAI_KEYSTORE_PW"] = password  # openssl reads env:, so the password stays out of ps
     output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.chmod(0o700)
 
-    raw_key_path = output_dir / "distributor.raw.key"
     pri_path = output_dir / "distributor.pri"
     csr_path = output_dir / "distributor.csr"
     san_conf_path = output_dir / "san.cnf"
@@ -207,13 +207,11 @@ URI.2 = URN:tizen:deviceid={duid}
 """
     san_conf_path.write_text(san_conf)
 
-    print("  Generating RSA-2048 key pair...")
-    run(["openssl", "genrsa", "-out", str(raw_key_path), "2048"])
-
-    print("  Encrypting private key...")
-    run(["openssl", "rsa", "-in", str(raw_key_path), "-out", str(pri_path),
-         "-aes256", "-passout", "env:ADAI_KEYSTORE_PW"])
-    raw_key_path.unlink(missing_ok=True)
+    # Generated encrypted in one step, so the key is never on disk in the clear (TD-605).
+    print("  Generating encrypted RSA-2048 key pair...")
+    run(["openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048",
+         "-aes256", "-pass", "env:ADAI_KEYSTORE_PW", "-out", str(pri_path)])
+    pri_path.chmod(0o600)
     print(f"  Saved private key: {pri_path}")
 
     print("  Generating CSR with DUID SAN...")
@@ -330,33 +328,26 @@ def call_samsung_ca(url: str, access_token: str, user_id: str, csr_path: Path, o
 def build_p12(crt_path: Path, pri_path: Path, ca_cert_path: str, p12_path: str, password: str):
     """Combine signed cert + private key + CA cert into a PKCS#12 using openssl."""
     os.environ["ADAI_KEYSTORE_PW"] = password  # openssl reads env:, so the password stays out of ps
-    import tempfile
 
-    # Decrypt private key to temp file for openssl pkcs12
-    tmp_key = tempfile.NamedTemporaryFile(suffix=".key", delete=False)
-    tmp_key.close()
-    try:
-        run(["openssl", "rsa",
-             "-in", str(pri_path), "-passin", "env:ADAI_KEYSTORE_PW",
-             "-out", tmp_key.name])
-
-        # Build p12: key + signed cert + CA cert, using legacy PBE for Tizen CLI compat
-        run(["openssl", "pkcs12", "-export",
-             "-inkey", tmp_key.name,
-             "-in", str(crt_path),
-             "-certfile", ca_cert_path,
-             "-out", p12_path,
-             "-passout", "env:ADAI_KEYSTORE_PW",
-             "-name", "samsung-distributor",
-             "-legacy",          # SHA1+3DES — required for Java/Tizen CLI
-             ])
-        print(f"  ✓ PKCS#12 saved: {p12_path}")
-        # Verify it's readable
-        run(["openssl", "pkcs12", "-in", p12_path,
-             "-passin", "env:ADAI_KEYSTORE_PW", "-noout", "-info"], capture=True)
-        print("  ✓ P12 verified readable")
-    finally:
-        os.unlink(tmp_key.name)
+    # Build p12: key + signed cert + CA cert. openssl reads the encrypted key itself, so no
+    # decrypted copy is written (TD-605). SHA1 + 3DES for the Java-based Tizen CLI, the same
+    # as rekey_live_keystores.sh; -legacy alone would encrypt the certificates with RC2-40.
+    run(["openssl", "pkcs12", "-export",
+         "-inkey", str(pri_path),
+         "-passin", "env:ADAI_KEYSTORE_PW",
+         "-in", str(crt_path),
+         "-certfile", ca_cert_path,
+         "-out", p12_path,
+         "-passout", "env:ADAI_KEYSTORE_PW",
+         "-name", "samsung-distributor",
+         "-legacy", "-keypbe", "PBE-SHA1-3DES", "-certpbe", "PBE-SHA1-3DES", "-macalg", "sha1",
+         ])
+    os.chmod(p12_path, 0o600)
+    print(f"  ✓ PKCS#12 saved: {p12_path}")
+    # Verify it's readable
+    run(["openssl", "pkcs12", "-legacy", "-in", p12_path,
+         "-passin", "env:ADAI_KEYSTORE_PW", "-noout", "-info"], capture=True)
+    print("  ✓ P12 verified readable")
 
 
 

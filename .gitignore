@@ -52,17 +52,16 @@ checkpoints/
 __pycache__/
 *.pyc
 
-# Tizen app signing secrets (private keys, keystores, keystore passwords) — these
-# were committed in full back in b90bd68 and are still present in git history on
-# both remotes; this only stops NEW commits from re-adding them. See the audit
-# finding discussed 2026-09-10 — rotating the Samsung certs and/or purging
-# history is a decision for whoever owns the Samsung developer account, not
-# something this rule fixes on its own. The .crt (public certificate) files,
-# profiles.xml, tv_duid.txt, and the *.sh tooling are not secrets and stay
-# tracked.
-/tizen-metrics-app/certs/*.key
-/tizen-metrics-app/certs/*.p12
-/tizen-metrics-app/certs/*.pwd
+# Tizen app signing secrets (private keys, keystores, keystore passwords). Keys
+# committed before September 10, 2026 were purged from history on December 20,
+# 2026 (TD-602). The .crt (public certificate) files, profiles.xml, tv_duid.txt
+# and the *.sh tooling are not secrets and stay tracked. Everything
+# get_samsung_dist_cert.py writes goes to certs/samsung_dist/ (TD-605).
+/tizen-metrics-app/certs/**/*.key
+/tizen-metrics-app/certs/**/*.pri
+/tizen-metrics-app/certs/**/*.p12
+/tizen-metrics-app/certs/**/*.pwd
+/tizen-metrics-app/certs/samsung_dist/
 
 # IDE and editor files
 .vscode/
