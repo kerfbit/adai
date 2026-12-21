@@ -1530,6 +1530,7 @@ if(Python3_Interpreter_FOUND)
         test_fix_markdown_lint.py
         test_monitor_training.py
         test_serve_dashboard.py
+        test_get_samsung_dist_cert.py
     )
         string(REPLACE "test_" "" _py_test_name "${_py_test}")
         string(REPLACE ".py" "" _py_test_name "${_py_test_name}")

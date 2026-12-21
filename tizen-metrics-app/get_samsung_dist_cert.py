@@ -258,8 +258,22 @@ def multipart_form(fields: dict, files: dict, boundary: str) -> bytes:
     return body.encode("utf-8")
 
 
-def call_samsung_ca(url: str, access_token: str, user_id: str, csr_path: Path, output_path: Path) -> bool:
-    """POST CSR to Samsung CA, save response cert."""
+def samsung_ca_context(cafile: str | None = None) -> ssl.SSLContext:
+    """A TLS context that checks the Samsung CA service's certificate and hostname (TD-604).
+
+    The service's certificate chains to a public CA in the system store, so the default
+    context is enough; `cafile` replaces the system store, for a test server.
+    """
+    return ssl.create_default_context(cafile=cafile)
+
+
+def call_samsung_ca(url: str, access_token: str, user_id: str, csr_path: Path, output_path: Path,
+                    context: ssl.SSLContext | None = None) -> bool:
+    """POST CSR to Samsung CA, save response cert.
+
+    The request carries the Samsung account's OAuth token, so it is sent only to a server
+    whose certificate and hostname check out; otherwise this raises RuntimeError.
+    """
     boundary = f"----{int(time.time() * 1000)}"
     csr_content = csr_path.read_text()
 
@@ -277,9 +291,7 @@ def call_samsung_ca(url: str, access_token: str, user_id: str, csr_path: Path, o
     body = multipart_form(fields, files, boundary)
     content_type = f"multipart/form-data; boundary={boundary}"
 
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
+    ctx = context if context is not None else samsung_ca_context()
 
     req = urllib.request.Request(
         url,
@@ -306,6 +318,10 @@ def call_samsung_ca(url: str, access_token: str, user_id: str, csr_path: Path, o
     except urllib.error.HTTPError as e:
         body_err = e.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"Samsung CA API error {e.code}: {body_err[:500]}")
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, ssl.SSLCertVerificationError):
+            raise RuntimeError(f"Samsung CA server certificate failed verification, nothing sent: {e.reason}")
+        raise RuntimeError(f"Samsung CA API unreachable: {e.reason}")
 
 
 # ──────────────────────────────────────────────

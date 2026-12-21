@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (520 on December 20, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (521 on December 20, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,37 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-604: `get_samsung_dist_cert.py` Sends the Samsung OAuth Token Without Verifying TLS
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 20, 2026 | Tizen / Packaging | Code fix (MEDIUM, created December 20, 2026) |
+
+Description:
+Filed December 20, 2026, tracing the folder. `call_samsung_ca()` posts the CSR to Samsung's certificate service
+(`svdca.samsungqbe.com`) with the Samsung account's OAuth access token, through an `ssl` context with `check_hostname = False` and
+`verify_mode = CERT_NONE`. Anyone on the network path can impersonate the service, take the token (access to the Samsung account
+as far as it reaches) and hand back a certificate of their choice.
+
+Action Items:
+
+- [x] Use the default verified context (`ssl.create_default_context()` unchanged); if Samsung's chain needs a CA the system lacks,
+      pass that CA as `cafile`, not verification off. (December 20, 2026: `samsung_ca_context()` is the default context; the
+      service's certificate, `*.samsungqbe.com` from Thawte TLS RSA CA G1, chains to the system store, so no CA file is needed. A
+      failed certificate or hostname check raises `RuntimeError` naming it, before the token is sent.)
+- [x] Test (or check by hand against the real service) that the request succeeds verified and fails against a self-signed host.
+      (`tests/scripts/test_get_samsung_dist_cert.py`, ctest `ScriptsTests_get_samsung_dist_cert`: against a local HTTPS server, an
+      untrusted certificate and a trusted one for another host are both refused with nothing received, and a trusted one succeeds.
+      It failed against the old code, which sent the token to the untrusted server. A TLS handshake with the real service passes
+      with the new context; no request was sent.)
+- [x] Update TizenMetricsApp.md §8 and §9.
+
+Location in code: `tizen-metrics-app/get_samsung_dist_cert.py` (`call_samsung_ca()`).
+
+Related: TD-603.
+
+---
 
 ### TD-603: Tizen Keystore Passwords Are Still in Tracked Files
 
