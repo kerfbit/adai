@@ -6,9 +6,9 @@ are in [TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md).
 ## Overview
 
 **Last Updated:** December 20, 2026
-**Active Items:** 88 (7 high, 21 medium, 60 low)
+**Active Items:** 87 (7 high, 20 medium, 60 low)
 **Future Enhancements:** 16 open (19 listed: 1 withdrawn, 1 done, 1 moot)
-**Resolved Items:** 519 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
+**Resolved Items:** 520 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
 **Deferred Decisions:** 3
 
 **How items move (November 14, 2026).** An item stays here while any of its action items is open, a fix that has landed in code
@@ -17,17 +17,23 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 2026, 253 items whose fixes had landed with nothing left to do moved there, together with the dated notes in this overview about
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
-**Where things stand.** Of the 88 open items:
+**Where things stand.** Of the 87 open items:
 - **23 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
   retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); and 7 on Android
   releases and devices, a TV, the Samsung developer account (TD-602), a deployment cutover and a walk-through against a live server.
-- **65 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+- **64 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
+
+**December 20, 2026:** TD-602's leaked Tizen keys turned out not to sign the app, but the live keystores' password was tracked.
+Both remotes' history was rewritten to remove the keys and every leaked password ([commit map](../archive/td602-commit-map.txt);
+835 of 930 hashes changed), [TD-603](../archive/TECHNICAL_DEBT_RESOLVED.md#td-603-tizen-keystore-passwords-are-still-in-tracked-files)
+(MEDIUM) closed with the passwords out of every tracked file, and `certs/rekey_live_keystores.sh` written for the owner to put the
+live keystores under a new password. Left on TD-602: that run, and GitHub Support for PR #1's ref.
 
 **December 20, 2026:** Filed [TD-602](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history) to [TD-607](#td-607-get_tv_duidsh-rejects-this-tvs-duid-and-can-save-a-guessed-one), found tracing the rest of
 `tizen-metrics-app/` (its packaging, signing and install scripts) when the reference-doc convention was extended to the folder: the TV
@@ -286,7 +292,7 @@ verified TD-387 at the cache level and TD-389's SYCL findings; both were amended
 
 ## Recommended Execution Order
 
-Rewritten November 14, 2026 for the open items (88 since TD-591 to TD-607 were filed and TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
+Rewritten November 14, 2026 for the open items (87 since TD-591 to TD-607 were filed and TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
 appear twice, where a run and code work are split. The earlier order, a log of the training-fix, data-delivery, trainer-speed, model-features, metrics and generation runs and of the
 per-file tiers, is in the archive's [archived execution-order notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-execution-order-notes).
 Re-derive this order when items move rather than trusting it blindly.
@@ -333,7 +339,7 @@ cased vocabulary (TD-560) need new weights. So the next real training run starts
 - [TD-172](#td-172-incremental_trainers-serve-command-embeds-the-always-on-service-in-the-same-binary-as-its-cli-commands) (MEDIUM): cut a live host over to `trainer_service` (unit file and binaries).
 - [TD-164](#td-164-chatbot-guidemd-needs-a-live-pair-verification-pass) (LOW): walk `chatbot-guide.md` against a live `chatbot_api_server` and `chatbot` pair.
 - [TD-559](#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) (LOW): check the Tizen dashboard's sample-quality card and panel on a TV (or the Tizen emulator); the code landed December 20, 2026.
-- [TD-602](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history) (MEDIUM): decide on and carry out rotating the Tizen signing keys committed March 8 to September 10, 2026, and whether to purge them from both remotes' history (the Samsung developer account and a TV).
+- [TD-602](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history) (MEDIUM): run `certs/rekey_live_keystores.sh` and ask GitHub Support to drop PR #1's ref; the history purge is done (December 20, 2026).
 
 ### 4. Code work: training and data
 
@@ -390,8 +396,7 @@ as TD-426 and TD-467 were:
 
 ### 9. Code work: clients
 
-- Tizen packaging and signing scripts: [TD-604](#td-604-get_samsung_dist_certpy-sends-the-samsung-oauth-token-without-verifying-tls) (MEDIUM, TLS verification for the Samsung token), [TD-603](#td-603-tizen-keystore-passwords-are-still-in-tracked-files) (MEDIUM, the keystore passwords
-  in tracked files), then [TD-605](#td-605-get_samsung_dist_certpy-writes-its-private-key-where-gitignore-doesnt-reach) (LOW), [TD-606](#td-606-stale-tizen-signing-output-is-tracked-at-the-top-of-the-app-folder) (LOW) and [TD-607](#td-607-get_tv_duidsh-rejects-this-tvs-duid-and-can-save-a-guessed-one) (LOW). TD-603's password rotation goes with TD-602 (under 3).
+- Tizen packaging and signing scripts: [TD-604](#td-604-get_samsung_dist_certpy-sends-the-samsung-oauth-token-without-verifying-tls) (MEDIUM, TLS verification for the Samsung token), then [TD-605](#td-605-get_samsung_dist_certpy-writes-its-private-key-where-gitignore-doesnt-reach) (LOW), [TD-606](#td-606-stale-tizen-signing-output-is-tracked-at-the-top-of-the-app-folder) (LOW) and [TD-607](#td-607-get_tv_duidsh-rejects-this-tvs-duid-and-can-save-a-guessed-one) (LOW).
 
 ### 10. Owner decisions, deferred features and process
 
@@ -494,7 +499,6 @@ as TD-426 and TD-467 were:
   - [TD-594: A Download That Outlasts Its FTP Token Can't Be Retried](#td-594-a-download-that-outlasts-its-ftp-token-cant-be-retried)
   - [TD-597: A GPU Build Can't Train a Chatbot Without a GPU](#td-597-a-gpu-build-cant-train-a-chatbot-without-a-gpu)
   - [TD-602: Tizen Signing Keys and Keystore Passwords Are in Public Git History](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history)
-  - [TD-603: Tizen Keystore Passwords Are Still in Tracked Files](#td-603-tizen-keystore-passwords-are-still-in-tracked-files)
   - [TD-604: `get_samsung_dist_cert.py` Sends the Samsung OAuth Token Without Verifying TLS](#td-604-get_samsung_dist_certpy-sends-the-samsung-oauth-token-without-verifying-tls)
   - [TD-605: `get_samsung_dist_cert.py` Writes Its Private Key Where `.gitignore` Doesn't Reach](#td-605-get_samsung_dist_certpy-writes-its-private-key-where-gitignore-doesnt-reach)
   - [TD-606: Stale Tizen Signing Output Is Tracked at the Top of the App Folder](#td-606-stale-tizen-signing-output-is-tracked-at-the-top-of-the-app-folder)
@@ -4870,7 +4874,7 @@ Related: TD-468 (archived), TD-547.
 
 | Priority | Status | Component | Created | Effort Estimate |
 |----------|--------|-----------|---------|------------------|
-| MEDIUM | Open | Tizen / Packaging | December 20, 2026 | 2-4 hours, plus the Samsung account and a TV |
+| MEDIUM | Open — history purged December 20, 2026; the owner's re-key run and a GitHub Support request remain | Tizen / Packaging | December 20, 2026 | 2-4 hours, plus the Samsung account and a TV |
 
 Description:
 Filed December 20, 2026, tracing `tizen-metrics-app/` for [TizenMetricsApp.md](../reference/source/TizenMetricsApp.md) §8. The TV
@@ -4881,47 +4885,43 @@ rotation and purging to the Samsung developer account's owner; nothing tracked t
 from both remotes, including the public `kerfbit` mirror. Anyone with the author key can sign a package that a TV accepts as an
 upgrade of this app (a TV in developer mode, with a distributor certificate it trusts).
 
+**Found December 20, 2026: the leaked keys don't sign the app.** A package signed with the live `ADAI Samsung` profile carries an
+author certificate `CN = Rodney Vanmarter` (public key `a209e8bf…`, from the Samsung extension's `ADAI Dashboard_auth.p12`) and a
+Samsung-issued distributor (`24781fa8…`, `~/SamsungCertificate/AdaiDashboard/distributor.p12`); the committed ones were `ADAI
+Author` (`88ab6ca8…`) and two self-signed distributors (`775b7e0d…`, `50f05239…`), from abandoned early attempts. Neither live
+keystore file was ever committed. But both opened with a password literal tracked in `get_samsung_dist_cert.py` (and printed in
+`SAMSUNG_TV_INSTALL_GUIDE.md` beside the live author keystore's path), so the live keys were one stolen file away.
+
 Action Items:
 
-- [ ] Owner decision: rotate (a new author certificate and keystores, new passwords), and whether to purge the history of both
-      remotes as well (rewrites every commit since March 8; every clone and worktree must re-clone).
-- [ ] Rotate: generate the new author key and keystores, register them in the security profile `deploy.sh` uses, and reinstall
-      the app on the TV (a new author certificate can't upgrade the installed app: uninstall it first).
-- [ ] If purging: remove the paths from history on both remotes (e.g. `git filter-repo --path … --invert-paths`), force-push, and
-      ask GitHub to drop cached views of the old commits.
-- [ ] Record the outcome in TizenMetricsApp.md §9.
+- [x] Owner decision: rotate (a new author certificate and keystores, new passwords), and whether to purge the history of both remotes
+      as well (rewrites every commit since March 8; every clone and worktree must re-clone). (December 20, 2026: re-encrypt the live
+      keystores under a new password, same keys, so no reinstall; and purge both remotes.)
+- [ ] Rotate: generate the new author key and keystores, register them in the security profile `deploy.sh` uses, and reinstall the app
+      on the TV (a new author certificate can't upgrade the installed app: uninstall it first). (Instead of new keys, which never
+      leaked: `certs/rekey_live_keystores.sh` re-encrypts both live keystores under a new random password kept only in mode-600 `.pwd`
+      files, re-adds the profile and signs a test package; `tests/scripts/rekey_live_keystores_test.sh`, 16 checks against throwaway
+      keystores. **Not yet run: the owner runs it.**)
+- [x] If purging: remove the paths from history on both remotes (e.g. `git filter-repo --path … --invert-paths`), force-push, and ask
+      GitHub to drop cached views of the old commits. (Done December 20, 2026 with `git filter-repo`: the `certs/*.key`, `*.p12`,
+      `*.pwd` paths removed and every leaked password value replaced in contents and messages, in a mirror of this checkout; verified
+      (no path, no value in any of 17,969 objects, today's tree unchanged), then force-pushed with leases: `main` to both remotes,
+      origin's two `claude/…` branches. A fresh clone of the public mirror has no path and no value. 835 of 930 hashes changed;
+      [td602-commit-map.txt](../archive/td602-commit-map.txt) maps them. Left: GitHub keeps `refs/pull/1/head` on `rjv717/adai`, which
+      reaches the March 8 commits, and cached views; only GitHub Support can remove them.)
+- [x] Record the outcome in TizenMetricsApp.md §9. (TizenMetricsApp.md §8 and §9.)
 
 Location in code: `tizen-metrics-app/certs/` (history), `.gitignore`.
 
-Related: TD-603 (passwords still tracked), TD-606.
+- [ ] Run `certs/rekey_live_keystores.sh` (it asks for the current password, hidden); then `deploy.sh` still installs.
+- [ ] Ask GitHub Support to remove `refs/pull/1/head` (PR #1, merged March 11) from `rjv717/adai` and to purge cached views of the
+      old commits.
+- [ ] Other clones and worktrees: the local-only branches (`feature/abnormal-sample-handling`,
+      `copilot/worktree-2026-03-23T08-48-41`, `fix/conversationcontext-keep-system-message-td125`, `claude/hippocampal-memory-adai-183390`,
+      `claude/objective-gates-2cf766`) and the local `claude/gracious-chebyshev-52123a`/`claude/great-wright-fda2f1` still sit on
+      the old history; move them onto the rewritten commits (or drop them) and never push them as they are.
 
----
-
-### TD-603: Tizen Keystore Passwords Are Still in Tracked Files
-
-| Priority | Status | Component | Created | Effort Estimate |
-|----------|--------|-----------|---------|------------------|
-| MEDIUM | Open | Tizen / Packaging | December 20, 2026 | 1-2 hours |
-
-Description:
-Filed December 20, 2026, with TD-602. The keystore passwords are string literals in tracked files today, pushed to both remotes:
-`certs/profiles.xml` (two `password` attributes), `certs/rebuild_p12.sh`, `certs/rebuild_p12_legacy.sh`, `certs/register_profile.sh`,
-`certs/register_profile_official.sh` (its distributor password is the Tizen SDK's published one for its public signer; its author
-password isn't) and `get_samsung_dist_cert.py` (`AUTHOR_PASSWORD`, `DIST_PASSWORD`). `1ee8ae9b` described these files as not secret.
-The scripts also pass the passwords to `openssl` and `tizen` on the command line, where other local users can see them in `ps`.
-
-Action Items:
-
-- [ ] Read the passwords from the gitignored `.pwd` files (or the environment) instead of literals, in every script; pass them
-      to `openssl` with `-passin file:`/`-passout file:` (or `env:`) rather than `pass:`.
-- [ ] Replace the tracked `profiles.xml` with a template without passwords (the `tizen` CLI keeps its own under the extension's
-      `sdk-data`), or stop tracking it.
-- [ ] Rotate the passwords with TD-602 (they are in history whatever happens here).
-- [ ] Update TizenMetricsApp.md §8 and §9.
-
-Location in code: `tizen-metrics-app/certs/*.sh`, `certs/profiles.xml`, `tizen-metrics-app/get_samsung_dist_cert.py`.
-
-Related: TD-602, TD-605.
+Related: TD-603 (archived: the passwords taken out of tracked files), TD-606.
 
 ---
 
@@ -5554,22 +5554,22 @@ When resolving a debt item:
 
 ### By Priority
 
-Recomputed December 20, 2026 from the 88 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
+Recomputed December 20, 2026 from the 87 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
 that list when an item moves or a new one is filed.
 
 |Priority|Count|Percentage|
 |----------|-------|------------|
 |High|7|8%|
-|Medium|21|24%|
-|Low|60|68%|
+|Medium|20|23%|
+|Low|60|69%|
 
-**Total Active Items:** 88
+**Total Active Items:** 87
 
 ### By Component
 
 |Component|Count|
 |----------------------|-------|
-|Tizen / Packaging|6|
+|Tizen / Packaging|5|
 |Data / FtpDataServer|3|
 |GPU / Kernels|3|
 |Attention / CrossAttention|2|
@@ -5633,7 +5633,7 @@ that list when an item moves or a new one is filed.
 |Transformer / LLMEncoder|1|
 |World Model / SIGReg|1|
 
-**Total Estimated Effort (Active Items):** 235-403 hours as estimated (recomputed December 20, 2026; where an estimate adds
+**Total Estimated Effort (Active Items):** 234-401 hours as estimated (recomputed December 20, 2026; where an estimate adds
 retraining or other work, only its hours). Not counted, having no estimate in hours: TD-014 and
 TD-039 (none given), TD-171 and TD-563 (large: an architecture project and the retraining), TD-554 (1-2 days) and TD-573 (2-4 days,
 plus devices and a release).

@@ -1,10 +1,47 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (519 on December 20, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (520 on December 20, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
+**Commit hashes.** On December 20, 2026 the repository's history was rewritten (TD-602). A commit hash in an entry written before
+then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
+
 ## Resolved Items
+
+### TD-603: Tizen Keystore Passwords Are Still in Tracked Files
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 20, 2026 | Tizen / Packaging | Code fix (MEDIUM, created December 20, 2026) |
+
+Description:
+Filed December 20, 2026, with TD-602. The keystore passwords are string literals in tracked files today, pushed to both remotes:
+`certs/profiles.xml` (two `password` attributes), `certs/rebuild_p12.sh`, `certs/rebuild_p12_legacy.sh`, `certs/register_profile.sh`,
+`certs/register_profile_official.sh` (its distributor password is the Tizen SDK's published one for its public signer; its author
+password isn't) and `get_samsung_dist_cert.py` (`AUTHOR_PASSWORD`, `DIST_PASSWORD`). `1ee8ae9b` described these files as not secret.
+The scripts also pass the passwords to `openssl` and `tizen` on the command line, where other local users can see them in `ps`.
+
+Action Items:
+
+- [x] Read the passwords from the gitignored `.pwd` files (or the environment) instead of literals, in every script; pass them to
+      `openssl` with `-passin file:`/`-passout file:` (or `env:`) rather than `pass:`. (December 20, 2026: the `certs/` scripts read
+      `ADAI_CERT_PASSWORD` or `adai-author.pwd`, and give it to `openssl` as `env:PASS`; `get_samsung_dist_cert.py` reads
+      `ADAI_AUTHOR_PASSWORD`/`ADAI_DIST_PASSWORD` or the keystores' `.pwd` files, creating a random one for a new distributor
+      keystore, and gives `openssl` `env:ADAI_KEYSTORE_PW`. The `tizen` CLI takes passwords only as arguments, so `security-profiles
+      add` still shows them to `ps` briefly. A scan of every tracked file finds no leaked value.)
+- [x] Replace the tracked `profiles.xml` with a template without passwords (the `tizen` CLI keeps its own under the extension's
+      `sdk-data`), or stop tracking it. (Its `password` attributes are empty; the install guide points at the `.pwd` files instead of
+      printing the password.)
+- [x] Rotate the passwords with TD-602 (they are in history whatever happens here). (Carried by TD-602:
+      `certs/rekey_live_keystores.sh`, and the history purge.)
+- [x] Update TizenMetricsApp.md §8 and §9. (Done.)
+
+Location in code: `tizen-metrics-app/certs/*.sh`, `certs/profiles.xml`, `tizen-metrics-app/get_samsung_dist_cert.py`.
+
+Related: TD-602, TD-605.
+
+---
 
 ### TD-558: Android Ops Dashboard Doesn't Show Per-Sample Quality Reports
 
