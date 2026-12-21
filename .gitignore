@@ -62,6 +62,10 @@ __pycache__/
 /tizen-metrics-app/certs/**/*.p12
 /tizen-metrics-app/certs/**/*.pwd
 /tizen-metrics-app/certs/samsung_dist/
+# Output of signing the folder itself instead of deploy.sh's staged copy (TD-606)
+/tizen-metrics-app/author-signature.xml
+/tizen-metrics-app/signature*.xml
+/tizen-metrics-app/.manifest.tmp
 
 # IDE and editor files
 .vscode/

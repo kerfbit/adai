@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (522 on December 20, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (523 on December 21, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,37 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-606: Stale Tizen Signing Output Is Tracked at the Top of the App Folder
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 21, 2026 | Tizen / Packaging | Files removed (LOW, created December 20, 2026) |
+
+Description:
+Filed December 20, 2026, tracing the folder. `tizen-metrics-app/author-signature.xml`, `signature1.xml` and `.manifest.tmp` are
+tracked output of an early signing run over the whole folder rather than a staged copy: their signed file lists include the READMEs,
+`deploy.sh` and every file in `certs/`, the private keys and password files of TD-602 among them. Nothing uses them (`deploy.sh` and
+`get_samsung_dist_cert.py` sign a staged copy and delete old signatures there), and they record which files a package built from the
+folder itself would carry.
+
+Action Items:
+
+- [x] Remove the three files from the repository and ignore them (`author-signature.xml`, `signature*.xml`, `.manifest.tmp` under
+      `tizen-metrics-app/`). (December 21, 2026.)
+- [x] Update TizenMetricsApp.md §8 and §9.
+
+Tests: `tests/scripts/test_tizen_app_folder.py` (ctest `ScriptsTests_tizen_app_folder`): no signing output is tracked under
+`tizen-metrics-app/`, all of it is ignored, and the app's own files aren't. The first two failed before the change.
+
+The files stay in git history. They hold digests of the keys and password files, not their contents, but a short password can be
+guessed from its digest; those keystores never signed the app, and TD-602's re-key replaces the live password.
+
+Location in code: `tizen-metrics-app/author-signature.xml`, `signature1.xml`, `.manifest.tmp`; `.gitignore`.
+
+Related: TD-602.
+
+---
 
 ### TD-605: `get_samsung_dist_cert.py` Writes Its Private Key Where `.gitignore` Doesn't Reach
 
