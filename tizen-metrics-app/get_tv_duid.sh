@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-# get_tv_duid.sh — Poll Samsung TV at 10.0.0.10 for its DUID
+# get_tv_duid.sh — Ask the Samsung TV for its DUID
 #
 # The DUID (Device Unique ID) is required to generate a
 # Samsung-restricted distributor certificate that allows
@@ -8,20 +8,25 @@
 #
 # Usage:
 #   ./get_tv_duid.sh [TV_IP]
-#   TV_IP defaults to 10.0.0.10
+#   TV_IP defaults to the TV_IP environment variable, else tv_target.sh's
+#   address, the one deploy.sh uses.
 #
 # Output:
-#   Prints DUID to stdout and writes it to ./certs/tv_duid.txt
+#   Prints the DUID and writes it to ./certs/tv_duid.txt, only when the TV
+#   reported it: 13 characters (A-Z, 0-9; this TV's form) or 40 hex digits.
+#   Exits 1 without writing when it can't; a value derived from the MAC
+#   address is printed as a guess and never saved (TD-607).
 # =============================================================
 
 set -euo pipefail
 
-TV_IP="${1:-10.0.0.10}"
-TV_PORT="26101"
+APP_DIR="$(cd "$(dirname "$0")" && pwd)"
+source "${APP_DIR}/tv_target.sh"
+TV_IP="${1:-$TV_IP}"
 TV_ADDR="${TV_IP}:${TV_PORT}"
 
-SDB=/home/rodney/.tizen-extension-platform/server/sdktools/data/tools/sdb
-CERTS_DIR="$(cd "$(dirname "$0")/certs" && pwd)"
+SDB="${SDB:-$HOME/.tizen-extension-platform/server/sdktools/data/tools/sdb}"
+CERTS_DIR="${APP_DIR}/certs"
 OUT_FILE="${CERTS_DIR}/tv_duid.txt"
 
 RED='\033[0;31m'; YEL='\033[0;33m'; GRN='\033[0;32m'; BLU='\033[0;34m'; NC='\033[0m'
@@ -29,6 +34,13 @@ bold() { echo -e "${BLU}$*${NC}"; }
 ok()   { echo -e "${GRN}[OK]${NC}  $*"; }
 warn() { echo -e "${YEL}[WARN]${NC} $*"; }
 fail() { echo -e "${RED}[FAIL]${NC} $*"; }
+
+# extract_duid TEXT — the first DUID-shaped word in TEXT: 40 hex digits, or 13 upper-case
+# letters and digits (what this TV reports, e.g. in deploy.sh's header). Empty if none.
+extract_duid() {
+    printf '%s\n' "$1" | grep -oE '(^|[^0-9A-Za-z])([0-9a-fA-F]{40}|[0-9A-Z]{13})([^0-9A-Za-z]|$)' \
+        | grep -oE '[0-9a-fA-F]{40}|[0-9A-Z]{13}' | head -1 || true
+}
 
 bold "================================================"
 bold " ADAI TV DUID Retrieval — Target: ${TV_IP}"
@@ -73,8 +85,8 @@ DUID=""
 # ── Step 3: Try sdb duid subcommand ───────────────────────────
 bold "Method 1: sdb duid subcommand..."
 DUID_TRY=$(timeout 8 "$SDB" -s "$TV_ADDR" duid 2>&1 || true)
-if echo "$DUID_TRY" | grep -qiE "^(DUID:|[0-9a-fA-F]{40})"; then
-    DUID=$(echo "$DUID_TRY" | grep -oE "[0-9a-fA-F]{40}" | head -1)
+DUID=$(extract_duid "$DUID_TRY")
+if [[ -n "$DUID" ]]; then
     ok "DUID found via sdb duid: $DUID"
 else
     warn "sdb duid not supported on this sdb version ($(${SDB} version 2>&1 | head -1))"
@@ -109,7 +121,7 @@ PROBE_SCRIPT
     RESULT_LOCAL=$(mktemp /tmp/adai_duid_result_XXXXXX.txt)
     if timeout 8 "$SDB" -s "$TV_ADDR" pull "$PROBE_OUT" "$RESULT_LOCAL" 2>/dev/null; then
         RAW=$(cat "$RESULT_LOCAL")
-        DUID=$(echo "$RAW" | grep -oE "[0-9a-fA-F]{40}" | head -1)
+        DUID=$(extract_duid "$RAW")
         if [[ -n "$DUID" ]]; then
             ok "DUID found via probe script: $DUID"
         else
@@ -122,9 +134,11 @@ PROBE_SCRIPT
     rm -f "$PROBE_LOCAL" "$RESULT_LOCAL"
 fi
 
-# ── Step 5: Derive DUID from Ethernet MAC ─────────────────────
+# ── Step 5: Guess from the Ethernet MAC (printed only) ────────
+# Samsung doesn't derive DUIDs this way, so the guess is shown for reference and never
+# saved: a distributor certificate made for it would be refused by the TV (TD-607).
 if [[ -z "$DUID" ]]; then
-    bold "Method 3: Derive DUID from MAC address..."
+    bold "Method 3: Guess from the MAC address (not saved)..."
 
     # Ping first to populate neighbour table
     ping -c 1 -W 2 "${TV_IP}" >/dev/null 2>&1 || true
@@ -139,10 +153,10 @@ if [[ -z "$DUID" ]]; then
     if [[ -n "$MAC" ]] && [[ "$MAC" != "<incomplete>" ]] && [[ "$MAC" != "FAILED" ]]; then
         # Samsung DUID format: SHA-1 of normalised MAC (no colons, uppercase)
         MAC_NORM=$(echo "$MAC" | tr -d ':' | tr '[:lower:]' '[:upper:]')
-        DUID=$(echo -n "$MAC_NORM" | sha1sum | awk '{print $1}' | tr '[:lower:]' '[:upper:]')
-        warn "Derived DUID from MAC ${MAC}: ${DUID}"
-        warn "NOTE: This is a best-effort derivation. Samsung's Samsung Partner Portal"
-        warn "      generates DUIDs differently. Use Method 5 for an authoritative DUID."
+        GUESS=$(echo -n "$MAC_NORM" | sha1sum | awk '{print $1}' | tr '[:lower:]' '[:upper:]')
+        warn "MAC ${MAC} gives the guess ${GUESS}."
+        warn "This is only a guess: Samsung derives DUIDs differently, so it is not saved."
+        warn "Use one of the manual options below for the real DUID."
     else
         warn "Could not determine MAC address from ARP table."
     fi
@@ -184,5 +198,7 @@ else
     echo "  Once you have the DUID, run:"
     echo "    ./certs/gen_distributor.sh <DUID>"
     echo ""
+    bold "================================================"
+    exit 1
 fi
 bold "================================================"

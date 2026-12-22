@@ -139,7 +139,8 @@ bash deploy.sh
 bash deploy.sh --no-launch
 ```
 
-The script targets the TV at `192.168.1.17:26101`. Edit `TV_SERIAL` at the top of `deploy.sh` to change the target device.
+The script targets the TV at `192.168.1.17:26101`, set in `tv_target.sh` (shared with `get_tv_duid.sh`). Edit it there to change
+the target device, or set `TV_IP` (and `TV_PORT`) for one run: `TV_IP=10.0.0.10 bash deploy.sh`.
 Build with `deploy.sh` rather than by importing this folder into Tizen Studio: the script packages only the app's files, while a
 project built from the whole folder also packages `certs/`, including the local signing keys.
 

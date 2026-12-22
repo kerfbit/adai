@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (523 on December 21, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (524 on December 21, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,44 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-607: `get_tv_duid.sh` Rejects This TV's DUID and Can Save a Guessed One
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 21, 2026 | Tizen / Packaging | Code fix (LOW, created December 20, 2026) |
+
+Description:
+Filed December 20, 2026, tracing the folder. Its first two methods (`sdb duid`, and a probe script run on the TV) accept only a
+40-hex-digit DUID, while this TV's, written into `deploy.sh` and `get_samsung_dist_cert.py`, is 13 characters (`2DCIFS3MMTRFM`).
+With neither matching, its last method hashes the TV's MAC address from the local ARP table, which the script itself warns is not
+how Samsung derives a DUID, and writes that guess to `certs/tv_duid.txt`, which the next steps it prints feed into a distributor
+certificate. Its default address (`10.0.0.10`) also differs from `deploy.sh`'s (`192.168.1.17`).
+
+Action Items:
+
+- [x] Accept the DUID formats TVs report (at least the 13-character one, e.g. `[0-9A-Z]{13}`, as well as 40 hex digits).
+      (December 21, 2026: `extract_duid()` takes the first whole word of either form from `sdb duid` or the probe script.)
+- [x] Don't write a MAC-derived value to `tv_duid.txt`: print it as a guess, or drop the method. (Printed as a guess, never
+      saved; with no real DUID the script now exits 1 instead of 0.)
+- [x] Take the TV address from one place shared with `deploy.sh` (an argument or environment variable both read). (The new
+      `tizen-metrics-app/tv_target.sh`, sourced by both: `TV_IP`/`TV_PORT`, default `192.168.1.17:26101`, the environment
+      overriding it; `get_tv_duid.sh`'s argument still wins. `get_samsung_dist_cert.py` keeps its own address.)
+- [x] Update TizenMetricsApp.md §8 and §9.
+
+Tests: `tests/scripts/get_tv_duid_test.sh` (ctest `ScriptsTests_get_tv_duid_test`, 21 checks) runs both scripts from a scratch
+copy with a fake `HOME` holding stub `sdb` and `tizen`: the 13-character and 40-digit forms from either method are saved, `sdb`'s
+error text isn't taken for one, a MAC guess is printed and not saved, and both scripts reach the same default TV and follow
+`TV_IP`. For that, `get_tv_duid.sh` finds `sdb` under `$HOME` (or `$SDB`) instead of one user's absolute path, and `deploy.sh`'s
+staging directories take `ADAI_STAGE_DIR`/`ADAI_WGT_DIR`. Run against the old scripts, which ignored those, the failing run used
+the real `sdb` (a connect attempt to `10.0.0.10`, which failed, and an `sdb` server, since stopped) and `deploy.sh` re-staged
+`/tmp/adai-stage` and left an empty `/tmp/adai-wgt/adai.wgt` (build output it remakes). Not checked against the TV itself.
+
+Location in code: `tizen-metrics-app/get_tv_duid.sh`.
+
+Related: TD-605.
+
+---
 
 ### TD-606: Stale Tizen Signing Output Is Tracked at the Top of the App Folder
 

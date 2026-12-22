@@ -8,17 +8,19 @@
 
 set -e
 
-TV_SERIAL="192.168.1.17:26101"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# The TV's address is in tv_target.sh, shared with get_tv_duid.sh; TV_IP overrides it (TD-607).
+source "$SCRIPT_DIR/tv_target.sh"
+TV_SERIAL="${TV_IP}:${TV_PORT}"
 SDB="$HOME/.tizen-extension-platform/server/sdktools/data/tools/sdb"
 TIZEN="$HOME/tizen-studio/tools/ide/bin/tizen"
 PROFILE="ADAI Samsung"
-STAGE_DIR="/tmp/adai-stage"
-WGT_DIR="/tmp/adai-wgt"
+STAGE_DIR="${ADAI_STAGE_DIR:-/tmp/adai-stage}"
+WGT_DIR="${ADAI_WGT_DIR:-/tmp/adai-wgt}"
 # IMPORTANT: no spaces in the WGT filename - spaces cause pkgcmd failure on TV
 WGT_FILE="adai.wgt"
 APP_ID="AdaiMtrcs1.trainingmetrics"
 AUTHOR_P12="$HOME/.tizen-extension-platform/server/sdktools/sdk-data/keystore/author/ADAI Dashboard_auth.p12"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "=== ADAI TV Deploy ==="
 

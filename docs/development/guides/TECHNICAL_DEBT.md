@@ -6,9 +6,9 @@ are in [TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md).
 ## Overview
 
 **Last Updated:** December 21, 2026
-**Active Items:** 84 (7 high, 19 medium, 58 low)
+**Active Items:** 83 (7 high, 19 medium, 57 low)
 **Future Enhancements:** 16 open (19 listed: 1 withdrawn, 1 done, 1 moot)
-**Resolved Items:** 523 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
+**Resolved Items:** 524 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
 **Deferred Decisions:** 3
 
 **How items move (November 14, 2026).** An item stays here while any of its action items is open, a fix that has landed in code
@@ -17,12 +17,12 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 2026, 253 items whose fixes had landed with nothing left to do moved there, together with the dated notes in this overview about
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
-**Where things stand.** Of the 84 open items:
+**Where things stand.** Of the 83 open items:
 - **23 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
   retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); and 7 on Android
   releases and devices, a TV, the Samsung developer account (TD-602), a deployment cutover and a walk-through against a live server.
-- **61 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+- **60 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
@@ -31,6 +31,8 @@ that are still open; the earlier ones are in the archive's
 
 **December 21, 2026:** Closed [TD-606](../archive/TECHNICAL_DEBT_RESOLVED.md#td-606-stale-tizen-signing-output-is-tracked-at-the-top-of-the-app-folder)
 (LOW): the stale Tizen signing output is removed from the repository and ignored.
+Closed [TD-607](../archive/TECHNICAL_DEBT_RESOLVED.md#td-607-get_tv_duidsh-rejects-this-tvs-duid-and-can-save-a-guessed-one)
+(LOW): `get_tv_duid.sh` accepts this TV's DUID and never saves a guess; it and `deploy.sh` share `tv_target.sh`'s address.
 
 **December 20, 2026:** Closed [TD-604](../archive/TECHNICAL_DEBT_RESOLVED.md#td-604-get_samsung_dist_certpy-sends-the-samsung-oauth-token-without-verifying-tls)
 (MEDIUM): `get_samsung_dist_cert.py` verifies the Samsung CA service's certificate and hostname before sending the OAuth token.
@@ -43,7 +45,7 @@ Both remotes' history was rewritten to remove the keys and every leaked password
 (MEDIUM) closed with the passwords out of every tracked file, and `certs/rekey_live_keystores.sh` written for the owner to put the
 live keystores under a new password. Left on TD-602: that run, and GitHub Support for PR #1's ref.
 
-**December 20, 2026:** Filed [TD-602](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history) to [TD-607](#td-607-get_tv_duidsh-rejects-this-tvs-duid-and-can-save-a-guessed-one), found tracing the rest of
+**December 20, 2026:** Filed [TD-602](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history) to [TD-607](../archive/TECHNICAL_DEBT_RESOLVED.md#td-607-get_tv_duidsh-rejects-this-tvs-duid-and-can-save-a-guessed-one), found tracing the rest of
 `tizen-metrics-app/` (its packaging, signing and install scripts) when the reference-doc convention was extended to the folder: the TV
 app's signing keys, keystores and passwords in both remotes' history since March 8 (untracked September 10, never rotated; MEDIUM),
 keystore passwords still in tracked scripts and `profiles.xml` (MEDIUM), the Samsung OAuth token sent without TLS verification
@@ -300,7 +302,7 @@ verified TD-387 at the cache level and TD-389's SYCL findings; both were amended
 
 ## Recommended Execution Order
 
-Rewritten November 14, 2026 for the open items (84 since TD-591 to TD-607 were filed and TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
+Rewritten November 14, 2026 for the open items (83 since TD-591 to TD-607 were filed and TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
 appear twice, where a run and code work are split. The earlier order, a log of the training-fix, data-delivery, trainer-speed, model-features, metrics and generation runs and of the
 per-file tiers, is in the archive's [archived execution-order notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-execution-order-notes).
 Re-derive this order when items move rather than trusting it blindly.
@@ -404,7 +406,7 @@ as TD-426 and TD-467 were:
 
 ### 9. Code work: clients
 
-- Tizen packaging and signing scripts: [TD-607](#td-607-get_tv_duidsh-rejects-this-tvs-duid-and-can-save-a-guessed-one) (LOW).
+None open: the Tizen packaging and signing scripts' items (TD-604 to TD-607) closed December 20–21, 2026.
 
 ### 10. Owner decisions, deferred features and process
 
@@ -507,7 +509,6 @@ as TD-426 and TD-467 were:
   - [TD-594: A Download That Outlasts Its FTP Token Can't Be Retried](#td-594-a-download-that-outlasts-its-ftp-token-cant-be-retried)
   - [TD-597: A GPU Build Can't Train a Chatbot Without a GPU](#td-597-a-gpu-build-cant-train-a-chatbot-without-a-gpu)
   - [TD-602: Tizen Signing Keys and Keystore Passwords Are in Public Git History](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history)
-  - [TD-607: `get_tv_duid.sh` Rejects This TV's DUID and Can Save a Guessed One](#td-607-get_tv_duidsh-rejects-this-tvs-duid-and-can-save-a-guessed-one)
 - [Resolved Items](#resolved-items) (218 items — see [archive](../archive/TECHNICAL_DEBT_RESOLVED.md); re-derive from the Overview's own Resolved Items count above rather than trusting this number blindly — it has drifted stale before)
 - [Future Improvements](#future-improvements)
   - [Performance Optimizations](#performance-optimizations)
@@ -4930,32 +4931,6 @@ Related: TD-603 (archived: the passwords taken out of tracked files), TD-606.
 
 ---
 
-### TD-607: `get_tv_duid.sh` Rejects This TV's DUID and Can Save a Guessed One
-
-| Priority | Status | Component | Created | Effort Estimate |
-|----------|--------|-----------|---------|------------------|
-| LOW | Open | Tizen / Packaging | December 20, 2026 | 1 hour |
-
-Description:
-Filed December 20, 2026, tracing the folder. Its first two methods (`sdb duid`, and a probe script run on the TV) accept only a
-40-hex-digit DUID, while this TV's, written into `deploy.sh` and `get_samsung_dist_cert.py`, is 13 characters (`2DCIFS3MMTRFM`).
-With neither matching, its last method hashes the TV's MAC address from the local ARP table, which the script itself warns is not
-how Samsung derives a DUID, and writes that guess to `certs/tv_duid.txt`, which the next steps it prints feed into a distributor
-certificate. Its default address (`10.0.0.10`) also differs from `deploy.sh`'s (`192.168.1.17`).
-
-Action Items:
-
-- [ ] Accept the DUID formats TVs report (at least the 13-character one, e.g. `[0-9A-Z]{13}`, as well as 40 hex digits).
-- [ ] Don't write a MAC-derived value to `tv_duid.txt`: print it as a guess, or drop the method.
-- [ ] Take the TV address from one place shared with `deploy.sh` (an argument or environment variable both read).
-- [ ] Update TizenMetricsApp.md §8 and §9.
-
-Location in code: `tizen-metrics-app/get_tv_duid.sh`.
-
-Related: TD-605.
-
----
-
 ## Resolved Items
 
 481 items resolved (256 of them moved there on November 14, 2026). See [archive/TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md)
@@ -5484,22 +5459,22 @@ When resolving a debt item:
 
 ### By Priority
 
-Recomputed December 21, 2026 from the 84 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
+Recomputed December 21, 2026 from the 83 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
 that list when an item moves or a new one is filed.
 
 |Priority|Count|Percentage|
 |----------|-------|------------|
 |High|7|8%|
 |Medium|19|23%|
-|Low|58|69%|
+|Low|57|69%|
 
-**Total Active Items:** 84
+**Total Active Items:** 83
 
 ### By Component
 
 |Component|Count|
 |----------------------|-------|
-|Tizen / Packaging|2|
+|Tizen / Packaging|1|
 |Data / FtpDataServer|3|
 |GPU / Kernels|3|
 |Attention / CrossAttention|2|
@@ -5563,7 +5538,7 @@ that list when an item moves or a new one is filed.
 |Transformer / LLMEncoder|1|
 |World Model / SIGReg|1|
 
-**Total Estimated Effort (Active Items):** 232-399 hours as estimated (recomputed December 21, 2026; where an estimate adds
+**Total Estimated Effort (Active Items):** 231-398 hours as estimated (recomputed December 21, 2026; where an estimate adds
 retraining or other work, only its hours). Not counted, having no estimate in hours: TD-014 and
 TD-039 (none given), TD-171 and TD-563 (large: an architecture project and the retraining), TD-554 (1-2 days) and TD-573 (2-4 days,
 plus devices and a release).
