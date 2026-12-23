@@ -1,6 +1,7 @@
 # Roku TV Metrics Dashboard (`roku-metrics-app/`)
 
-**Status:** In progress. Proposed December 22, 2026; TD-608's skeleton landed and was installed on the owner's Roku the same day. Implementation is tracked as TD-608 to TD-615 in
+**Status:** In progress. Proposed December 22, 2026; TD-608 to TD-614 done the same day (the skeleton installed on the owner's Roku;
+the rest checked in the simulator). Left: TD-615, the check on the TV. Implementation is tracked as TD-608 to TD-615 in
 [TECHNICAL_DEBT.md](../development/guides/TECHNICAL_DEBT.md).
 **Source app:** [`tizen-metrics-app/`](../../tizen-metrics-app/), traced in
 [TizenMetricsApp.md](../development/reference/source/TizenMetricsApp.md).
@@ -237,7 +238,7 @@ and its password follow the same rules as the developer password, and that is it
 | 4 | [TD-611](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-611-roku-dashboard-screen-both-layouts-and-the-remote) (done) | MainScene's layout, the cards, both layouts, the header, the key map and focus map | 3 |
 | 5 | [TD-612](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-612-roku-session-picker-and-settings) (done) | The session picker and Settings | 3, 4 |
 | 6 | [TD-613](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-613-roku-loss-chart-and-gauges) (done) | The loss chart and the gauges | 3, 4 |
-| 7 | [TD-614](../development/guides/TECHNICAL_DEBT.md#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) | The Sample Quality card and the lowest-scoring pairs panel | 3, 4 |
+| 7 | [TD-614](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) (done) | The Sample Quality card and the lowest-scoring pairs panel | 3, 4 |
 | 8 | [TD-615](../development/guides/TECHNICAL_DEBT.md#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) | The walk-through on a Roku against a real `metrics_api_server`, the install guide, status tags | 1–7, decision 2 |
 
 TD-612, TD-613 and TD-614 touch different components and can be done in any order, or side by side, once TD-611 is in.

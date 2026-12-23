@@ -9,8 +9,8 @@
    "perplexity": 2.01375,
    "sample": 2,
    "session_id": 3,
-   "timestamp": "1797999184",
-   "timestamp_ms": 1797999184943,
+   "timestamp": "1798010669",
+   "timestamp_ms": 1798010669250,
    "validation_loss": 0
   },
   {
@@ -21,8 +21,8 @@
    "perplexity": 1.56831,
    "sample": 2,
    "session_id": 3,
-   "timestamp": "1797999184",
-   "timestamp_ms": 1797999184970,
+   "timestamp": "1798010669",
+   "timestamp_ms": 1798010669275,
    "validation_loss": 0
   }
  ]

@@ -24,7 +24,7 @@ A change to one app's display rules changes a fixture, and the other app's tests
 
 - `tizen`: the function in `app.js`, and the helpers it calls (`needs`), extracted from the real file.
 - `roku`: the function in `roku-metrics-app/source/logic/`, or `null` while it isn't ported (the Roku suite lists
-  those as pending). Set it when the Roku helper lands (TD-610 to TD-614).
+  those as pending). Since TD-614 every fixture names both, and a new one should too.
 - `{ "$response": "<dir>/<file>" }` anywhere in `args` or `expected` is replaced by `responses/<dir>/<file>.json`;
   `"$field": "reports.4.lowest"` picks part of it.
 
@@ -47,7 +47,9 @@ does. See the script's header for what each session contains. Re-record after a 
 tests/fixtures/metrics_dashboard/record_responses.sh
 ```
 
-Volatile fields (timestamps, rates) change with each recording; the fixtures don't use them.
+Volatile fields (timestamps, rates, ETA, elapsed time) change with each recording. The fixtures don't use them,
+and a Roku test that does pins them first (`pinnedCurrent()` in `display_test.brs` and `dashboard_test.brs`). Each
+lowest-scoring pair is `{quality, input_text, target_text}`, as the trainer sends it.
 
 `responses/handmade/` holds inputs a recording can't give. `sample_quality_loss_only.json` is the recorded epoch-3
 loss reports without the later generation report.

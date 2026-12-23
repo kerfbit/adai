@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (530 on December 22, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (531 on December 22, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,48 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-614: Roku Sample Quality Card and Lowest-Scoring Pairs
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 22, 2026 | Roku / Metrics dashboard | Code (LOW, created December 22, 2026) |
+
+Description:
+The per-sample quality views TD-559 added to the Tizen dashboard (TizenMetricsApp.md §5), on the Roku: the Sample Quality card and the
+lowest-scoring pairs panel. A `Label` shows text as text, so the Tizen app's escaping isn't needed.
+
+Action Items:
+
+- [x] Tests first: `logic/sample_quality.brs`: `latestSampleQuality()`, `sampleQualityDisplay()` (`LOSS · EPOCH 2`, `GENERATION · EPOCH 9`,
+      `NOT REPORTED`; mean, p10 and median on 0–100 with one decimal; `—` for `null` or a missing split; the colours), `clipText()` (160
+      characters).
+- [x] The card (chatbot sessions only) and its fetch through TD-610's `sampleQualityDue()`, a failure or 404 keeping what is shown.
+- [x] `components/LowestPairsPanel`: OK on the card opens it (MainScene shows a notice for `openPairs` today, TD-611; `keyAction()`
+      already gives the panel's keys); validation pairs, else train, lowest first; the score, input and target in
+      two-line labels; Back returns to the card; `No pairs reported yet.` with none.
+- [x] Update RokuMetricsApp.md.
+
+Resolution (December 22, 2026):
+- `sample_quality.brs` has `latestSampleQuality()`, `sampleQualityDisplay()` and `clipText()` (the last three shared fixtures'
+  Roku side, so all fifteen now run on both apps; a fixture with no Roku helper now fails) and `pairsView()`. The card is a
+  table in `MetricCard` from `cardContent()`. The panel is `LowestPairsPanel` with `PairRow`s, opened by OK on the card;
+  Back returns to it, and Options and Rewind close it for Settings or the picker.
+- Tests first: `sample_quality_test.brs` (4) and the fixtures failed before the file existed.
+- Found on the way: TD-609's recording had pushed pairs with the wrong field names (`score`/`input`/`target`; the trainer
+  sends `quality`/`input_text`/`target_text`). The server accepted them and nothing read them. The recorder is fixed and
+  the responses re-recorded. Two TD-611 tests that compared against timing fields now pin them.
+- The simulator showed the card, the panel (a `<script>` input as text, a long input clipped) and Back to the card. Not
+  yet on the TV.
+
+Location in code: `roku-metrics-app/source/logic/sample_quality.brs`, `components/LowestPairsPanel.*`, `components/MainScene.brs`.
+
+Files to Modify:
+
+- `roku-metrics-app/source/logic/sample_quality.brs` (new), `components/LowestPairsPanel.{xml,brs}` (new), `components/MainScene.brs`
+- `tests/roku/`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-559 (the Tizen side), TD-610, TD-611.
 
 ### TD-613: Roku Loss Chart and Gauges
 

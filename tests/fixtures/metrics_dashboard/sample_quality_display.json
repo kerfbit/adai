@@ -7,7 +7,7 @@
    "fmt"
   ]
  },
- "roku": null,
+ "roku": "sampleQualityDisplay",
  "cases": [
   {
    "name": "loss, both splits, as recorded (single-precision floats)",

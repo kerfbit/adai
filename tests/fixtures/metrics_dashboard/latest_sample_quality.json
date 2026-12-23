@@ -5,7 +5,7 @@
   "function": "latestSampleQuality",
   "needs": []
  },
- "roku": null,
+ "roku": "latestSampleQuality",
  "cases": [
   {
    "name": "the recorded reports end with a generation report, train only",

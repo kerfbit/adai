@@ -1,5 +1,5 @@
 ' @adai-status: experimental
-' @adai-version: 0.2.0
+' @adai-version: 0.3.0
 ' @adai-reviewed: 2026-12-22
 '
 ' The dashboard screen's decisions (TD-611), as data: its cards (tizen-metrics-app/index.html's, in the same order and
@@ -66,10 +66,11 @@ function statRow(label as string, card as object) as object
 end function
 
 ' What one card shows: { title, hint, value ({text, level} or invalid), big (a large value), sub, bar (0-1, or -1 for
-' none), stats ([{label, text, level}]), gauge ({name, value} for the loss, perplexity and gradient norm cards, TD-613) }.
+' none), stats ([{label, text, level}]), gauge ({name, value} for the loss, perplexity and gradient norm cards, TD-613),
+' table ({head, rows [{label, cells [{text, level}]}]} for Sample Quality, TD-614) }.
 ' d is cardsDisplay()'s result.
 function cardContent(id as string, d as object) as object
-    c = { title: "", hint: "", value: invalid, big: false, sub: "", bar: -1, stats: [], gauge: invalid }
+    c = { title: "", hint: "", value: invalid, big: false, sub: "", bar: -1, stats: [], gauge: invalid, table: invalid }
     if id = "loss" or id = "perplexity" or id = "gradNorm" then c.gauge = { name: id, value: d.gaugeValues[id] }
     ok = "OK " + Chr(9656) + " "
     if id = "epoch"
@@ -133,8 +134,20 @@ function cardContent(id as string, d as object) as object
         c.hint = d.genQuality.text
         c.stats = [statRow("BLEU-4", d.bleu4), statRow("ROUGE-1", d.rouge1), statRow("ROUGE-2", d.rouge2), statRow("ROUGE-L", d.rougeL)]
     else if id = "sampleQuality"
+        ' TD-614: d.sampleQuality is sampleQualityDisplay() of the session's latest report, set by MainScene.
         c.title = "SAMPLE QUALITY"
         c.hint = ok + "Lowest pairs"
+        sqd = d.sampleQuality
+        if sqd = invalid then sqd = sampleQualityDisplay(invalid)
+        c.sub = sqd.label
+        sqRow = function(label as string, cells as object) as object
+            out = []
+            for each x in cells
+                out.push({ text: x.text, level: genQualLevel(x.score) })
+            end for
+            return { label: label, cells: out }
+        end function
+        c.table = { head: ["MEAN", "P10", "MEDIAN"], rows: [sqRow("Train", [sqd.trainMean, sqd.trainP10, sqd.trainMedian]), sqRow("Val", [sqd.valMean, sqd.valP10, sqd.valMedian])] }
     end if
     return c
 end function

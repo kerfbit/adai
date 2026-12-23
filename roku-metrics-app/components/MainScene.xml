@@ -3,7 +3,7 @@
   The Roku dashboard's one scene. TD-608: the title and the clock. TD-610: polling through MetricsTask. TD-611: the
   header and the three columns of cards (source/logic/dashboard.brs), both layouts, focus and the remote's key map.
   TD-612: the session picker and Settings overlays. TD-613: the loss chart (over the chart card) and the gauges (in
-  their cards). The sample-quality views (TD-614) are still to come.
+  their cards). TD-614: the Sample Quality card's report and the lowest-scoring pairs panel.
 -->
 <component name="MainScene" extends="Scene">
     <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
@@ -16,6 +16,7 @@
     <script type="text/brightscript" uri="pkg:/source/logic/picker.brs" />
     <script type="text/brightscript" uri="pkg:/source/logic/settings_form.brs" />
     <script type="text/brightscript" uri="pkg:/source/logic/chart_math.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/sample_quality.brs" />
     <children>
         <Rectangle id="background" width="1920" height="1080" color="0x0D1117FF" />
         <Label id="title" translation="[64,36]" text="ADAI TRAINING METRICS" color="0xE6EDF3FF" />
@@ -29,6 +30,7 @@
         <Label id="footer" translation="[1176,1046]" width="680" horizAlign="right" color="0x484F58FF" />
         <SessionPicker id="picker" visible="false" />
         <SettingsDialog id="settingsDialog" visible="false" />
+        <LowestPairsPanel id="pairs" visible="false" />
         <Timer id="clockTimer" repeat="true" duration="1" />
         <Timer id="pollTimer" repeat="false" duration="2" />
         <Timer id="noticeTimer" repeat="false" duration="4" />

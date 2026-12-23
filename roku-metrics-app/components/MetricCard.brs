@@ -1,5 +1,5 @@
 ' @adai-status: experimental
-' @adai-version: 0.2.0
+' @adai-version: 0.3.0
 ' @adai-reviewed: 2026-12-22
 '
 ' MetricCard's drawing (TD-611). What to show comes from cardContent() (source/logic/dashboard.brs), tested off the
@@ -139,6 +139,60 @@ sub render()
     if not hasValue then top = 50
     if c.stats.count() = 4 then rowH = 24
     drawStats(c.stats, left, top, Int(textRight - left), rowH)
+    drawTable(c.table, w)
+end sub
+
+' TD-614: Sample Quality's table: column heads on the sub line's row, at the right; then one row per split, its label
+' at the left and three cells right-aligned in 100 px columns, each coloured by its level.
+sub drawTable(table as dynamic, w as integer)
+    g = m.top.findNode("table")
+    if table = invalid
+        if g <> invalid then g.visible = false
+        return
+    end if
+    if g = invalid
+        g = m.top.createChild("Group")
+        g.id = "table"
+    end if
+    g.visible = true
+    need = table.head.count() + table.rows.count() * (1 + table.head.count())
+    while g.getChildCount() < need
+        l = g.createChild("Label")
+        l.width = 90
+    end while
+    k = 0
+    for i = 0 to table.head.count() - 1
+        l = g.getChild(k)
+        k = k + 1
+        setFont(l, true, 16)
+        l.text = table.head[i]
+        l.color = "0x8B949EFF"
+        l.horizAlign = "right"
+        l.width = 90
+        l.translation = [w - 20 - (table.head.count() - 1 - i) * 100 - 90, 46]
+    end for
+    for r = 0 to table.rows.count() - 1
+        row = table.rows[r]
+        y = 72 + r * 24
+        l = g.getChild(k)
+        k = k + 1
+        setFont(l, false, 20)
+        l.text = row.label
+        l.color = "0x8B949EFF"
+        l.horizAlign = "left"
+        l.width = 120
+        l.translation = [20, y]
+        for i = 0 to row.cells.count() - 1
+            l = g.getChild(k)
+            k = k + 1
+            setFont(l, false, 20)
+            l.text = row.cells[i].text
+            l.color = levelColor(row.cells[i].level)
+            l.horizAlign = "right"
+            l.width = 90
+            l.translation = [w - 20 - (row.cells.count() - 1 - i) * 100 - 90, y]
+        end for
+    end for
 end sub
 
 ' One label/value row per stat, reusing the Label nodes between redraws.

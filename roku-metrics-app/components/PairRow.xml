@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  One lowest-scoring pair in the pairs panel's MarkupList (TD-614): the score on 0-100, then the input and target,
+  two lines each. The row data is pairsView()'s (source/logic/sample_quality.brs), in the content node's rowData field.
+  Text is shown as text: a Label never interprets markup, so there is nothing to escape.
+-->
+<component name="PairRow" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="show" />
+        <field id="focusPercent" type="float" onChange="showFocus" />
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/PairRow.brs" />
+    <children>
+        <Rectangle id="border" width="1120" height="148" color="0x30363DFF" />
+        <Rectangle id="bg" translation="[2,2]" width="1116" height="144" color="0x0D1117FF" />
+        <Label id="score" translation="[20,52]" width="110" horizAlign="center" color="0xE6EDF3FF" />
+        <Label id="inLabel" translation="[150,12]" text="IN" color="0x8B949EFF" />
+        <Label id="input" translation="[210,10]" width="880" wrap="true" maxLines="2" color="0xE6EDF3FF" />
+        <Label id="outLabel" translation="[150,82]" text="OUT" color="0x8B949EFF" />
+        <Label id="target" translation="[210,80]" width="880" wrap="true" maxLines="2" color="0xE6EDF3FF" />
+    </children>
+</component>

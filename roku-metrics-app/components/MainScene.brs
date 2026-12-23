@@ -1,10 +1,11 @@
 ' @adai-status: experimental
-' @adai-version: 0.5.0
+' @adai-version: 0.6.0
 ' @adai-reviewed: 2026-12-22
 '
 ' MainScene's behaviour. TD-608: the clock. TD-610: the poll loop. TD-611: the cards, both layouts, focus and the
-' remote. TD-612: the session picker and Settings. TD-613: the loss chart. The rules are in source/logic/ (settings,
-' polling, display, dashboard, picker, settings_form, chart_math), tested off the device; this file wires them to nodes, timers and MetricsTask.
+' remote. TD-612: the session picker and Settings. TD-613: the loss chart. TD-614: sample quality and the pairs panel.
+' The rules are in source/logic/ (settings, polling, display, dashboard, picker, settings_form, chart_math,
+' sample_quality), tested off the device; this file wires them to nodes, timers and MetricsTask.
 ' Back on the bare dashboard isn't handled, so Roku leaves the app.
 
 sub init()
@@ -60,6 +61,9 @@ sub init()
     m.dialog = m.top.findNode("settingsDialog")
     m.dialog.observeField("action", "onSettingsAction")
     m.settingsFrom = ""
+    m.pairs = m.top.findNode("pairs")
+    m.pairsList = m.pairs.findNode("list")
+    m.sampleQuality = invalid
 
     ' With a stored session, watch it; else the picker.
     if m.settings.sessionKey = "" then openPicker() else startPolling()
@@ -135,6 +139,7 @@ end sub
 sub startPolling()
     stopPolling(m.poller)
     forgetSession(m.poller)
+    m.sampleQuality = invalid
     m.pollTimer.control = "stop"
     notice("Watching " + m.settings.sessionKey + " on " + apiBase(m.settings))
     poll()
@@ -165,7 +170,11 @@ sub onPollResult(event as object)
     end if
     if out.outcome = "ok"
         applyLayout(result.isLejepa)
-        showCards(cardsDisplay(result.current, result.lejepa, result.isLejepa, m.settings.sessionKey))
+        ' TD-614: a report fetched this poll replaces the one shown; none fetched (not due, or failed) keeps it.
+        if result.sampleQuality <> invalid then m.sampleQuality = latestSampleQuality(result.sampleQuality)
+        d = cardsDisplay(result.current, result.lejepa, result.isLejepa, m.settings.sessionKey)
+        d.sampleQuality = sampleQualityDisplay(m.sampleQuality)
+        showCards(d)
         series = chartSeries(m.settings.chart, result.epochs, result.history, result.lejepa, result.isLejepa)
         if series <> invalid then m.chart.series = series
     end if
@@ -177,6 +186,7 @@ end sub
 ' --- The session picker (TD-612) ---------------------------------------------------------------------------------
 
 sub openPicker()
+    if m.overlay = "pairs" then closePairs()
     stopPolling(m.poller)
     m.pollTimer.control = "stop"
     m.overlay = "picker"
@@ -240,9 +250,26 @@ sub onSessionSelected()
     startPolling()
 end sub
 
+' --- The lowest-scoring pairs (TD-614) ---------------------------------------------------------------------------
+
+sub openPairs()
+    m.overlay = "pairs"
+    m.pairs.view = pairsView(m.sampleQuality)
+    m.pairs.visible = true
+    if m.pairsList.visible then m.pairsList.setFocus(true) else m.pairs.setFocus(true)
+end sub
+
+' Back returns to the Sample Quality card, which still has the dashboard's focus.
+sub closePairs()
+    m.pairs.visible = false
+    m.overlay = ""
+    m.top.setFocus(true)
+end sub
+
 ' --- Settings (TD-612) --------------------------------------------------------------------------------------------
 
 sub openSettings()
+    if m.overlay = "pairs" then closePairs()
     m.settingsFrom = m.overlay
     if m.overlay = "picker" then hidePicker()
     m.overlay = "settings"
@@ -277,6 +304,8 @@ function onKeyEvent(key as string, press as boolean) as boolean
         if m.overlay = "picker"
             hidePicker()
             startPolling()
+        else if m.overlay = "pairs"
+            closePairs()
         end if
         return true
     end if
@@ -310,7 +339,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
         return true
     end if
     if action = "openPairs"
-        notice("The lowest-scoring pairs aren't built yet (TD-614)")
+        openPairs()
         return true
     end if
     return false

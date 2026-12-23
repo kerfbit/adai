@@ -1,17 +1,17 @@
 # `roku-metrics-app` — Source File Reference
 
-- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (20); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (128), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (50), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (273), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (97), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (239), [`picker.brs`](../../../../roku-metrics-app/source/logic/picker.brs) (69), [`settings_form.brs`](../../../../roku-metrics-app/source/logic/settings_form.brs) (112), [`chart_math.brs`](../../../../roku-metrics-app/source/logic/chart_math.brs) (163), [`gauge_math.brs`](../../../../roku-metrics-app/source/logic/gauge_math.brs) (71); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (37), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (317), [`LossChart.xml`](../../../../roku-metrics-app/components/LossChart.xml) (31), [`LossChart.brs`](../../../../roku-metrics-app/components/LossChart.brs) (126), [`Gauge.xml`](../../../../roku-metrics-app/components/Gauge.xml) (29), [`Gauge.brs`](../../../../roku-metrics-app/components/Gauge.brs) (79), [`SessionPicker.xml`](../../../../roku-metrics-app/components/SessionPicker.xml) (33), [`SessionPicker.brs`](../../../../roku-metrics-app/components/SessionPicker.brs) (53), [`SessionRow.xml`](../../../../roku-metrics-app/components/SessionRow.xml) (22), [`SessionRow.brs`](../../../../roku-metrics-app/components/SessionRow.brs) (45), [`SettingsDialog.xml`](../../../../roku-metrics-app/components/SettingsDialog.xml) (26), [`SettingsDialog.brs`](../../../../roku-metrics-app/components/SettingsDialog.brs) (124), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (169), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82)
+- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (20); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (128), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (50), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (273), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (97), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (252), [`picker.brs`](../../../../roku-metrics-app/source/logic/picker.brs) (69), [`settings_form.brs`](../../../../roku-metrics-app/source/logic/settings_form.brs) (112), [`chart_math.brs`](../../../../roku-metrics-app/source/logic/chart_math.brs) (163), [`gauge_math.brs`](../../../../roku-metrics-app/source/logic/gauge_math.brs) (71), [`sample_quality.brs`](../../../../roku-metrics-app/source/logic/sample_quality.brs) (81); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (39), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (346), [`LowestPairsPanel.xml`](../../../../roku-metrics-app/components/LowestPairsPanel.xml) (23), [`LowestPairsPanel.brs`](../../../../roku-metrics-app/components/LowestPairsPanel.brs) (31), [`PairRow.xml`](../../../../roku-metrics-app/components/PairRow.xml) (24), [`PairRow.brs`](../../../../roku-metrics-app/components/PairRow.brs) (34), [`LossChart.xml`](../../../../roku-metrics-app/components/LossChart.xml) (31), [`LossChart.brs`](../../../../roku-metrics-app/components/LossChart.brs) (126), [`Gauge.xml`](../../../../roku-metrics-app/components/Gauge.xml) (29), [`Gauge.brs`](../../../../roku-metrics-app/components/Gauge.brs) (79), [`SessionPicker.xml`](../../../../roku-metrics-app/components/SessionPicker.xml) (33), [`SessionPicker.brs`](../../../../roku-metrics-app/components/SessionPicker.brs) (53), [`SessionRow.xml`](../../../../roku-metrics-app/components/SessionRow.xml) (22), [`SessionRow.brs`](../../../../roku-metrics-app/components/SessionRow.brs) (45), [`SettingsDialog.xml`](../../../../roku-metrics-app/components/SettingsDialog.xml) (26), [`SettingsDialog.brs`](../../../../roku-metrics-app/components/SettingsDialog.brs) (124), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (223), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82)
 - **Built into:** nothing in CMake. It is a Roku SceneGraph app: a zip of `manifest`, `source/`, `components/` and `images/`, installed in developer mode by `deploy.sh` (§7)
-- **Status tags:** every `.brs` file `experimental`: `MainScene.brs` 0.5.0, `display.brs` 0.3.0, `polling.brs`, `dashboard.brs` and `MetricCard.brs` 0.2.0, the rest 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
-- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (9 tests: the manifest, image sizes, components and the scripts they load, and git hygiene); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (13: twelve helpers against the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run; three more are pending until TD-614 ports them), `RokuBrsTests_settings` (5), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (10), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (13), `RokuBrsTests_picker` (5), `RokuBrsTests_settings_form` (6), `RokuBrsTests_chart_math` (8), `RokuBrsTests_gauge` (6); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (9) tests the runner. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
+- **Status tags:** every `.brs` file `experimental`: `MainScene.brs` 0.6.0, `display.brs`, `dashboard.brs` and `MetricCard.brs` 0.3.0, `polling.brs` 0.2.0, the rest 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
+- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (9 tests: the manifest, image sizes, components and the scripts they load, and git hygiene); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (16: all fifteen helpers in the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run, none pending), `RokuBrsTests_settings` (5), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (10), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (13), `RokuBrsTests_picker` (5), `RokuBrsTests_settings_form` (6), `RokuBrsTests_chart_math` (8), `RokuBrsTests_gauge` (6), `RokuBrsTests_sample_quality` (4); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (9) tests the runner. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
 - **User guide:** [roku-metrics-app/README.md](../../../../roku-metrics-app/README.md)
 - **Plan:** [roku_metrics_app_plan.md](../../../proposals/roku_metrics_app_plan.md) (TD-608 to TD-615)
 - **Server side:** [TrainingMetricsAPI](TrainingMetricsAPI.md); the Tizen app this ports is traced in [TizenMetricsApp.md](TizenMetricsApp.md)
-- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map; TD-612: the session picker and Settings; TD-613: the loss chart and gauges)
+- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map; TD-612: the session picker and Settings; TD-613: the loss chart and gauges; TD-614: sample quality and the pairs panel)
 
 > Code-traced reference. **Checked on a Roku** (December 22, 2026, TD-608): the owner ran `deploy.sh` against the 55R6A5R
 > (Roku OS 16.0.4); it installed, launched over ECP, and showed the title and clock correctly. TD-610's poll loop, TD-611's
-> screen, TD-612's picker and Settings and TD-613's chart and gauges ran in the `brs-cli` simulator against a throwaway `metrics_api_server`, with
+> screen, TD-612's picker and Settings, TD-613's chart and gauges and TD-614's sample-quality views ran in the `brs-cli` simulator against a throwaway `metrics_api_server`, with
 > screenshots (§6); none of them has run on the TV yet.
 
 ---
@@ -31,8 +31,9 @@ What it does today:
   TD-614.
 
 - **TD-613:** the loss chart and the three dial gauges.
+- **TD-614:** the Sample Quality card's report and the lowest-scoring pairs panel (OK on the card).
 
-The sample-quality views (TD-614) are still to come. All of the rules live
+That completes the Tizen dashboard's features; what is left is checking it all on the TV (TD-615). All of the rules live
 in `source/logic/` as pure BrightScript (no SceneGraph calls), so the off-device tests run them; the components only wire
 them to nodes, timers and the network.
 
@@ -219,6 +220,8 @@ The screen's decisions, as data (TD-611):
   - loss, validation and SIGReg have big values;
   - Session Totals and Sample Quality have `OK ▸` hints;
   - Generation Quality's hint is `ENABLED`/`DISABLED`;
+  - Sample Quality has `sub` (the report's label) and a `table`: heads MEAN, P10 and MEDIAN, then Train and Val rows of
+    three cells coloured by `genQualLevel()`, from `d.sampleQuality`, which MainScene sets (TD-614);
   - loss, perplexity and gradient norm carry `gauge: {name, value}`. Perplexity (and its LeJEPA twin) is 156 px tall to
     fit its stats under the value, beside the gauge. Session Totals and Generation Quality gave up 10 px each for it.
 - **`focusMap(layout)`:** each visible card's up and down within its column, and its left and right to the card in the
@@ -293,6 +296,25 @@ The dial gauges' maths (TD-613), as Tizen's `initGauge()` and `updateGauge()`:
 
 **Tested** in `gauge_test.brs`.
 
+### `sample_quality.brs`
+
+Per-sample quality (TD-614), as Tizen's §5:
+
+- **Held to the Tizen functions by the shared fixtures:**
+  - `latestSampleQuality(data)`: the newest report's source and epoch, that epoch's train and validation reports, and the
+    lowest pairs from the validation report, else the train one;
+  - `sampleQualityDisplay(sq)`: the label `LOSS · EPOCH 3` (or `NOT REPORTED`), and each mean, p10 and median on 0–100 to one
+    decimal with its score, or the dash;
+  - `clipText(s, n)`: at most n characters, ending in `…` when cut.
+- **`pairsView(sq)`:** the panel's subtitle (`LOSS · epoch 3 · validation split, lowest first`, or `No report yet`) and its
+  rows.
+  - Each row is `{score, input, target}`: `quality × 100` to one decimal, and `input_text` and `target_text` clipped to 160.
+  - The rows keep the report's order, lowest first.
+  - With no rows, the message is `No pairs reported yet.`
+  - A `Label` never interprets markup, so unlike Tizen's `escapeHtml()`, nothing needs escaping.
+
+**Tested:** the three shared fixtures, and `sample_quality_test.brs` for the card's table and the panel.
+
 ### `picker.brs`
 
 The session picker's rules (TD-612), as the Tizen app's `renderSessionList()` and `fetchAndRenderSessions()` have them:
@@ -357,7 +379,7 @@ The Settings dialog's rules (TD-612), as the Tizen app's `openSettings()`, `save
 - a `cards` group holding one `MetricCard` per card;
 - the footer: a notice line on the left and the poll label on the right, at y 1046;
 - a `LossChart`, placed inside the chart card by `applyLayout()` (16 px in, 56 px down);
-- the two overlays, `SessionPicker` and `SettingsDialog`, hidden until opened;
+- the overlays, `SessionPicker`, `SettingsDialog` and `LowestPairsPanel`, hidden until opened;
 - four `Timer`s: the clock (1 s), the next poll (one-shot), the notice (4 s) and the picker's refresh (5 s, repeating).
 
 Every label gets a named system font (`font:MediumSystemFont` or `font:MediumBoldSystemFont`) and then its own size
@@ -378,6 +400,17 @@ layout's cards, rebuilds the focus map and moves focus with `keepFocus()`. **`sh
 - `startPolling()`, `poll()`, `runTask()` and `onPollResult()`.
 - After a successful poll: `applyLayout(result.isLejepa)`, then `showCards(cardsDisplay(…))`, then the chart's `series`
   from `chartSeries()` (left as it was when there's nothing to plot, as on Tizen).
+- **Sample quality (TD-614):**
+  - a report fetched this poll replaces `m.sampleQuality` (`latestSampleQuality()`), and none fetched (not due, or failed)
+    keeps it;
+  - the cards get `d.sampleQuality = sampleQualityDisplay(m.sampleQuality)`;
+  - `startPolling()` forgets the report, so a new session starts empty.
+
+**The pairs panel** (TD-614) is `m.overlay = "pairs"`:
+- **`openPairs()`**, from OK on the Sample Quality card, shows `pairsView(m.sampleQuality)` and focuses the list, or the
+  panel when empty.
+- **`closePairs()`**, on Back, returns to the dashboard with the card still focused.
+- **Options and Rewind** close it first, then open Settings or the picker.
 - A lost session opens the picker. As on Tizen, the stored key stays.
 
 **The picker** (TD-612) is `m.overlay = "picker"`:
@@ -414,7 +447,7 @@ arrows, OK) never get here; Settings takes every key itself.
 - `toggleChart` flips `epochs`/`samples`, saves it and says so (`Chart: by samples`). The next poll fetches and draws
   the new mode;
 - `openSettings` and `openPicker` open them;
-- `openPairs` shows a notice until TD-614;
+- `openPairs` opens the pairs panel;
 - `exit` and `none` return `false`, so Back on the dashboard leaves the app.
 
 ### `MetricCard`
@@ -432,9 +465,22 @@ A `Group` with `content` (`cardContent()`'s result), `w`, `h` and `focused` fiel
   - below the value (or below the title, with no value), 26 px apart, or 29 px with more than four;
   - in the right half beside a normal value when every label is at most 16 characters and the card has no gauge;
   - 24 px apart for four rows.
+- **A table (TD-614)** when the content has one: the column heads at the right of the sub line's row, then one row per
+  split, with its label at the left and three cells right-aligned in 100 px columns.
 - **A gauge (TD-613)** when the content has one: a `Gauge` child, made once, at the card's right edge.
   - Its radius is 78 in big cards, 50 in cards 150 px or taller, else 44.
   - The value and stats stop 20 px short of it.
+
+### `LowestPairsPanel` and `PairRow`
+
+**`LowestPairsPanel`** has the picker's frame: `LOWEST-SCORING PAIRS`, the subtitle, a message line, a `MarkupList` of
+`PairRow`s (1120×148, four on screen) and a hint line. Its `view` field takes `pairsView()`'s result, and focus starts on
+the first pair.
+
+**`PairRow`** shows:
+- the score (bold 30) at the left;
+- `IN` and `OUT` with the input and target, two lines each (`wrap`, `maxLines` 2);
+- the picker rows' focus border.
 
 ### `LossChart`
 
@@ -517,7 +563,7 @@ MainScene makes a new Task for each request.
 
 ---
 
-## 6. Checked in the simulator (TD-610 to TD-613)
+## 6. Checked in the simulator (TD-610 to TD-614)
 
 On December 22, 2026, a copy of the app ran in `brs-cli`. Its default address pointed at a throwaway
 `metrics_api_server`; your real server wasn't used.
@@ -557,6 +603,15 @@ Save, a lost session and typing on the keyboard weren't driven; their rules are 
 - **Problems found and fixed:**
   - the perplexity and gradient norm dials' crowded 0 labels;
   - the lowest y label cut to `-0.0…`.
+
+**TD-614**, a chatbot session with loss reports for both splits:
+- the card showed `LOSS · EPOCH 2`, the column heads, and the train and validation cells in their band colours;
+- Right, Right, then Down five times moved focus to Sample Quality, and OK opened the panel with the validation pairs:
+  - lowest first;
+  - a `<script>` input shown as text;
+  - a 190-character input cut to two lines ending in `…`;
+- Back returned to the focused card.
+- The first rows let a two-line input crowd the OUT line, so the rows grew from 128 to 148 px.
 
 The simulator's ECP doesn't serve `query/sgnodes`, so the screenshots are the only check of what the screen shows.
 
@@ -609,9 +664,8 @@ environment already has one. `deploy.sh` sources it.
 
 | Gap | Where | Tracked |
 |---|---|---|
-| The poll loop, the cards, the picker, Settings, the chart and the gauges haven't run on the Roku; fonts, spacing and drawing cost were checked in the simulator only | `components/` | TD-615 |
+| Nothing since the TD-608 install has run on the Roku: the poll loop, cards, picker, Settings, chart, gauges and sample-quality views were checked in the simulator only (fonts, spacing, drawing cost) | `components/` | TD-615 |
 | The installer's failure phrases are unconfirmed on the TV | `deploy.sh` | TD-615 |
-| The sample-quality views; OK on Sample Quality only shows a notice | — | TD-614 |
 | The chart has no smoothing or filled area (both need per-pixel drawing) | `LossChart.brs` | — (plan §6) |
 | The port is typed on the full keyboard; nothing checks that it is a number (Tizen doesn't either) | `SettingsDialog.brs` | — |
 | `chartSeries`, `clipText`, `latestSampleQuality`, `sampleQualityDisplay` aren't ported yet (pending in the shared fixtures) | `source/logic/` | TD-613, TD-614 |
@@ -671,3 +725,11 @@ environment already has one. `deploy.sh` sources it.
   - The plan's statement about gaps was wrong (`chart.js` joins across them); the code follows `chart.js`, and the plan is
     corrected.
   - The simulator found the crowded tick labels (now blanked, a deliberate difference) and the cut negative y label.
+- **2026-12-22 — TD-614:** sample quality (`sample_quality.brs`, the card's table in `MetricCard`) and the lowest-scoring
+  pairs panel (`LowestPairsPanel`, `PairRow`).
+  - All fifteen shared fixtures now run on both apps.
+  - Tests first: `sample_quality_test.brs` and the three fixtures' Roku side failed before the file existed.
+  - The first recording (TD-609) had pushed pairs as `score`/`input`/`target`, not the trainer's
+    `quality`/`input_text`/`target_text`. The server accepted them, and nothing read them until now. `record_responses.sh`
+    is fixed and the responses re-recorded, adding a 300-character input for clipping.
+  - Re-recording changed the timing fields two TD-611 tests compared against, so those tests now pin them.

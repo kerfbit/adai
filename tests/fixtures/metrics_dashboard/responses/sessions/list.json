@@ -7,10 +7,10 @@
    "current_loss": 0.45,
    "is_training": true,
    "key": "lejepa-fixture-b",
-   "last_update_time": 1797999184,
+   "last_update_time": 1798010669,
    "metrics_url": "/api/sessions/lejepa-fixture-b/metrics/current",
    "session_id": 3,
-   "session_start_time": 1797999184,
+   "session_start_time": 1798010669,
    "total_epochs": 5
   },
   {
@@ -19,10 +19,10 @@
    "current_loss": 0.84,
    "is_training": true,
    "key": "lejepa-fixture-a",
-   "last_update_time": 1797999184,
+   "last_update_time": 1798010669,
    "metrics_url": "/api/sessions/lejepa-fixture-a/metrics/current",
    "session_id": 2,
-   "session_start_time": 1797999184,
+   "session_start_time": 1798010669,
    "total_epochs": 5
   },
   {
@@ -31,10 +31,10 @@
    "current_loss": 1.85,
    "is_training": true,
    "key": "chat-fixture",
-   "last_update_time": 1797999184,
+   "last_update_time": 1798010668,
    "metrics_url": "/api/sessions/chat-fixture/metrics/current",
    "session_id": 1,
-   "session_start_time": 1797999184,
+   "session_start_time": 1798010668,
    "total_epochs": 4
   },
   {

@@ -5,7 +5,7 @@
   "function": "clipText",
   "needs": []
  },
- "roku": null,
+ "roku": "clipText",
  "cases": [
   {
    "name": "short enough",

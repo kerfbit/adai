@@ -6,9 +6,14 @@
    "epoch": 1,
    "lowest": [
     {
-     "input_text": "",
-     "quality": null,
-     "target_text": ""
+     "input_text": "what is the capital of france",
+     "quality": 0.10000000149011612,
+     "target_text": "Paris."
+    },
+    {
+     "input_text": "long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long ",
+     "quality": 0.3400000035762787,
+     "target_text": "A reply."
     }
    ],
    "max": 0.949999988079071,
@@ -19,16 +24,16 @@
    "p90": 0.8999999761581421,
    "source": "loss",
    "split": "train",
-   "timestamp": 1797999184
+   "timestamp": 1798010668
   },
   {
    "count": 2,
    "epoch": 1,
    "lowest": [
     {
-     "input_text": "",
-     "quality": null,
-     "target_text": ""
+     "input_text": "<script>alert(1)</script>",
+     "quality": 0.20000000298023224,
+     "target_text": "Plain text."
     }
    ],
    "max": 0.8500000238418579,
@@ -39,16 +44,21 @@
    "p90": 0.800000011920929,
    "source": "loss",
    "split": "validation",
-   "timestamp": 1797999184
+   "timestamp": 1798010668
   },
   {
    "count": 4,
    "epoch": 2,
    "lowest": [
     {
-     "input_text": "",
-     "quality": null,
-     "target_text": ""
+     "input_text": "what is the capital of france",
+     "quality": 0.10000000149011612,
+     "target_text": "Paris."
+    },
+    {
+     "input_text": "long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long ",
+     "quality": 0.3400000035762787,
+     "target_text": "A reply."
     }
    ],
    "max": 0.949999988079071,
@@ -59,16 +69,16 @@
    "p90": 0.8999999761581421,
    "source": "loss",
    "split": "train",
-   "timestamp": 1797999184
+   "timestamp": 1798010668
   },
   {
    "count": 2,
    "epoch": 2,
    "lowest": [
     {
-     "input_text": "",
-     "quality": null,
-     "target_text": ""
+     "input_text": "<script>alert(1)</script>",
+     "quality": 0.20000000298023224,
+     "target_text": "Plain text."
     }
    ],
    "max": 0.8500000238418579,
@@ -79,16 +89,21 @@
    "p90": 0.800000011920929,
    "source": "loss",
    "split": "validation",
-   "timestamp": 1797999184
+   "timestamp": 1798010668
   },
   {
    "count": 4,
    "epoch": 3,
    "lowest": [
     {
-     "input_text": "",
-     "quality": null,
-     "target_text": ""
+     "input_text": "what is the capital of france",
+     "quality": 0.10000000149011612,
+     "target_text": "Paris."
+    },
+    {
+     "input_text": "long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long ",
+     "quality": 0.3400000035762787,
+     "target_text": "A reply."
     }
    ],
    "max": 0.949999988079071,
@@ -99,16 +114,16 @@
    "p90": 0.8999999761581421,
    "source": "loss",
    "split": "train",
-   "timestamp": 1797999184
+   "timestamp": 1798010668
   },
   {
    "count": 2,
    "epoch": 3,
    "lowest": [
     {
-     "input_text": "",
-     "quality": null,
-     "target_text": ""
+     "input_text": "<script>alert(1)</script>",
+     "quality": 0.20000000298023224,
+     "target_text": "Plain text."
     }
    ],
    "max": 0.8500000238418579,
@@ -119,16 +134,16 @@
    "p90": 0.800000011920929,
    "source": "loss",
    "split": "validation",
-   "timestamp": 1797999184
+   "timestamp": 1798010668
   },
   {
    "count": 4,
    "epoch": 3,
    "lowest": [
     {
-     "input_text": "",
-     "quality": null,
-     "target_text": ""
+     "input_text": "hello",
+     "quality": 0.0,
+     "target_text": "Hi there."
     }
    ],
    "max": 0.4000000059604645,
@@ -139,7 +154,7 @@
    "p90": 0.30000001192092896,
    "source": "generation",
    "split": "train",
-   "timestamp": 1797999184
+   "timestamp": 1798010668
   }
  ],
  "session_key": "chat-fixture"

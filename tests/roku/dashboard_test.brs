@@ -94,7 +94,7 @@ function stat(label as string, text as string, level = "" as string) as object
 end function
 
 sub testChatbotContent(t as object)
-    d = cardsDisplay(fixtureResponse("chatbot/metrics_current"), invalid, false, "chat-fixture")
+    d = cardsDisplay(pinnedCurrent("chatbot/metrics_current"), invalid, false, "chat-fixture")
     dash = Chr(8212)
     c = cardContent("epoch", d)
     assertEqual(t, [c.title, c.value.text, c.sub], ["EPOCH PROGRESS", "3 / 4", "75%  complete"], "epoch")
@@ -210,7 +210,7 @@ sub testActivate(t as object)
 end sub
 
 sub testGauges(t as object)
-    d = cardsDisplay(fixtureResponse("chatbot/metrics_current"), invalid, false, "chat-fixture")
+    d = cardsDisplay(pinnedCurrent("chatbot/metrics_current"), invalid, false, "chat-fixture")
     assertEqual(t, cardContent("loss", d).gauge, { name: "loss", value: 1.85 }, "loss")
     assertEqual(t, cardContent("perplexity", d).gauge, { name: "perplexity", value: 6.35982 }, "perplexity")
     assertEqual(t, cardContent("gradNorm", d).gauge, { name: "gradNorm", value: 1.2 }, "gradient norm")
@@ -227,3 +227,13 @@ sub testGaugeRoom(t as object)
     assertTrue(t, layout.loss.h >= 200, "loss")
     assertTrue(t, layout.gradNorm.h >= 104, "gradient norm")
 end sub
+
+' The recorded response with its timing fields pinned: samples_per_second, the ETA and the elapsed time change with every
+' recording (record_responses.sh), so the tests fix them to the values first recorded.
+function pinnedCurrent(name as string) as object
+    c = fixtureResponse(name)
+    c.samples_per_second = 26.548672
+    c.estimated_time_remaining_seconds = 0.075333
+    c.total_training_time_seconds = 0.226
+    return c
+end function

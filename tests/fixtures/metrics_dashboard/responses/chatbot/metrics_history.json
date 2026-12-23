@@ -9,8 +9,8 @@
    "perplexity": 22.1979,
    "sample": 2,
    "session_id": 1,
-   "timestamp": "1797999184",
-   "timestamp_ms": 1797999184478,
+   "timestamp": "1798010668",
+   "timestamp_ms": 1798010668783,
    "validation_loss": 3.3
   },
   {
@@ -21,8 +21,8 @@
    "perplexity": 11.0232,
    "sample": 2,
    "session_id": 1,
-   "timestamp": "1797999184",
-   "timestamp_ms": 1797999184551,
+   "timestamp": "1798010668",
+   "timestamp_ms": 1798010668855,
    "validation_loss": 2.7
   },
   {
@@ -33,8 +33,8 @@
    "perplexity": 6.35982,
    "sample": 2,
    "session_id": 1,
-   "timestamp": "1797999184",
-   "timestamp_ms": 1797999184625,
+   "timestamp": "1798010668",
+   "timestamp_ms": 1798010668928,
    "validation_loss": 2.2
   }
  ]

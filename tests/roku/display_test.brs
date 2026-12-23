@@ -66,7 +66,7 @@ function card(text as string, level = "" as string) as object
 end function
 
 sub testChatbotCards(t as object)
-    d = cardsDisplay(fixtureResponse("chatbot/metrics_current"), invalid, false, "chat-fixture")
+    d = cardsDisplay(pinnedCurrent("chatbot/metrics_current"), invalid, false, "chat-fixture")
     dash = Chr(8212)
     assertEqual(t, d.lossLabel, card("TRAINING LOSS"), "loss label")
     assertEqual(t, d.sample, card("2 / 2"), "sample")
@@ -140,3 +140,13 @@ sub testEmptyCards(t as object)
     assertEqual(t, d.clipSpikes, card(dash), "no clip spikes")
     assertEqual(t, d.badge, { text: "SESSION " + dash + "  IDLE", active: false }, "badge with no key or session id")
 end sub
+
+' The recorded response with its timing fields pinned: samples_per_second, the ETA and the elapsed time change with every
+' recording (record_responses.sh), so the tests fix them to the values first recorded.
+function pinnedCurrent(name as string) as object
+    c = fixtureResponse(name)
+    c.samples_per_second = 26.548672
+    c.estimated_time_remaining_seconds = 0.075333
+    c.total_training_time_seconds = 0.226
+    return c
+end function

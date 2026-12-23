@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  The lowest-scoring pairs overlay (TD-614), opened by OK on the Sample Quality card. `view` is pairsView()'s result
+  (source/logic/sample_quality.brs). Keys the list doesn't take (Back, Options, Rewind) go on to MainScene.
+-->
+<component name="LowestPairsPanel" extends="Group">
+    <interface>
+        <field id="view" type="assocarray" onChange="showView" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/LowestPairsPanel.brs" />
+    <children>
+        <Rectangle width="1920" height="1080" color="0x000000C8" />
+        <Rectangle translation="[358,118]" width="1204" height="844" color="0x30363DFF" />
+        <Rectangle translation="[360,120]" width="1200" height="840" color="0x161B22FF" />
+        <Label id="title" translation="[400,150]" text="LOWEST-SCORING PAIRS" color="0xE6EDF3FF" />
+        <Label id="subtitle" translation="[400,204]" width="1120" color="0x8B949EFF" />
+        <Label id="message" translation="[400,300]" width="1120" color="0x8B949EFF" />
+        <MarkupList id="list" translation="[400,260]" itemComponentName="PairRow" itemSize="[1120,148]"
+                    itemSpacing="[0,12]" numRows="4" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" />
+        <Label id="hint" translation="[400,900]" width="1120" color="0x484F58FF"
+               text="Up/Down  scroll      Back  close      *  settings      Rewind  sessions" />
+    </children>
+</component>

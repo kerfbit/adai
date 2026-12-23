@@ -11,7 +11,8 @@
 #                per-sample quality reports (loss train+validation for epochs 1-3, then generation for train only)
 #   lejepa-first "lejepa-fixture-a": a LeJEPA pass still in its first epoch (no epoch end yet)
 #   lejepa-later "lejepa-fixture-b": a LeJEPA pass with two epochs ended, the second carrying the advanced bundle
-# plus the session list. Re-recording rewrites the files; volatile fields (timestamps, rates) will differ, and the
+# plus the session list. Each lowest-scoring pair is {quality, input_text, target_text}, as the trainer sends it
+# (TD-614 found the first recording used other names). Re-recording rewrites the files; volatile fields (timestamps, rates) will differ, and the
 # fixtures only use the fields the helpers read. Hand-made inputs (a null statistic) live in responses/handmade/.
 
 set -euo pipefail
@@ -57,11 +58,11 @@ for e in 1 2 3; do
     post $K metrics/sample "{\"sample\": 2, \"loss\": ${losses[$i]}, \"gradient_norm\": 1.2, \"learning_rate\": 0.0001}"
     post $K metrics/validation "{\"validation_loss\": ${vals[$i]}, \"validation_accuracy\": 0.$((40 + e)), \"validation_perplexity\": 0.0}"
     post $K metrics/gate-values '{"world_model_gates": [0.25, null, 0.031], "memory_gates": [null, null, -0.5]}'
-    post $K metrics/sample-quality "{\"epoch\": $e, \"source\": \"loss\", \"split\": \"train\", \"count\": 4, \"mean\": 0.$((50 + e * 5)), \"min\": 0.1, \"p10\": 0.$((20 + e)), \"median\": 0.$((55 + e * 5)), \"p90\": 0.9, \"max\": 0.95, \"lowest\": [{\"index\": 3, \"score\": 0.1, \"input\": \"what is the capital of france\", \"target\": \"Paris.\"}]}"
-    post $K metrics/sample-quality "{\"epoch\": $e, \"source\": \"loss\", \"split\": \"validation\", \"count\": 2, \"mean\": 0.$((40 + e * 5)), \"min\": 0.2, \"p10\": 0.$((15 + e)), \"median\": 0.$((45 + e * 5)), \"p90\": 0.8, \"max\": 0.85, \"lowest\": [{\"index\": 1, \"score\": 0.2, \"input\": \"<script>alert(1)</script>\", \"target\": \"Plain text.\"}]}"
+    post $K metrics/sample-quality "{\"epoch\": $e, \"source\": \"loss\", \"split\": \"train\", \"count\": 4, \"mean\": 0.$((50 + e * 5)), \"min\": 0.1, \"p10\": 0.$((20 + e)), \"median\": 0.$((55 + e * 5)), \"p90\": 0.9, \"max\": 0.95, \"lowest\": [{\"quality\": 0.1, \"input_text\": \"what is the capital of france\", \"target_text\": \"Paris.\"}, {\"quality\": 0.34, \"input_text\": \"$(printf 'long %.0s' $(seq 60))\", \"target_text\": \"A reply.\"}]}"
+    post $K metrics/sample-quality "{\"epoch\": $e, \"source\": \"loss\", \"split\": \"validation\", \"count\": 2, \"mean\": 0.$((40 + e * 5)), \"min\": 0.2, \"p10\": 0.$((15 + e)), \"median\": 0.$((45 + e * 5)), \"p90\": 0.8, \"max\": 0.85, \"lowest\": [{\"quality\": 0.2, \"input_text\": \"<script>alert(1)</script>\", \"target_text\": \"Plain text.\"}]}"
     post $K epoch/end "{\"epoch\": $e, \"loss\": ${losses[$i]}, \"validation_loss\": ${vals[$i]}, \"learning_rate\": 0.0001, \"perplexity\": 0, \"gradient_norm\": 1.2, \"epoch_time\": 12.5, \"gradient_variance\": 0.00123, \"weight_update_ratio\": 0.0000456, \"compute_time_ratio\": 0.8}"
 done
-post $K metrics/sample-quality '{"epoch": 3, "source": "generation", "split": "train", "count": 4, "mean": 0.12, "min": 0.0, "p10": 0.0, "median": 0.1, "p90": 0.3, "max": 0.4, "lowest": [{"index": 2, "score": 0.0, "input": "hello", "target": "Hi there."}]}'
+post $K metrics/sample-quality '{"epoch": 3, "source": "generation", "split": "train", "count": 4, "mean": 0.12, "min": 0.0, "p10": 0.0, "median": 0.1, "p90": 0.3, "max": 0.4, "lowest": [{"quality": 0.0, "input_text": "hello", "target_text": "Hi there."}]}'
 for r in metrics/current epochs "metrics/history?max_records=200" metrics/sample-quality; do
     save chatbot "$(echo "$r" | sed 's/?.*//; s#/#_#g')" "/api/sessions/$K/$r"
 done
