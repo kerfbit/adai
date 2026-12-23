@@ -1,0 +1,6 @@
+{
+  "helper": "echoResponse",
+  "tizen": null,
+  "roku": null,
+  "cases": [ { "name": "inlined", "args": [ { "$response": "demo/current" }, { "$response": "demo/current", "$field": "loss" } ], "expected": null } ]
+}

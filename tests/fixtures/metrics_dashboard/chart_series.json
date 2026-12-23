@@ -1,0 +1,203 @@
+{
+ "helper": "chartSeries",
+ "description": "What the loss chart plots, for both modes and both layouts: series, labels (absent = the chart's own E1, E2, ...), legend names and the empty-state text.",
+ "tizen": {
+  "function": "chartSeries",
+  "needs": []
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "chatbot, epochs",
+   "args": [
+    "epochs",
+    {
+     "$response": "chatbot/epochs"
+    },
+    {
+     "$response": "chatbot/metrics_history"
+    },
+    null,
+    false
+   ],
+   "expected": {
+    "train": [
+     3.1,
+     2.4,
+     1.85
+    ],
+    "val": [
+     3.3,
+     2.7,
+     2.2
+    ],
+    "trainName": "Train",
+    "valName": "Validation",
+    "emptyText": "No epoch data yet"
+   }
+  },
+  {
+   "name": "chatbot, samples",
+   "args": [
+    "samples",
+    {
+     "$response": "chatbot/epochs"
+    },
+    {
+     "$response": "chatbot/metrics_history"
+    },
+    null,
+    false
+   ],
+   "expected": {
+    "train": [
+     3.1,
+     2.4,
+     1.85
+    ],
+    "val": [
+     3.3,
+     2.7,
+     2.2
+    ],
+    "labels": [
+     "E1:2",
+     "E2:2",
+     "E3:2"
+    ],
+    "trainName": "Train",
+    "valName": "Validation",
+    "emptyText": "No sample data yet"
+   }
+  },
+  {
+   "name": "LeJEPA, epochs: predictor against SIGReg",
+   "args": [
+    "epochs",
+    {
+     "$response": "lejepa-later/epochs"
+    },
+    {
+     "$response": "lejepa-later/metrics_history"
+    },
+    {
+     "$response": "lejepa-later/metrics_lejepa"
+    },
+    true
+   ],
+   "expected": {
+    "train": [
+     0.62,
+     0.41
+    ],
+    "val": [
+     -0.0021,
+     0.0132
+    ],
+    "trainName": "Predictor",
+    "valName": "SIGReg",
+    "emptyText": "No epoch data yet"
+   }
+  },
+  {
+   "name": "LeJEPA, samples: predictor loss alone",
+   "args": [
+    "samples",
+    {
+     "$response": "lejepa-later/epochs"
+    },
+    {
+     "$response": "lejepa-later/metrics_history"
+    },
+    {
+     "$response": "lejepa-later/metrics_lejepa"
+    },
+    true
+   ],
+   "expected": {
+    "train": [
+     0.7,
+     0.45
+    ],
+    "val": [],
+    "labels": [
+     "E1:2",
+     "E2:2"
+    ],
+    "trainName": "Predictor",
+    "valName": "SIGReg",
+    "emptyText": "No sample data yet"
+   }
+  },
+  {
+   "name": "LeJEPA, first epoch: nothing yet",
+   "args": [
+    "epochs",
+    {
+     "$response": "lejepa-first/epochs"
+    },
+    null,
+    {
+     "$response": "lejepa-first/metrics_lejepa"
+    },
+    true
+   ],
+   "expected": {
+    "train": [],
+    "val": [],
+    "trainName": "Predictor",
+    "valName": "SIGReg",
+    "emptyText": "No epoch data yet"
+   }
+  },
+  {
+   "name": "an epoch with no LeJEPA losses is a gap",
+   "args": [
+    "epochs",
+    null,
+    null,
+    {
+     "epoch_predictor_losses": [
+      0.5,
+      -1,
+      0.3
+     ],
+     "epoch_sigreg_losses": [
+      0.1,
+      -1,
+      0.05
+     ]
+    },
+    true
+   ],
+   "expected": {
+    "train": [
+     0.5,
+     null,
+     0.3
+    ],
+    "val": [
+     0.1,
+     null,
+     0.05
+    ],
+    "trainName": "Predictor",
+    "valName": "SIGReg",
+    "emptyText": "No epoch data yet"
+   }
+  },
+  {
+   "name": "nothing to plot",
+   "args": [
+    "samples",
+    null,
+    {
+     "records": []
+    },
+    null,
+    false
+   ],
+   "expected": null
+  }
+ ]
+}

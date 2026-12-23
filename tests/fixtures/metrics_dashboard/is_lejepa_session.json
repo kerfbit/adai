@@ -1,0 +1,77 @@
+{
+ "helper": "isLejepaSession",
+ "description": "Which layout: a reported predictor loss >= 0, or a key starting lejepa- (a LeJEPA pass reports its predictor loss only at epoch end).",
+ "tizen": {
+  "function": "isLejepaSession",
+  "needs": []
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "a chatbot session",
+   "args": [
+    {
+     "$response": "chatbot/metrics_current"
+    },
+    "chat-fixture"
+   ],
+   "expected": false
+  },
+  {
+   "name": "LeJEPA in its first epoch: only the key says so",
+   "args": [
+    {
+     "$response": "lejepa-first/metrics_current"
+    },
+    "lejepa-fixture-a"
+   ],
+   "expected": true
+  },
+  {
+   "name": "LeJEPA after an epoch",
+   "args": [
+    {
+     "$response": "lejepa-later/metrics_current"
+    },
+    "lejepa-fixture-b"
+   ],
+   "expected": true
+  },
+  {
+   "name": "a predictor loss is enough, whatever the key",
+   "args": [
+    {
+     "$response": "lejepa-later/metrics_current"
+    },
+    "renamed"
+   ],
+   "expected": true
+  },
+  {
+   "name": "lejepa inside a key isn't a prefix",
+   "args": [
+    {
+     "$response": "chatbot/metrics_current"
+    },
+    "my-lejepa-ish"
+   ],
+   "expected": false
+  },
+  {
+   "name": "no metrics yet, LeJEPA key",
+   "args": [
+    null,
+    "lejepa-x"
+   ],
+   "expected": true
+  },
+  {
+   "name": "nothing at all",
+   "args": [
+    null,
+    null
+   ],
+   "expected": false
+  }
+ ]
+}

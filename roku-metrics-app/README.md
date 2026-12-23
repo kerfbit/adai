@@ -70,4 +70,6 @@ The BrightScript console: `telnet 192.168.1.35 8085` while the app runs (compile
   what is packaged, the password handling, the installer's replies, the launch.
 - `tests/scripts/test_roku_app_folder.py` (ctest `ScriptsTests_roku_app_folder`): the manifest, the image sizes,
   the components and the scripts they load, and that the password file and zips can't be committed.
-- Off-device BrightScript tests come with TD-609.
+- Off the TV (TD-609): `npm ci` in `tests/roku/` once, then ctest runs `RokuBrsTests_shared_fixtures` (`source/logic/`
+  against the fixtures shared with the Tizen app), `RokuTests_bsc` (BrighterScript's compiler over the whole app) and
+  `RokuTests_runner`. Without the packages they're skipped.

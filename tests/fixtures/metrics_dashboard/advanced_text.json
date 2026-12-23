@@ -1,0 +1,81 @@
+{
+ "helper": "advancedText",
+ "description": "Gradient variance (6 decimals) and weight update ratio (scientific notation below 1e-4); a real 0 is shown (TD-132); a LeJEPA session's are the dash.",
+ "tizen": {
+  "function": "advancedText",
+  "needs": [
+   "fmt"
+  ]
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "a chatbot session, tiny update ratio",
+   "args": [
+    {
+     "$response": "chatbot/metrics_current"
+    },
+    false
+   ],
+   "expected": {
+    "gradVariance": "0.001230",
+    "weightUpdate": "4.560e-5"
+   }
+  },
+  {
+   "name": "a LeJEPA session sends placeholder zeros",
+   "args": [
+    {
+     "$response": "lejepa-later/metrics_current"
+    },
+    true
+   ],
+   "expected": {
+    "gradVariance": "—",
+    "weightUpdate": "—"
+   }
+  },
+  {
+   "name": "real zeros",
+   "args": [
+    {
+     "gradient_variance": 0,
+     "weight_update_ratio": 0
+    },
+    false
+   ],
+   "expected": {
+    "gradVariance": "0.000000",
+    "weightUpdate": "0.000000"
+   }
+  },
+  {
+   "name": "ordinary values",
+   "args": [
+    {
+     "gradient_variance": 0.5,
+     "weight_update_ratio": 0.0012
+    },
+    false
+   ],
+   "expected": {
+    "gradVariance": "0.500000",
+    "weightUpdate": "0.001200"
+   }
+  },
+  {
+   "name": "not reported",
+   "args": [
+    {
+     "gradient_variance": null,
+     "weight_update_ratio": null
+    },
+    false
+   ],
+   "expected": {
+    "gradVariance": "—",
+    "weightUpdate": "—"
+   }
+  }
+ ]
+}

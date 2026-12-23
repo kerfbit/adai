@@ -1,0 +1,14 @@
+{
+ "current_masking_ratio": -1.0,
+ "current_predictor_loss": -1.0,
+ "current_predictor_target_cosine_sim": -1.0,
+ "current_sigreg_loss": -1.0,
+ "current_sigreg_variance_mean": -1.0,
+ "current_sigreg_variance_stddev": -1.0,
+ "epoch_masking_ratios": [],
+ "epoch_predictor_losses": [],
+ "epoch_predictor_target_cosine_sims": [],
+ "epoch_sigreg_losses": [],
+ "epoch_sigreg_variance_means": [],
+ "epoch_sigreg_variance_stddevs": []
+}

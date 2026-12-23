@@ -65,6 +65,14 @@ directly: `QT_QPA_PLATFORM=offscreen ./build/debug/tests/chatbotGuiWidgetTests`.
 
 For sanitizer testing: `./scripts/run_tests.sh --asan|--ubsan|--tsan|--coverage`
 
+Roku dashboard tests (TD-609) run `roku-metrics-app/`'s BrightScript off the TV. They need two npm packages the owner
+allowed for these tests only, pinned in `tests/roku/package.json`: `brs-node` (its `brs-cli` interpreter) and
+`brighterscript` (`bsc`). Install them once with `npm ci` in `tests/roku/`; without them `RokuTests_runner`,
+`RokuTests_bsc` and `RokuBrsTests_*` report as skipped. A suite is a `tests/roku/*_test.brs` file defining
+`testSuite()` (see `tests/roku/harness.brs`), run with `node tests/roku/run_brs_tests.js <file>`. The Tizen and Roku
+dashboards share `tests/fixtures/metrics_dashboard/` (recorded server responses and expected display values; its
+README explains the format): set a fixture's `"roku"` field when its helper is ported.
+
 ## Architecture
 
 ### Executable Targets
@@ -456,7 +464,7 @@ already-resolved items kept as historical design-rationale footnotes, not pendin
 trusting a `grep TD-NNN` alone; its Recommended Execution Order says what to take next. Resolved items,
 with the history these rows used to carry, are in
 [TECHNICAL_DEBT_RESOLVED.md](docs/development/archive/TECHNICAL_DEBT_RESOLVED.md). Currently open items
-(90 on December 22, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
+(89 on December 22, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
 reference doc that tracks it):
 
 | Tag | Description |
@@ -544,7 +552,6 @@ reference doc that tracks it):
 | TD-594 (MEDIUM) | A Download That Outlasts Its FTP Token Can't Be Retried. Left: Let a retry get a fresh token from the registry instead of logging in again with the expired one (and 4 more; until then raise `ftp_token_ttl_minutes`). See [DataTransport.md](docs/development/reference/source/DataTransport.md). |
 | TD-597 (MEDIUM) | A GPU Build Can't Train a Chatbot Without a GPU. Left: bind the device optimizer only when `GPUManager::is_available()` and fall back to the host path (and 1 more). See [ChatbotTrainer.md](docs/development/reference/source/ChatbotTrainer.md). |
 | TD-602 (MEDIUM) | Tizen Signing Keys and Keystore Passwords Are in Public Git History. History purged from both remotes December 20, 2026 (old-to-new hashes in `docs/development/archive/td602-commit-map.txt`); the leaked keys never signed the app. Left: the owner runs `tizen-metrics-app/certs/rekey_live_keystores.sh` (a new password for the live keystores), and asks GitHub Support to drop PR #1's ref (and 1 more). See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
-| TD-609 (MEDIUM) | Off-Device Tests for the Roku App and Shared Dashboard Fixtures. Planned; the owner allowed two pinned npm dev packages (`brs-engine`, `brighterscript`) for the Roku tests only, December 22, 2026. Left: `tests/roku/`'s runner over the real `source/logic/*.brs`, one ctest entry per file when the tools are installed (and 4 more). |
 | TD-610 (LOW) | Roku App Settings, Polling and Display Logic. Planned. Left: port `app.js`'s settings, polling and display rules to `roku-metrics-app/source/logic/`, tests first, and the HTTP `Task` node (and 4 more). |
 | TD-611 (LOW) | Roku Dashboard Screen, Both Layouts and the Remote. Planned. Left: the cards, the header, both layouts at 1920×1080 without a page scroll, and the key map with no colour keys (and 3 more). |
 | TD-612 (LOW) | Roku Session Picker and Settings. Planned. Left: the session picker and the Settings dialog, as on Tizen (and 2 more). |

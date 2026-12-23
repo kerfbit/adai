@@ -1,0 +1,47 @@
+{
+ "best_epoch": 0,
+ "best_validation_loss": 3.40282e+38,
+ "current_epoch": 3,
+ "epoch_adaptive_clip_thresholds": [],
+ "epoch_durations": [
+  12.5,
+  12.5,
+  12.5
+ ],
+ "epoch_gradient_norms": [
+  1.2,
+  1.2,
+  1.2
+ ],
+ "epoch_learning_rates": [
+  0.0001,
+  0.0001,
+  0.0001
+ ],
+ "epoch_losses": [
+  3.1,
+  2.4,
+  1.85
+ ],
+ "epoch_perplexities": [
+  22.1979,
+  11.0232,
+  6.35982
+ ],
+ "epoch_validation_accuracies": [
+  0.41,
+  0.42,
+  0.43
+ ],
+ "epoch_validation_losses": [
+  3.3,
+  2.7,
+  2.2
+ ],
+ "epoch_validation_perplexities": [
+  27.1126,
+  14.8797,
+  9.02501
+ ],
+ "total_epochs": 4
+}

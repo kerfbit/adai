@@ -1,0 +1,174 @@
+{
+ "helper": "sampleQualityDisplay",
+ "description": "The Sample Quality card: the label, and each mean/p10/median on 0-100 with one decimal (score kept for the colour); a null statistic or missing split is the dash.",
+ "tizen": {
+  "function": "sampleQualityDisplay",
+  "needs": [
+   "fmt"
+  ]
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "loss, both splits, as recorded (single-precision floats)",
+   "args": [
+    {
+     "source": "loss",
+     "epoch": 3,
+     "train": {
+      "$response": "chatbot/metrics_sample-quality",
+      "$field": "reports.4"
+     },
+     "validation": {
+      "$response": "chatbot/metrics_sample-quality",
+      "$field": "reports.5"
+     }
+    }
+   ],
+   "expected": {
+    "label": "LOSS · EPOCH 3",
+    "trainMean": {
+     "text": "65.0",
+     "score": 65
+    },
+    "trainP10": {
+     "text": "23.0",
+     "score": 23
+    },
+    "trainMedian": {
+     "text": "70.0",
+     "score": 70
+    },
+    "valMean": {
+     "text": "55.0",
+     "score": 55
+    },
+    "valP10": {
+     "text": "18.0",
+     "score": 18
+    },
+    "valMedian": {
+     "text": "60.0",
+     "score": 60
+    }
+   }
+  },
+  {
+   "name": "generation, train only",
+   "args": [
+    {
+     "source": "generation",
+     "epoch": 9,
+     "train": {
+      "mean": 0.12,
+      "p10": 0,
+      "median": 0.1
+     },
+     "validation": null
+    }
+   ],
+   "expected": {
+    "label": "GENERATION · EPOCH 9",
+    "trainMean": {
+     "text": "12.0",
+     "score": 12
+    },
+    "trainP10": {
+     "text": "0.0",
+     "score": 0
+    },
+    "trainMedian": {
+     "text": "10.0",
+     "score": 10
+    },
+    "valMean": {
+     "text": "—",
+     "score": null
+    },
+    "valP10": {
+     "text": "—",
+     "score": null
+    },
+    "valMedian": {
+     "text": "—",
+     "score": null
+    }
+   }
+  },
+  {
+   "name": "a null statistic",
+   "args": [
+    {
+     "source": "loss",
+     "epoch": 2,
+     "train": {
+      "mean": null,
+      "p10": 0.05,
+      "median": 0.5
+     },
+     "validation": null
+    }
+   ],
+   "expected": {
+    "label": "LOSS · EPOCH 2",
+    "trainMean": {
+     "text": "—",
+     "score": null
+    },
+    "trainP10": {
+     "text": "5.0",
+     "score": 5
+    },
+    "trainMedian": {
+     "text": "50.0",
+     "score": 50
+    },
+    "valMean": {
+     "text": "—",
+     "score": null
+    },
+    "valP10": {
+     "text": "—",
+     "score": null
+    },
+    "valMedian": {
+     "text": "—",
+     "score": null
+    }
+   }
+  },
+  {
+   "name": "nothing reported",
+   "args": [
+    null
+   ],
+   "expected": {
+    "label": "NOT REPORTED",
+    "trainMean": {
+     "text": "—",
+     "score": null
+    },
+    "trainP10": {
+     "text": "—",
+     "score": null
+    },
+    "trainMedian": {
+     "text": "—",
+     "score": null
+    },
+    "valMean": {
+     "text": "—",
+     "score": null
+    },
+    "valP10": {
+     "text": "—",
+     "score": null
+    },
+    "valMedian": {
+     "text": "—",
+     "score": null
+    }
+   }
+  }
+ ]
+}

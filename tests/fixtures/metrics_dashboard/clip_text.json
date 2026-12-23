@@ -1,0 +1,59 @@
+{
+ "helper": "clipText",
+ "description": "Cut text to at most n characters, the last one an ellipsis.",
+ "tizen": {
+  "function": "clipText",
+  "needs": []
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "short enough",
+   "args": [
+    "hello",
+    10
+   ],
+   "expected": "hello"
+  },
+  {
+   "name": "exactly n",
+   "args": [
+    "abcdefghij",
+    10
+   ],
+   "expected": "abcdefghij"
+  },
+  {
+   "name": "one over",
+   "args": [
+    "abcdefghijk",
+    10
+   ],
+   "expected": "abcdefghi…"
+  },
+  {
+   "name": "nothing",
+   "args": [
+    null,
+    5
+   ],
+   "expected": ""
+  },
+  {
+   "name": "a number",
+   "args": [
+    12345,
+    3
+   ],
+   "expected": "12…"
+  },
+  {
+   "name": "accented letters count once",
+   "args": [
+    "café au lait",
+    5
+   ],
+   "expected": "café…"
+  }
+ ]
+}

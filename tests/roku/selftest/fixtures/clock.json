@@ -1,0 +1,6 @@
+{
+  "helper": "clockText",
+  "tizen": null,
+  "roku": "clockText",
+  "cases": [ { "name": "pads", "args": [7, 5, 3], "expected": "07:05:03" } ]
+}

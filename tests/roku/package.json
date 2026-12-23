@@ -1,0 +1,10 @@
+{
+  "name": "adai-roku-tests",
+  "private": true,
+  "description": "Off-device tests for roku-metrics-app (TD-609): the owner allowed these two packages, pinned, for these tests only. Install with `npm ci` in this directory.",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "brighterscript": "0.69.13",
+    "brs-node": "2.7.3"
+  }
+}

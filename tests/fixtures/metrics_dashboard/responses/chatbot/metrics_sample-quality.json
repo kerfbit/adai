@@ -1,0 +1,146 @@
+{
+ "count": 7,
+ "reports": [
+  {
+   "count": 4,
+   "epoch": 1,
+   "lowest": [
+    {
+     "input_text": "",
+     "quality": null,
+     "target_text": ""
+    }
+   ],
+   "max": 0.949999988079071,
+   "mean": 0.550000011920929,
+   "median": 0.6000000238418579,
+   "min": 0.10000000149011612,
+   "p10": 0.20999999344348907,
+   "p90": 0.8999999761581421,
+   "source": "loss",
+   "split": "train",
+   "timestamp": 1797999184
+  },
+  {
+   "count": 2,
+   "epoch": 1,
+   "lowest": [
+    {
+     "input_text": "",
+     "quality": null,
+     "target_text": ""
+    }
+   ],
+   "max": 0.8500000238418579,
+   "mean": 0.44999998807907104,
+   "median": 0.5,
+   "min": 0.20000000298023224,
+   "p10": 0.1599999964237213,
+   "p90": 0.800000011920929,
+   "source": "loss",
+   "split": "validation",
+   "timestamp": 1797999184
+  },
+  {
+   "count": 4,
+   "epoch": 2,
+   "lowest": [
+    {
+     "input_text": "",
+     "quality": null,
+     "target_text": ""
+    }
+   ],
+   "max": 0.949999988079071,
+   "mean": 0.6000000238418579,
+   "median": 0.6499999761581421,
+   "min": 0.10000000149011612,
+   "p10": 0.2199999988079071,
+   "p90": 0.8999999761581421,
+   "source": "loss",
+   "split": "train",
+   "timestamp": 1797999184
+  },
+  {
+   "count": 2,
+   "epoch": 2,
+   "lowest": [
+    {
+     "input_text": "",
+     "quality": null,
+     "target_text": ""
+    }
+   ],
+   "max": 0.8500000238418579,
+   "mean": 0.5,
+   "median": 0.550000011920929,
+   "min": 0.20000000298023224,
+   "p10": 0.17000000178813934,
+   "p90": 0.800000011920929,
+   "source": "loss",
+   "split": "validation",
+   "timestamp": 1797999184
+  },
+  {
+   "count": 4,
+   "epoch": 3,
+   "lowest": [
+    {
+     "input_text": "",
+     "quality": null,
+     "target_text": ""
+    }
+   ],
+   "max": 0.949999988079071,
+   "mean": 0.6499999761581421,
+   "median": 0.699999988079071,
+   "min": 0.10000000149011612,
+   "p10": 0.23000000417232513,
+   "p90": 0.8999999761581421,
+   "source": "loss",
+   "split": "train",
+   "timestamp": 1797999184
+  },
+  {
+   "count": 2,
+   "epoch": 3,
+   "lowest": [
+    {
+     "input_text": "",
+     "quality": null,
+     "target_text": ""
+    }
+   ],
+   "max": 0.8500000238418579,
+   "mean": 0.550000011920929,
+   "median": 0.6000000238418579,
+   "min": 0.20000000298023224,
+   "p10": 0.18000000715255737,
+   "p90": 0.800000011920929,
+   "source": "loss",
+   "split": "validation",
+   "timestamp": 1797999184
+  },
+  {
+   "count": 4,
+   "epoch": 3,
+   "lowest": [
+    {
+     "input_text": "",
+     "quality": null,
+     "target_text": ""
+    }
+   ],
+   "max": 0.4000000059604645,
+   "mean": 0.11999999731779099,
+   "median": 0.10000000149011612,
+   "min": 0.0,
+   "p10": 0.0,
+   "p90": 0.30000001192092896,
+   "source": "generation",
+   "split": "train",
+   "timestamp": 1797999184
+  }
+ ],
+ "session_key": "chat-fixture"
+}

@@ -1,0 +1,65 @@
+{
+ "helper": "gateSummary",
+ "description": "Each decoder layer's world-model/memory gate (TD-341), two decimals, the dash for a path the layer lacks; layers with neither are left out.",
+ "tizen": {
+  "function": "gateSummary",
+  "needs": [
+   "fmt"
+  ]
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "the recorded gates",
+   "args": [
+    {
+     "$response": "chatbot/metrics_current",
+     "$field": "world_model_gates"
+    },
+    {
+     "$response": "chatbot/metrics_current",
+     "$field": "memory_gates"
+    }
+   ],
+   "expected": "L0 0.25/— L2 0.03/-0.50"
+  },
+  {
+   "name": "no gates",
+   "args": [
+    [],
+    []
+   ],
+   "expected": "—"
+  },
+  {
+   "name": "not reported",
+   "args": [
+    null,
+    null
+   ],
+   "expected": "—"
+  },
+  {
+   "name": "a layer with neither",
+   "args": [
+    [
+     null
+    ],
+    [
+     null
+    ]
+   ],
+   "expected": "—"
+  },
+  {
+   "name": "world model only",
+   "args": [
+    [
+     0.5
+    ],
+    []
+   ],
+   "expected": "L0 0.50/—"
+  }
+ ]
+}

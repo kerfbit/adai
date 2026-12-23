@@ -1,0 +1,60 @@
+{
+ "helper": "parsePollSetting",
+ "description": "The stored poll setting (TD-598): one of the Settings intervals in ms, or 0 for Auto; anything else reads as Auto.",
+ "tizen": {
+  "function": "parsePollSetting",
+  "needs": []
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "2 s",
+   "args": [
+    "2000"
+   ],
+   "expected": 2000
+  },
+  {
+   "name": "1 s",
+   "args": [
+    "1000"
+   ],
+   "expected": 1000
+  },
+  {
+   "name": "10 s",
+   "args": [
+    "10000"
+   ],
+   "expected": 10000
+  },
+  {
+   "name": "Auto",
+   "args": [
+    "0"
+   ],
+   "expected": 0
+  },
+  {
+   "name": "an adapted interval the old code saved",
+   "args": [
+    "3000"
+   ],
+   "expected": 0
+  },
+  {
+   "name": "unset",
+   "args": [
+    null
+   ],
+   "expected": 0
+  },
+  {
+   "name": "garbage",
+   "args": [
+    "abc"
+   ],
+   "expected": 0
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "helper": "sampleQualityDue",
+ "description": "When to fetch the reports again: the first poll, a new epoch, or 30 s after the last fetch.",
+ "tizen": {
+  "function": "sampleQualityDue",
+  "needs": []
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "the first poll",
+   "args": [
+    null,
+    1,
+    0
+   ],
+   "expected": true
+  },
+  {
+   "name": "same epoch, soon after",
+   "args": [
+    {
+     "epoch": 2,
+     "time": 1000
+    },
+    2,
+    20000
+   ],
+   "expected": false
+  },
+  {
+   "name": "a new epoch",
+   "args": [
+    {
+     "epoch": 2,
+     "time": 1000
+    },
+    3,
+    2000
+   ],
+   "expected": true
+  },
+  {
+   "name": "exactly 30 s later",
+   "args": [
+    {
+     "epoch": 2,
+     "time": 1000
+    },
+    2,
+    31000
+   ],
+   "expected": true
+  },
+  {
+   "name": "just under 30 s",
+   "args": [
+    {
+     "epoch": 2,
+     "time": 1000
+    },
+    2,
+    30999
+   ],
+   "expected": false
+  }
+ ]
+}

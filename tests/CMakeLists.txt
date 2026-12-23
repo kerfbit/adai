@@ -1649,10 +1649,28 @@ if(NODE_EXECUTABLE)
         navigation_test.js
         app_test.js
         app_dashboard_test.js
+        shared_fixtures_test.js
     )
         string(REPLACE "_test.js" "" _js_test_name "${_js_test}")
         add_test(NAME TizenJsTests_${_js_test_name}
                  COMMAND ${NODE_EXECUTABLE} --test "${CMAKE_SOURCE_DIR}/tests/tizen/${_js_test}")
+    endforeach()
+
+    # TD-609: roku-metrics-app's off-device tests. They need two npm packages the owner allowed for these tests
+    # only (brs-node's brs-cli and brighterscript's bsc, pinned in tests/roku/package.json; `npm ci` there). Each
+    # entry exits 77 without them, which ctest reports as skipped. The runner self-test and the bsc check are run
+    # directly, not through `node --test`, so that exit code reaches ctest.
+    add_test(NAME RokuTests_runner COMMAND ${NODE_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tests/roku/runner_test.js")
+    add_test(NAME RokuTests_bsc COMMAND ${NODE_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tests/roku/run_bsc.js")
+    set_tests_properties(RokuTests_runner RokuTests_bsc PROPERTIES SKIP_RETURN_CODE 77)
+    foreach(_brs_test IN ITEMS
+        shared_fixtures_test.brs
+    )
+        string(REPLACE "_test.brs" "" _brs_test_name "${_brs_test}")
+        add_test(NAME RokuBrsTests_${_brs_test_name}
+                 COMMAND ${NODE_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tests/roku/run_brs_tests.js"
+                         "${CMAKE_SOURCE_DIR}/tests/roku/${_brs_test}")
+        set_tests_properties(RokuBrsTests_${_brs_test_name} PROPERTIES SKIP_RETURN_CODE 77)
     endforeach()
 endif()
 

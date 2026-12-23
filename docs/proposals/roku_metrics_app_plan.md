@@ -147,8 +147,9 @@ The Tizen app's behaviour is pinned by 101 Node tests (`tests/tizen/`). The Roku
 needing a Roku for most of it. Three layers:
 
 1. **Pure logic off the device.** Everything that decides *what* to show is in `source/logic/`, plain BrightScript with no
-   SceneGraph calls, so an off-device BrightScript interpreter can run it. The candidate is `brs-engine` (an npm package:
-   a BrightScript interpreter for Node). The tests in `tests/roku/` load the real `logic/*.brs` files and check them, as
+   SceneGraph calls, so an off-device BrightScript interpreter can run it. The candidate was `brs-engine` (an npm package:
+   a BrightScript interpreter); since its v1.9 the Node command line ships separately as `brs-node`, from the same
+   project, which is what TD-609 uses (`brs-cli`, owner-approved December 22, 2026). The tests in `tests/roku/` load the real `logic/*.brs` files and check them, as
    `tests/tizen/` runs the real `app.js`.
 2. **Shared fixtures.** `tests/fixtures/metrics_dashboard/` holds recorded server responses (a chatbot session, a LeJEPA
    session in its first epoch and later, sample-quality reports with `null` statistics, a session list) and what each
@@ -209,7 +210,9 @@ and its password follow the same rules as the developer password, and that is it
 
 1. **Test tooling (TD-609):** allow two pinned npm dev packages (`brs-engine`, `brighterscript`) for the Roku tests
    only (recommended), or test the logic on the device only with Rooibos. §7. **Decided December 22, 2026:** allowed, for the
-   Roku tests only; the Tizen tests keep using no packages.
+   Roku tests only; the Tizen tests keep using no packages. The same day, with TD-609, the owner also allowed `brs-node`
+   (brs-engine's Node half, which bundles the engine) in place of `brs-engine` itself, so the pinned pair is `brs-node`
+   and `brighterscript`.
 2. **The Roku (blocks TD-608's install and TD-615):** which Roku TV or stick, its OS version and its address for
    `roku_target.sh`; developer mode enabled and its password set by the owner, kept only on this machine. **Given December
    22, 2026:** a Roku Plus Series 55" TV, model 55R6A5R, made October 2023, at `192.168.1.35`. Read from the TV the same day
@@ -228,7 +231,7 @@ and its password follow the same rules as the developer password, and that is it
 | # | TD | What | Depends on |
 |---|---|---|---|
 | 1 | [TD-608](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (done) | Folder, manifest, an empty MainScene, `deploy.sh`, `roku_target.sh`, the password handling and its folder test, README, the reference doc and the conventions (§9) | Decision 2 for the first install |
-| 2 | [TD-609](../development/guides/TECHNICAL_DEBT.md#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) | `tests/roku/`, the shared fixtures, the Tizen tests run against the fixtures, ctest entries | Decision 1 (made) |
+| 2 | [TD-609](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) (done) | `tests/roku/`, the shared fixtures, the Tizen tests run against the fixtures, ctest entries | Decision 1 (made) |
 | 3 | [TD-610](../development/guides/TECHNICAL_DEBT.md#td-610-roku-app-settings-polling-and-display-logic) | `logic/*.brs` (settings, polling, display rules) and `MetricsTask`, tests first | 1, 2 |
 | 4 | [TD-611](../development/guides/TECHNICAL_DEBT.md#td-611-roku-dashboard-screen-both-layouts-and-the-remote) | MainScene's layout, the cards, both layouts, the header, the key map and focus map | 3 |
 | 5 | [TD-612](../development/guides/TECHNICAL_DEBT.md#td-612-roku-session-picker-and-settings) | The session picker and Settings | 3, 4 |
@@ -242,7 +245,7 @@ TD-612, TD-613 and TD-614 touch different components and can be done in any orde
 
 - **Drawing cost on a low-end Roku.** A few hundred `Rectangle` nodes redrawn every poll may be slow. Mitigations: reuse
   nodes, redraw only on change, cap the samples chart's points (the 200 `max_records` already caps it), measure in TD-615.
-- **`brs-engine` coverage.** An interpreter that isn't the Roku's own can differ in corner cases (number formatting, integer
+- **`brs-node` coverage.** An interpreter that isn't the Roku's own can differ in corner cases (number formatting, integer
   division, `Str()` padding). The display rules that format numbers are the most exposed; TD-615 compares a fixture's
   strings on the device with the off-device results.
 - **Two apps to keep in step.** Every later change to the dashboard's behaviour has to be made twice. The shared fixtures

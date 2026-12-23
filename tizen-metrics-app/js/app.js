@@ -7,8 +7,8 @@
    ============================================================ */
 
 // @adai-status: beta        (capped by TD-559 until its sample-quality view is checked on a TV; tests/tizen covers its helpers, the dashboard update, polling, Settings and sample quality, not the picker's rendering or the retry paths — see TECHNICAL_DEBT.md)
-// @adai-version: 0.12.0
-// @adai-reviewed: 2026-12-20
+// @adai-version: 0.12.1
+// @adai-reviewed: 2026-12-22
 
 (function(window) {
     'use strict';
@@ -548,9 +548,15 @@
     /* -------------------------------------------------------
        Clock
     ------------------------------------------------------- */
+    /* HH:MM:SS. TD-609: a helper of its own, so the shared fixtures can hold the Roku app's
+       clockText() (roku-metrics-app/source/logic/clock.brs) to the same format. */
+    function clockText(h, m, s) {
+        return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+    }
+
     function updateClock() {
         var d = new Date();
-        UI.clock.textContent = pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+        UI.clock.textContent = clockText(d.getHours(), d.getMinutes(), d.getSeconds());
     }
 
     setInterval(updateClock, 1000);

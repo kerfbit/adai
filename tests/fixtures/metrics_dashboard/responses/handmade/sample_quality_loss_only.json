@@ -1,0 +1,12 @@
+{
+ "reports": [
+  {
+   "$response": "chatbot/metrics_sample-quality",
+   "$field": "reports.4"
+  },
+  {
+   "$response": "chatbot/metrics_sample-quality",
+   "$field": "reports.5"
+  }
+ ]
+}

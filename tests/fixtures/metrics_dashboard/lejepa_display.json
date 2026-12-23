@@ -1,0 +1,82 @@
+{
+ "helper": "lejepaDisplay",
+ "description": "The LeJEPA cards' strings: SIGReg loss once a predictor loss arrived; the advanced bundle once masking_ratio >= 0; else the dash.",
+ "tizen": {
+  "function": "lejepaDisplay",
+  "needs": [
+   "fmt"
+  ]
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "after two epochs, with the advanced bundle",
+   "args": [
+    {
+     "$response": "lejepa-later/metrics_current"
+    },
+    {
+     "$response": "lejepa-later/metrics_lejepa"
+    }
+   ],
+   "expected": {
+    "sigregLoss": "0.0132",
+    "maskingRatio": "60.0%",
+    "cosineSim": "0.8730",
+    "varianceMean": "0.9800",
+    "varianceStddev": "0.0440"
+   }
+  },
+  {
+   "name": "first epoch: nothing yet",
+   "args": [
+    {
+     "$response": "lejepa-first/metrics_current"
+    },
+    {
+     "$response": "lejepa-first/metrics_lejepa"
+    }
+   ],
+   "expected": {
+    "sigregLoss": "—",
+    "maskingRatio": "—",
+    "cosineSim": "—",
+    "varianceMean": "—",
+    "varianceStddev": "—"
+   }
+  },
+  {
+   "name": "the lejepa route hasn't answered",
+   "args": [
+    {
+     "$response": "lejepa-later/metrics_current"
+    },
+    null
+   ],
+   "expected": {
+    "sigregLoss": "0.0132",
+    "maskingRatio": "—",
+    "cosineSim": "—",
+    "varianceMean": "—",
+    "varianceStddev": "—"
+   }
+  },
+  {
+   "name": "a negative SIGReg loss is a value, not a sentinel",
+   "args": [
+    {
+     "current_predictor_loss": 0.62,
+     "current_sigreg_loss": -0.0021
+    },
+    null
+   ],
+   "expected": {
+    "sigregLoss": "-0.0021",
+    "maskingRatio": "—",
+    "cosineSim": "—",
+    "varianceMean": "—",
+    "varianceStddev": "—"
+   }
+  }
+ ]
+}

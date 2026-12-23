@@ -3,16 +3,15 @@
 - **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (20), [`source/logic/clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`components/MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (20), [`components/MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (24), [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82)
 - **Built into:** nothing in CMake. It is a Roku SceneGraph app: a zip of `manifest`, `source/`, `components/` and `images/`, installed in developer mode by `deploy.sh` (§4)
 - **Status tags:** `main.brs`, `logic/clock.brs`, `MainScene.brs` all `experimental` 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
-- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (9 tests: the manifest, image sizes, components and the scripts they load, and git hygiene); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope and the `'` comment header. No BrightScript runs off the device yet (TD-609)
+- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (9 tests: the manifest, image sizes, components and the scripts they load, and git hygiene); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope and the `'` comment header. Off the device (TD-609, ctest when `npm ci` has been run in `tests/roku/`, else skipped): `RokuBrsTests_shared_fixtures` runs `logic/` against the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) with the pinned `brs-cli` (`clockText` today; the ten other helpers are listed as pending until ported), `RokuTests_bsc` checks the whole app with the pinned `bsc`, and `RokuTests_runner` (9) tests the runner itself ([`tests/roku/`](../../../../tests/roku/))
 - **User guide:** [roku-metrics-app/README.md](../../../../roku-metrics-app/README.md)
 - **Plan:** [roku_metrics_app_plan.md](../../../proposals/roku_metrics_app_plan.md) (TD-608 to TD-615)
 - **Server side:** [TrainingMetricsAPI](TrainingMetricsAPI.md); the Tizen app this ports is traced in [TizenMetricsApp.md](TizenMetricsApp.md)
-- **Last traced against the code:** 2026-12-22 (the folder's first files, TD-608; installed on the owner's Roku the same day)
+- **Last traced against the code:** 2026-12-22 (the folder's first files, TD-608, installed on the owner's Roku the same day; off-device tests, TD-609)
 
 > Code-traced reference. **Checked on a Roku** (December 22, 2026): the owner ran `deploy.sh` against the 55R6A5R (Roku OS 16.0.4);
 > it installed (`Install Success`), launched over ECP, and the TV showed the title and the clock correctly. Nothing else on the
-> device has been tried yet. The BrightScript was also checked with BrighterScript's compiler (`bsc` 0.69.13, no diagnostics)
-> once by hand; TD-609 makes that a test.
+> device has been tried yet. Off the device, `bsc` checks every file and `clockText()` runs against the shared fixtures (TD-609).
 
 ---
 
@@ -51,7 +50,7 @@ once and starts the timer. **`updateClock()`** takes an `roDateTime`, converts i
 
 **`clockText()`** (`logic/clock.brs`) returns `HH:MM:SS`, each part zero-padded to two digits by `pad2()`, the format of
 the Tizen app's clock. It is the first file in `source/logic/`, the folder for pure BrightScript (no SceneGraph calls) that
-TD-609's off-device tests will run; a component reaches it through a `<script>` element.
+TD-609's off-device tests run (`clockText()` against the shared `clock_text.json` fixture); a component reaches it through a `<script>` element.
 
 **Keys.** `onKeyEvent()` returns `false` for every key, so Back on this scene isn't handled and leaves the app, which is
 the plan's key map for the bare dashboard ([plan §5](../../../proposals/roku_metrics_app_plan.md#5-the-remote)).
@@ -97,7 +96,6 @@ environment already has one. `deploy.sh` sources it.
 | Gap | Where | Tracked |
 |---|---|---|
 | Only the install, the launch and the skeleton's screen have been seen on the Roku; the installer's failure phrases are unconfirmed | `deploy.sh` | TD-615 |
-| No BrightScript runs in a test; `bsc` was run by hand once | `source/`, `components/` | TD-609 |
 | The dashboard itself: settings, polling, cards, overlays, chart, gauges, sample quality | — | TD-610 to TD-614 |
 | `deploy.sh` doesn't check that `zip` and `unzip` are installed; `set -e` stops it with the shell's own error if they aren't | `deploy.sh` | — (cosmetic) |
 
@@ -114,3 +112,6 @@ environment already has one. `deploy.sh` sources it.
 - **2026-12-22 — TD-608 closed:** the owner's first install. `deploy.sh` refused the new password file at mode 644 (as
   designed), then, at 600, packaged 8 files, printed `Install Success` and `Launched.`; the TV showed the title and clock
   correctly. ECP's `limited` mode accepts `launch/dev`.
+- **2026-12-22 — TD-609:** off-device tests. `tests/roku/` runs BrightScript test files against `source/logic/` with
+  the pinned `brs-cli` and checks the app with the pinned `bsc`; the shared dashboard fixtures hold `clockText()` to the
+  Tizen app's clock. Tests first: the runner's self-tests failed 7 of 7 and then 2 more for `run_bsc.js`, before either existed.

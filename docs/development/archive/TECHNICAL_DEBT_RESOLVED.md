@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (525 on December 22, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (526 on December 22, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,48 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-609: Off-Device Tests for the Roku App and Shared Dashboard Fixtures
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 22, 2026 | Roku / Testing | Code (MEDIUM, created December 22, 2026) |
+
+Description:
+The Tizen dashboard's behaviour is pinned by 101 Node tests (`tests/tizen/`). The Roku app needs the same, mostly without a Roku, and the
+two apps need a way to stay in step: they show the same data by the same rules, written twice (plan §7). BrightScript can't run in Node on
+its own, so this needs an off-device interpreter, which brings npm packages the Tizen tests avoided on purpose (TD-049).
+
+Action Items:
+
+- [x] Owner decision (plan §10, decision 1): allow `brs-engine` and `brighterscript` (`bsc`), pinned by exact version in
+      `tests/roku/package.json` with a lock file, installed by hand into an ignored `node_modules/`, for the Roku tests only
+      (recommended); or test the logic only on the device, with Rooibos. (December 22, 2026: the owner allowed the two packages for
+      the Roku tests only. The Tizen tests keep using none. With the work, `brs-engine` turned out to have no Node command line since
+      v1.9; its project ships it as `brs-node`, and the owner allowed that instead, so the pinned pair is `brs-node` 2.7.3 and
+      `brighterscript` 0.69.13.)
+- [x] `tests/roku/`: a runner that loads the real `roku-metrics-app/source/logic/*.brs` and runs BrightScript test files against them;
+      one ctest entry per file (`RokuBrsTests_<name>`), registered only when the tools are installed, as `TizenJsTests_*` need `node`.
+      (`run_brs_tests.js` + `harness.brs`: TAP output, JSON-style comparison, fixtures inlined with a generated `callFixtureHelper()`;
+      fails on a failed assertion, a crash or an empty suite. Registered whenever `node` is found and skipped (exit 77) without the
+      tools, rather than registered conditionally, so installing them needs no reconfigure. `RokuTests_runner` self-tests it (9).)
+- [x] A ctest entry that runs `bsc` over the whole app (syntax, undefined names, the SceneGraph XML), skipped without the tools. (`RokuTests_bsc`, `run_bsc.js`.)
+- [x] `tests/fixtures/metrics_dashboard/`: recorded responses (a chatbot session; a LeJEPA session in its first epoch and later; sample-quality
+      reports with `null` statistics and missing splits; a session list; a 404) and, for each, what the display helpers must give.
+      (Eleven helpers' fixtures, recorded by `record_responses.sh` from a real `metrics_api_server`, expected values worked out by hand;
+      the null statistic is hand-made. The 404 moved to TD-610: no pure helper takes it, it's the poll loop's behaviour.)
+- [x] Run the Tizen helpers against the same fixtures in `tests/tizen/` (no packages, as now), so a change to one app's rules fails the
+      other's tests until it follows. (`TizenJsTests_shared_fixtures`, 14; `app.js` gained `clockText()` for it, 0.12.1.)
+- [x] Document the setup (`npm ci` in `tests/roku/`) in `CLAUDE.md`'s Running Tests and in RokuMetricsApp.md. (Also the fixtures' own README.)
+
+Location in code: `tests/roku/` (new), `tests/fixtures/metrics_dashboard/` (new), `tests/tizen/`, `tests/CMakeLists.txt`.
+
+Files to Modify:
+
+- `tests/roku/` (new), `tests/fixtures/metrics_dashboard/` (new), `tests/tizen/*_test.js`, `tests/CMakeLists.txt`, `.gitignore`
+- `CLAUDE.md`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-049 (archived: the Tizen tests' no-npm rule), TD-608, TD-610.
 
 ### TD-608: Roku Metrics App Skeleton, Packaging and Sideload Install
 

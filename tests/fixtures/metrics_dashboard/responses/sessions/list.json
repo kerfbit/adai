@@ -1,0 +1,54 @@
+{
+ "live": 3,
+ "sessions": [
+  {
+   "best_validation_loss": 3.4028234663852886e+38,
+   "current_epoch": 2,
+   "current_loss": 0.45,
+   "is_training": true,
+   "key": "lejepa-fixture-b",
+   "last_update_time": 1797999184,
+   "metrics_url": "/api/sessions/lejepa-fixture-b/metrics/current",
+   "session_id": 3,
+   "session_start_time": 1797999184,
+   "total_epochs": 5
+  },
+  {
+   "best_validation_loss": 3.4028234663852886e+38,
+   "current_epoch": 1,
+   "current_loss": 0.84,
+   "is_training": true,
+   "key": "lejepa-fixture-a",
+   "last_update_time": 1797999184,
+   "metrics_url": "/api/sessions/lejepa-fixture-a/metrics/current",
+   "session_id": 2,
+   "session_start_time": 1797999184,
+   "total_epochs": 5
+  },
+  {
+   "best_validation_loss": 3.4028234663852886e+38,
+   "current_epoch": 3,
+   "current_loss": 1.85,
+   "is_training": true,
+   "key": "chat-fixture",
+   "last_update_time": 1797999184,
+   "metrics_url": "/api/sessions/chat-fixture/metrics/current",
+   "session_id": 1,
+   "session_start_time": 1797999184,
+   "total_epochs": 4
+  },
+  {
+   "best_validation_loss": 3.4028234663852886e+38,
+   "current_epoch": 0,
+   "current_loss": 0.0,
+   "is_training": false,
+   "key": "0-default",
+   "last_update_time": 0,
+   "metrics_url": "/api/sessions/0-default/metrics/current",
+   "session_id": 0,
+   "session_start_time": 0,
+   "total_epochs": 0
+  }
+ ],
+ "total": 4
+}

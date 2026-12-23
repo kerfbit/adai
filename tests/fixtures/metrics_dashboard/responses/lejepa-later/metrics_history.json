@@ -1,0 +1,29 @@
+{
+ "count": 2,
+ "records": [
+  {
+   "epoch": 1,
+   "gradient_norm": 0.8,
+   "learning_rate": 0.0003,
+   "loss": 0.7,
+   "perplexity": 2.01375,
+   "sample": 2,
+   "session_id": 3,
+   "timestamp": "1797999184",
+   "timestamp_ms": 1797999184943,
+   "validation_loss": 0
+  },
+  {
+   "epoch": 2,
+   "gradient_norm": 0.6,
+   "learning_rate": 0.0003,
+   "loss": 0.45,
+   "perplexity": 1.56831,
+   "sample": 2,
+   "session_id": 3,
+   "timestamp": "1797999184",
+   "timestamp_ms": 1797999184970,
+   "validation_loss": 0
+  }
+ ]
+}

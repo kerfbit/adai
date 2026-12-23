@@ -1,0 +1,49 @@
+{
+ "helper": "clockText",
+ "description": "The header clock: hours, minutes and seconds, each zero-padded to two digits.",
+ "tizen": {
+  "function": "clockText",
+  "needs": [
+   "pad2"
+  ]
+ },
+ "roku": "clockText",
+ "cases": [
+  {
+   "name": "midnight",
+   "args": [
+    0,
+    0,
+    0
+   ],
+   "expected": "00:00:00"
+  },
+  {
+   "name": "single digits are padded",
+   "args": [
+    7,
+    5,
+    3
+   ],
+   "expected": "07:05:03"
+  },
+  {
+   "name": "two digits stay",
+   "args": [
+    23,
+    59,
+    59
+   ],
+   "expected": "23:59:59"
+  },
+  {
+   "name": "mixed",
+   "args": [
+    12,
+    30,
+    9
+   ],
+   "expected": "12:30:09"
+  }
+ ]
+}

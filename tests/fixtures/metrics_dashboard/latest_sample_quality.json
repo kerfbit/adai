@@ -1,0 +1,74 @@
+{
+ "helper": "latestSampleQuality",
+ "description": "The newest report's source and epoch, that epoch's train and validation reports, and where the lowest pairs come from (validation if there is one).",
+ "tizen": {
+  "function": "latestSampleQuality",
+  "needs": []
+ },
+ "roku": null,
+ "cases": [
+  {
+   "name": "the recorded reports end with a generation report, train only",
+   "args": [
+    {
+     "$response": "chatbot/metrics_sample-quality"
+    }
+   ],
+   "expected": {
+    "source": "generation",
+    "epoch": 3,
+    "train": {
+     "$response": "chatbot/metrics_sample-quality",
+     "$field": "reports.6"
+    },
+    "validation": null,
+    "lowestSplit": "train",
+    "lowest": {
+     "$response": "chatbot/metrics_sample-quality",
+     "$field": "reports.6.lowest"
+    }
+   }
+  },
+  {
+   "name": "loss reports for both splits",
+   "args": [
+    {
+     "$response": "handmade/sample_quality_loss_only"
+    }
+   ],
+   "expected": {
+    "source": "loss",
+    "epoch": 3,
+    "train": {
+     "$response": "chatbot/metrics_sample-quality",
+     "$field": "reports.4"
+    },
+    "validation": {
+     "$response": "chatbot/metrics_sample-quality",
+     "$field": "reports.5"
+    },
+    "lowestSplit": "validation",
+    "lowest": {
+     "$response": "chatbot/metrics_sample-quality",
+     "$field": "reports.5.lowest"
+    }
+   }
+  },
+  {
+   "name": "no reports",
+   "args": [
+    {
+     "reports": []
+    }
+   ],
+   "expected": null
+  },
+  {
+   "name": "no response",
+   "args": [
+    null
+   ],
+   "expected": null
+  }
+ ]
+}

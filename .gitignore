@@ -173,3 +173,6 @@ intel-oneapi-toolkit-*.sh
 # Roku dashboard (TD-608): the developer password and built packages never go in git.
 /roku-metrics-app/.roku_dev_password
 /roku-metrics-app/**/*.zip
+
+# Roku tests (TD-609): npm packages installed by hand with `npm ci` in tests/roku/.
+/tests/roku/node_modules/
