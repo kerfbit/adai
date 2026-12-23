@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (524 on December 21, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (525 on December 22, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,59 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-608: Roku Metrics App Skeleton, Packaging and Sideload Install
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 22, 2026 | Roku / Metrics dashboard | Code and the first install on the owner's Roku (MEDIUM, created December 22, 2026) |
+
+Description:
+Filed at the owner's request with the [Roku plan](../../proposals/roku_metrics_app_plan.md): the training dashboard the Samsung TV runs
+(`tizen-metrics-app/`) is wanted on a Roku TV as well, in a new `roku-metrics-app/` folder. A Roku has no browser engine, so the app is a
+BrightScript and SceneGraph rewrite (plan §2). This item lays the foundation the others build on: the folder, an app that installs and opens
+an empty screen, the install script, and the secrets rules TD-602 to TD-606 had to retrofit on the Tizen side, in place from the start.
+
+Action Items:
+
+- [x] `roku-metrics-app/manifest` (title, version, `ui_resolutions=fhd`, `mm_icon_focus_fhd`, `splash_screen_fhd`), `source/main.brs`
+      and an empty `components/MainScene.xml`/`.brs` that shows the title and the clock; `images/` with the FHD icon (540×405) and splash
+      (1920×1080). (December 22, 2026: also the HD icon (290×218); the clock's text is `source/logic/clock.brs`, the first pure-logic
+      file for TD-609; `tools/make_images.py` draws the images. `bsc` 0.69.13, run by hand, reports nothing.)
+- [x] `roku_target.sh` (`ROKU_IP`, default `192.168.1.35`, the owner's TV; overridable from the environment, as `tv_target.sh`) and `deploy.sh`: zip into `ADAI_ROKU_STAGE_DIR`,
+      upload to `http://$ROKU_IP/plugin_install` with digest auth as `rokudev`, check the reply, launch over ECP
+      (`POST :8060/launch/dev`) unless `--no-launch` (plan §8). (Done; a refused launch explains the "Control by mobile apps" setting
+      and still exits 0.)
+- [x] The developer password from `ROKU_DEV_PASSWORD` or the ignored `roku-metrics-app/.roku_dev_password` (mode 600), never printed and
+      never in `curl`'s `argv` (a config on standard input instead). `.gitignore` covers it and the built zip. (Done: a password file
+      others can read is refused; `.gitignore` covers any zip under the folder.)
+- [x] Tests first: a shell test (`tests/scripts/roku_deploy_test.sh`, the harness and a stub `curl` on `PATH`) that `deploy.sh` packages
+      exactly the app's files, sends the password only through standard input, fails on an installer error reply, and honours
+      `--no-launch`; a Python test (as `test_tizen_app_folder.py`) that no password file or zip is tracked and both are ignored.
+      (`roku_deploy_test.sh`: 15 cases, 48 checks, 38 failing before the script existed; `test_roku_app_folder.py`: 9 tests, also the
+      manifest, image sizes and every component's scripts, 8 failing first. The deploy test caught a quoting bug that stopped the script
+      after the install.)
+- [x] `roku-metrics-app/README.md` (what it is, developer mode, `deploy.sh`, one sideloaded app at a time).
+- [x] Conventions (plan §9): `docs/development/reference/source/RokuMetricsApp.md`; `CLAUDE.md`'s reference-doc rule and file status
+      scope gain `roku-metrics-app/`; `scripts/check_file_status.py` learns the `.brs` globs and the `'` comment marker (with a test case).
+      (Done: its tag regex already ignores the comment marker, so only the globs changed (1.1.0); `file-status-standard.md` and
+      `PRODUCTION_READINESS.md` updated.)
+- [x] Install it once on the owner's Roku (owner decision 2: the device, its address, developer mode and its password). (The TV is
+      given, December 22, 2026: a Roku Plus Series 55" TV, model 55R6A5R, made October 2023, at `192.168.1.35`. Read from it the
+      same day over ECP: Roku OS 16.0.4, 1080p UI, developer mode on (the installer asks for digest auth), ECP in `limited` mode;
+      check that `launch/dev` works in that mode, and have `deploy.sh` say so if it's refused.) (Done December 22, 2026: the owner ran
+      `deploy.sh` with the password in `.roku_dev_password`. It first refused the file at mode 644, as designed, then packaged 8 files,
+      printed `Install Success` and `Launched.`; the TV shows the title and the clock correctly. So the installer's success phrase is
+      confirmed, and ECP's `limited` mode accepts `launch/dev` from the LAN.)
+
+Location in code: `roku-metrics-app/`; `.gitignore`; `scripts/check_file_status.py`; `tests/CMakeLists.txt`.
+
+Files to Modify:
+
+- `roku-metrics-app/` (new), `.gitignore`, `scripts/check_file_status.py`, `tests/CMakeLists.txt`, `tests/scripts/` (new tests)
+- `CLAUDE.md`, `docs/development/reference/source/RokuMetricsApp.md` (new)
+
+Related: TD-609 to TD-615; TD-602 to TD-606 (archived, the Tizen side's secrets clean-up).
 
 ### TD-607: `get_tv_duid.sh` Rejects This TV's DUID and Can Save a Guessed One
 

@@ -6,9 +6,9 @@ are in [TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md).
 ## Overview
 
 **Last Updated:** December 22, 2026
-**Active Items:** 91 (7 high, 21 medium, 63 low)
+**Active Items:** 90 (7 high, 20 medium, 63 low)
 **Future Enhancements:** 16 open (19 listed: 1 withdrawn, 1 done, 1 moot)
-**Resolved Items:** 524 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
+**Resolved Items:** 525 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
 **Deferred Decisions:** 3
 
 **How items move (November 14, 2026).** An item stays here while any of its action items is open, a fix that has landed in code
@@ -17,24 +17,25 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 2026, 253 items whose fixes had landed with nothing left to do moved there, together with the dated notes in this overview about
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
-**Where things stand.** Of the 91 open items:
+**Where things stand.** Of the 90 open items:
 - **24 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
   retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); 7 on Android
   releases and devices, a TV, the Samsung developer account (TD-602), a deployment cutover and a walk-through against a live server; and
   TD-615 on a Roku.
-- **67 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+- **66 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
 
-**December 22, 2026:** [TD-608](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (MEDIUM): code landed. `roku-metrics-app/`
+**December 22, 2026:** Closed [TD-608](../archive/TECHNICAL_DEBT_RESOLVED.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (MEDIUM): the owner installed the app on the Roku with `deploy.sh`
+(`Install Success`, `Launched.`, the title and clock shown correctly; ECP's `limited` mode allows the launch). Earlier the same day its code landed. `roku-metrics-app/`
 has a skeleton app (title and clock), `deploy.sh` (the developer password from the environment or an ignored mode-600 file, given to
 `curl` on standard input), tests and the folder's conventions. Left: the owner's first install on the Roku.
 
-**December 22, 2026:** Filed [TD-608](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) to [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (2 MEDIUM, 6 LOW) from the
+**December 22, 2026:** Filed [TD-608](../archive/TECHNICAL_DEBT_RESOLVED.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) to [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (2 MEDIUM, 6 LOW) from the
 [Roku plan](../../proposals/roku_metrics_app_plan.md), at the owner's request: the Tizen training dashboard ported to a Roku TV in a new
 `roku-metrics-app/` folder. A Roku has no browser, so it is a BrightScript and SceneGraph rewrite with the same routes, layouts and views,
 a new key map (no colour keys) and test fixtures shared with the Tizen tests. TD-615 waits on a Roku. The same day the owner allowed two
@@ -313,7 +314,7 @@ verified TD-387 at the cache level and TD-389's SYCL findings; both were amended
 
 ## Recommended Execution Order
 
-Rewritten November 14, 2026 for the open items (91 since TD-608 to TD-615 and TD-591 to TD-607 were filed and TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
+Rewritten November 14, 2026 for the open items (90 since TD-608 to TD-615 and TD-591 to TD-607 were filed and TD-608, TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
 appear twice, where a run and code work are split. The earlier order, a log of the training-fix, data-delivery, trainer-speed, model-features, metrics and generation runs and of the
 per-file tiers, is in the archive's [archived execution-order notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-execution-order-notes).
 Re-derive this order when items move rather than trusting it blindly.
@@ -418,7 +419,7 @@ as TD-426 and TD-467 were:
 ### 9. Code work: clients
 
 The Roku dashboard ([plan](../../proposals/roku_metrics_app_plan.md), filed December 22, 2026), in this order:
-- [TD-608](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (MEDIUM): the `roku-metrics-app/` folder, an app that installs, `deploy.sh` and the password rules (the owner's Roku for the first install).
+- Done: [TD-608](../archive/TECHNICAL_DEBT_RESOLVED.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (the folder, an app that installs, `deploy.sh`), closed December 22, 2026.
 - [TD-609](#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) (MEDIUM): the off-device tests and the fixtures shared with the Tizen tests (two pinned npm dev packages, allowed for these tests only).
 - [TD-610](#td-610-roku-app-settings-polling-and-display-logic) (LOW): settings, polling and the display rules, then [TD-611](#td-611-roku-dashboard-screen-both-layouts-and-the-remote) (LOW): the main screen, both layouts and the key map.
 - [TD-612](#td-612-roku-session-picker-and-settings) (LOW, picker and Settings), [TD-613](#td-613-roku-loss-chart-and-gauges) (LOW, chart and gauges) and [TD-614](#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) (LOW, sample quality), in any order once TD-611 is in.
@@ -527,7 +528,6 @@ The Tizen packaging and signing scripts' items (TD-604 to TD-607) closed Decembe
   - [TD-594: A Download That Outlasts Its FTP Token Can't Be Retried](#td-594-a-download-that-outlasts-its-ftp-token-cant-be-retried)
   - [TD-597: A GPU Build Can't Train a Chatbot Without a GPU](#td-597-a-gpu-build-cant-train-a-chatbot-without-a-gpu)
   - [TD-602: Tizen Signing Keys and Keystore Passwords Are in Public Git History](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history)
-  - [TD-608: Roku Metrics App Skeleton, Packaging and Sideload Install](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install)
   - [TD-609: Off-Device Tests for the Roku App and Shared Dashboard Fixtures](#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures)
   - [TD-610: Roku App Settings, Polling and Display Logic](#td-610-roku-app-settings-polling-and-display-logic)
   - [TD-611: Roku Dashboard Screen, Both Layouts and the Remote](#td-611-roku-dashboard-screen-both-layouts-and-the-remote)
@@ -4955,56 +4955,6 @@ Location in code: `tizen-metrics-app/certs/` (history), `.gitignore`.
 
 Related: TD-603 (archived: the passwords taken out of tracked files), TD-606.
 
-### TD-608: Roku Metrics App Skeleton, Packaging and Sideload Install
-
-| Priority | Status | Component | Created | Effort Estimate |
-|----------|--------|-----------|---------|------------------|
-| MEDIUM | Open — code fix landed December 22, 2026 (the first install on the Roku remains) | Roku / Metrics dashboard | December 22, 2026 | 4-6 hours |
-
-Description:
-Filed at the owner's request with the [Roku plan](../../proposals/roku_metrics_app_plan.md): the training dashboard the Samsung TV runs
-(`tizen-metrics-app/`) is wanted on a Roku TV as well, in a new `roku-metrics-app/` folder. A Roku has no browser engine, so the app is a
-BrightScript and SceneGraph rewrite (plan §2). This item lays the foundation the others build on: the folder, an app that installs and opens
-an empty screen, the install script, and the secrets rules TD-602 to TD-606 had to retrofit on the Tizen side, in place from the start.
-
-Action Items:
-
-- [x] `roku-metrics-app/manifest` (title, version, `ui_resolutions=fhd`, `mm_icon_focus_fhd`, `splash_screen_fhd`), `source/main.brs`
-      and an empty `components/MainScene.xml`/`.brs` that shows the title and the clock; `images/` with the FHD icon (540×405) and splash
-      (1920×1080). (December 22, 2026: also the HD icon (290×218); the clock's text is `source/logic/clock.brs`, the first pure-logic
-      file for TD-609; `tools/make_images.py` draws the images. `bsc` 0.69.13, run by hand, reports nothing.)
-- [x] `roku_target.sh` (`ROKU_IP`, default `192.168.1.35`, the owner's TV; overridable from the environment, as `tv_target.sh`) and `deploy.sh`: zip into `ADAI_ROKU_STAGE_DIR`,
-      upload to `http://$ROKU_IP/plugin_install` with digest auth as `rokudev`, check the reply, launch over ECP
-      (`POST :8060/launch/dev`) unless `--no-launch` (plan §8). (Done; a refused launch explains the "Control by mobile apps" setting
-      and still exits 0.)
-- [x] The developer password from `ROKU_DEV_PASSWORD` or the ignored `roku-metrics-app/.roku_dev_password` (mode 600), never printed and
-      never in `curl`'s `argv` (a config on standard input instead). `.gitignore` covers it and the built zip. (Done: a password file
-      others can read is refused; `.gitignore` covers any zip under the folder.)
-- [x] Tests first: a shell test (`tests/scripts/roku_deploy_test.sh`, the harness and a stub `curl` on `PATH`) that `deploy.sh` packages
-      exactly the app's files, sends the password only through standard input, fails on an installer error reply, and honours
-      `--no-launch`; a Python test (as `test_tizen_app_folder.py`) that no password file or zip is tracked and both are ignored.
-      (`roku_deploy_test.sh`: 15 cases, 48 checks, 38 failing before the script existed; `test_roku_app_folder.py`: 9 tests, also the
-      manifest, image sizes and every component's scripts, 8 failing first. The deploy test caught a quoting bug that stopped the script
-      after the install.)
-- [x] `roku-metrics-app/README.md` (what it is, developer mode, `deploy.sh`, one sideloaded app at a time).
-- [x] Conventions (plan §9): `docs/development/reference/source/RokuMetricsApp.md`; `CLAUDE.md`'s reference-doc rule and file status
-      scope gain `roku-metrics-app/`; `scripts/check_file_status.py` learns the `.brs` globs and the `'` comment marker (with a test case).
-      (Done: its tag regex already ignores the comment marker, so only the globs changed (1.1.0); `file-status-standard.md` and
-      `PRODUCTION_READINESS.md` updated.)
-- [ ] Install it once on the owner's Roku (owner decision 2: the device, its address, developer mode and its password). (The TV is
-      given, December 22, 2026: a Roku Plus Series 55" TV, model 55R6A5R, made October 2023, at `192.168.1.35`. Read from it the
-      same day over ECP: Roku OS 16.0.4, 1080p UI, developer mode on (the installer asks for digest auth), ECP in `limited` mode;
-      check that `launch/dev` works in that mode, and have `deploy.sh` say so if it's refused.)
-
-Location in code: `roku-metrics-app/`; `.gitignore`; `scripts/check_file_status.py`; `tests/CMakeLists.txt`.
-
-Files to Modify:
-
-- `roku-metrics-app/` (new), `.gitignore`, `scripts/check_file_status.py`, `tests/CMakeLists.txt`, `tests/scripts/` (new tests)
-- `CLAUDE.md`, `docs/development/reference/source/RokuMetricsApp.md` (new)
-
-Related: TD-609 to TD-615; TD-602 to TD-606 (archived, the Tizen side's secrets clean-up).
-
 ### TD-609: Off-Device Tests for the Roku App and Shared Dashboard Fixtures
 
 | Priority | Status | Component | Created | Effort Estimate |
@@ -5756,22 +5706,22 @@ When resolving a debt item:
 
 ### By Priority
 
-Recomputed December 22, 2026 from the 91 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
+Recomputed December 22, 2026 from the 90 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
 that list when an item moves or a new one is filed.
 
 |Priority|Count|Percentage|
 |----------|-------|------------|
 |High|7|8%|
-|Medium|21|23%|
-|Low|63|69%|
+|Medium|20|22%|
+|Low|63|70%|
 
-**Total Active Items:** 91
+**Total Active Items:** 90
 
 ### By Component
 
 |Component|Count|
 |----------------------|-------|
-|Roku / Metrics dashboard|7|
+|Roku / Metrics dashboard|6|
 |Tizen / Packaging|1|
 |Data / FtpDataServer|3|
 |GPU / Kernels|3|
@@ -5837,7 +5787,7 @@ that list when an item moves or a new one is filed.
 |Transformer / LLMEncoder|1|
 |World Model / SIGReg|1|
 
-**Total Estimated Effort (Active Items):** 273-464 hours as estimated (recomputed December 22, 2026; where an estimate adds
+**Total Estimated Effort (Active Items):** 269-458 hours as estimated (recomputed December 22, 2026; where an estimate adds
 retraining or other work, only its hours). Not counted, having no estimate in hours: TD-014 and
 TD-039 (none given), TD-171 and TD-563 (large: an architecture project and the retraining), TD-554 (1-2 days) and TD-573 (2-4 days,
 plus devices and a release).

@@ -7,10 +7,12 @@
 - **User guide:** [roku-metrics-app/README.md](../../../../roku-metrics-app/README.md)
 - **Plan:** [roku_metrics_app_plan.md](../../../proposals/roku_metrics_app_plan.md) (TD-608 to TD-615)
 - **Server side:** [TrainingMetricsAPI](TrainingMetricsAPI.md); the Tizen app this ports is traced in [TizenMetricsApp.md](TizenMetricsApp.md)
-- **Last traced against the code:** 2026-12-22 (the folder's first files, TD-608)
+- **Last traced against the code:** 2026-12-22 (the folder's first files, TD-608; installed on the owner's Roku the same day)
 
-> Code-traced reference. Nothing here has been checked on a Roku yet: not installed, not run. The BrightScript was checked
-> with BrighterScript's compiler (`bsc` 0.69.13, no diagnostics) once by hand on December 22, 2026; TD-609 makes that a test.
+> Code-traced reference. **Checked on a Roku** (December 22, 2026): the owner ran `deploy.sh` against the 55R6A5R (Roku OS 16.0.4);
+> it installed (`Install Success`), launched over ECP, and the TV showed the title and the clock correctly. Nothing else on the
+> device has been tried yet. The BrightScript was also checked with BrighterScript's compiler (`bsc` 0.69.13, no diagnostics)
+> once by hand; TD-609 makes that a test.
 
 ---
 
@@ -81,12 +83,12 @@ environment already has one. `deploy.sh` sources it.
 5. **The reply:** a curl failure (unreachable) exits 1 naming the address; HTTP 401 exits 1 as a refused password. Otherwise
    it takes the installer page's message, the first of `Install Success`, `Identical to previous version…`,
    `Install Failure…` or `…failed…`. Only HTTP 200 with `Install Success` or `Identical to previous version` counts as
-   installed; anything else exits 1 with the message. The phrases are Roku's installer's as documented, not yet seen from
-   this TV (TD-608's install).
+   installed; anything else exits 1 with the message. `Install Success` is confirmed from the owner's TV; the other
+   phrases are Roku's documented ones, not yet seen from it.
 6. **Launch** (unless `--no-launch`): `POST http://$ROKU_IP:8060/launch/dev`. A 200 or 204 prints `Launched.`; any other
    answer explains that the TV's "Control by mobile apps" setting is probably limited and that the app can be opened from
-   the Home screen, and still exits 0, since the install worked. The owner's TV reports ECP in `limited` mode; whether it
-   accepts `launch/dev` there isn't known yet.
+   the Home screen, and still exits 0, since the install worked. The owner's TV reports ECP in `limited` mode and accepted `launch/dev` in it
+   (`Launched.`, December 22, 2026).
 
 ---
 
@@ -94,7 +96,7 @@ environment already has one. `deploy.sh` sources it.
 
 | Gap | Where | Tracked |
 |---|---|---|
-| Never installed or run on a Roku; the installer's reply phrases and the ECP launch in `limited` mode are unconfirmed | `deploy.sh` | TD-608 (the install), TD-615 |
+| Only the install, the launch and the skeleton's screen have been seen on the Roku; the installer's failure phrases are unconfirmed | `deploy.sh` | TD-615 |
 | No BrightScript runs in a test; `bsc` was run by hand once | `source/`, `components/` | TD-609 |
 | The dashboard itself: settings, polling, cards, overlays, chart, gauges, sample quality | — | TD-610 to TD-614 |
 | `deploy.sh` doesn't check that `zip` and `unzip` are installed; `set -e` stops it with the shell's own error if they aren't | `deploy.sh` | — (cosmetic) |
@@ -109,3 +111,6 @@ environment already has one. `deploy.sh` sources it.
   failed 38 of 48 checks and `test_roku_app_folder.py` 8 of 9 tests before the files existed. The deploy test also found a
   bash quoting bug while it was being written: an apostrophe inside a `${var:-…}` default in a double-quoted string turned
   the rest of the script into a string, so it stopped after the install without launching or printing the result.
+- **2026-12-22 — TD-608 closed:** the owner's first install. `deploy.sh` refused the new password file at mode 644 (as
+  designed), then, at 600, packaged 8 files, printed `Install Success` and `Launched.`; the TV showed the title and clock
+  correctly. ECP's `limited` mode accepts `launch/dev`.

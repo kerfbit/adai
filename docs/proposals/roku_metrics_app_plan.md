@@ -1,6 +1,6 @@
 # Roku TV Metrics Dashboard (`roku-metrics-app/`)
 
-**Status:** In progress. Proposed December 22, 2026; TD-608's skeleton landed the same day. Implementation is tracked as TD-608 to TD-615 in
+**Status:** In progress. Proposed December 22, 2026; TD-608's skeleton landed and was installed on the owner's Roku the same day. Implementation is tracked as TD-608 to TD-615 in
 [TECHNICAL_DEBT.md](../development/guides/TECHNICAL_DEBT.md).
 **Source app:** [`tizen-metrics-app/`](../../tizen-metrics-app/), traced in
 [TizenMetricsApp.md](../development/reference/source/TizenMetricsApp.md).
@@ -215,9 +215,8 @@ and its password follow the same rules as the developer password, and that is it
    22, 2026:** a Roku Plus Series 55" TV, model 55R6A5R, made October 2023, at `192.168.1.35`. Read from the TV the same day
    (`curl http://192.168.1.35:8060/query/device-info`, after a first try found it asleep): model number G851X, **Roku OS
    16.0.4** (build 853), 1080p UI, on Wi-Fi, **developer mode on** (the installer on port 80 asks for digest auth, as
-   expected). ECP's setting is `limited` (the TV's "Control by mobile apps" option): device-info answers in that mode; whether
-   `launch/dev` and `keypress` do is to be checked with the first install (TD-608), and if not, the owner sets it to
-   enabled.
+   expected). ECP's setting is `limited` (the TV's "Control by mobile apps" option): device-info answers in that mode; the first
+   install (TD-608, the same day) showed it accepts `launch/dev` from the LAN too; `keypress` is still to be tried (TD-615).
 3. **Distribution:** sideloading in developer mode only (recommended for one household TV), or a private beta channel,
    which needs a Roku developer account, a signing key and an item of its own.
 4. **The key map in §5**, including Back on the dashboard leaving the app without asking.
@@ -228,7 +227,7 @@ and its password follow the same rules as the developer password, and that is it
 
 | # | TD | What | Depends on |
 |---|---|---|---|
-| 1 | [TD-608](../development/guides/TECHNICAL_DEBT.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) | Folder, manifest, an empty MainScene, `deploy.sh`, `roku_target.sh`, the password handling and its folder test, README, the reference doc and the conventions (§9) | Decision 2 for the first install |
+| 1 | [TD-608](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (done) | Folder, manifest, an empty MainScene, `deploy.sh`, `roku_target.sh`, the password handling and its folder test, README, the reference doc and the conventions (§9) | Decision 2 for the first install |
 | 2 | [TD-609](../development/guides/TECHNICAL_DEBT.md#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) | `tests/roku/`, the shared fixtures, the Tizen tests run against the fixtures, ctest entries | Decision 1 (made) |
 | 3 | [TD-610](../development/guides/TECHNICAL_DEBT.md#td-610-roku-app-settings-polling-and-display-logic) | `logic/*.brs` (settings, polling, display rules) and `MetricsTask`, tests first | 1, 2 |
 | 4 | [TD-611](../development/guides/TECHNICAL_DEBT.md#td-611-roku-dashboard-screen-both-layouts-and-the-remote) | MainScene's layout, the cards, both layouts, the header, the key map and focus map | 3 |
@@ -250,6 +249,6 @@ TD-612, TD-613 and TD-614 touch different components and can be done in any orde
   (§7) make a missed side fail a test; a change's TD lists both apps.
 - **Firmware differences.** `StandardKeyboardDialog` needs Roku OS 10 or later; older firmware gets `KeyboardDialog`. The
   owner's TV runs Roku OS 16.0.4, so the app uses `StandardKeyboardDialog`; the fallback is kept only if it costs little.
-- **ECP in `limited` mode.** If the TV refuses `launch/dev` or `keypress` from the LAN, `deploy.sh` can't launch the app and
+- **ECP in `limited` mode.** `launch/dev` works in it (TD-608's install). If the TV refuses `keypress` from the LAN, `deploy.sh` can't launch the app and
   TD-615 can't script the walk-through until the owner enables "Control by mobile apps"; `deploy.sh` should say so rather
   than fail silently.

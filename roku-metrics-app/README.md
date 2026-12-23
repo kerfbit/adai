@@ -5,8 +5,8 @@ The training dashboard of [`tizen-metrics-app/`](../tizen-metrics-app/) for a Ro
 rewrite, not a copy. The plan is [roku_metrics_app_plan.md](../docs/proposals/roku_metrics_app_plan.md), and the
 code is traced in [RokuMetricsApp.md](../docs/development/reference/source/RokuMetricsApp.md).
 
-**Status (December 22, 2026):** the skeleton (TD-608). The app installs and shows its title and a clock; the
-dashboard itself comes with TD-610 to TD-614. Not yet installed on a Roku.
+**Status (December 22, 2026):** the skeleton (TD-608). It installs on the Roku (checked on the owner's 55R6A5R) and
+shows its title and a clock; the dashboard itself comes with TD-610 to TD-614.
 
 ## Files
 
