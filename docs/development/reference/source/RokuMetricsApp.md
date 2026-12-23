@@ -74,8 +74,8 @@ with the timeout and calls it.
 - **In the simulator** (`brs-cli`, December 23, 2026), a copy that printed each call reported it at 1, 31 and 61 s.
 - **On the TV** (December 23, 2026): on the owner's 55R6A5R, the screensaver no longer starts while the app is open. That
   confirms the call, which Roku's documentation pages, refusing automated fetches, couldn't.
-- **Not confirmed:** whether it also keeps the Roku TV's own power-saving switch-off away, separate from the screensaver.
-  It is being watched overnight (TD-615).
+- **Power-off, on the TV** (December 23–24, 2026): left open overnight, the owner's TV did not power off. The keep-awake
+  holds off the TV's power-saving switch-off as well as the screensaver, so the TV stays on for as long as the app is open.
 
 ---
 
@@ -694,7 +694,7 @@ environment already has one. `deploy.sh` sources it.
 | The port is typed on the full keyboard; nothing checks that it is a number (Tizen doesn't either) | `SettingsDialog.brs` | — |
 | `chartSeries`, `clipText`, `latestSampleQuality`, `sampleQualityDisplay` aren't ported yet (pending in the shared fixtures) | `source/logic/` | TD-613, TD-614 |
 | `toFixed()` falls back to `toStr()` for values past 2^31 when scaled (e.g. the server's 3.4e38 "no best validation loss") | `format.brs` | — (Tizen shows that sentinel's 39 digits) |
-| Whether the keep-awake also holds off the Roku TV's power-saving switch-off is unknown (the screensaver part works on the TV) | `awake.brs` | TD-615 |
+| The keep-awake also holds off the TV's power-saving switch-off, so a TV left on the app stays on until someone closes it (by design for a dashboard; there is no idle limit) | `awake.brs` | — (the install guide, TD-615, is to say so) |
 | `deploy.sh` doesn't check that `zip` and `unzip` are installed; `set -e` stops it with the shell's own error if they aren't | `deploy.sh` | — (cosmetic) |
 
 ---
@@ -765,5 +765,5 @@ environment already has one. `deploy.sh` sources it.
   - The folder test's "every file is loaded" check now also accepts a `source/logic/` file whose functions `main.brs`
     calls, since everything under `source/` is in the main thread's scope.
   - Checked firing every 30 s in the simulator; not yet on the TV.
-- **2026-12-23 — keep-awake on the TV:** the owner confirmed the screensaver no longer starts while the app is open; the
-  power-saving switch-off is being watched overnight.
+- **2026-12-23 — keep-awake on the TV:** the owner confirmed the screensaver no longer starts while the app is open.
+  Overnight, the TV did not power off either: the keep-awake holds off the power-saving switch-off too.
