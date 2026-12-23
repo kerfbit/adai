@@ -464,7 +464,7 @@ already-resolved items kept as historical design-rationale footnotes, not pendin
 trusting a `grep TD-NNN` alone; its Recommended Execution Order says what to take next. Resolved items,
 with the history these rows used to carry, are in
 [TECHNICAL_DEBT_RESOLVED.md](docs/development/archive/TECHNICAL_DEBT_RESOLVED.md). Currently open items
-(86 on December 22, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
+(85 on December 22, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
 reference doc that tracks it):
 
 | Tag | Description |
@@ -552,6 +552,5 @@ reference doc that tracks it):
 | TD-594 (MEDIUM) | A Download That Outlasts Its FTP Token Can't Be Retried. Left: Let a retry get a fresh token from the registry instead of logging in again with the expired one (and 4 more; until then raise `ftp_token_ttl_minutes`). See [DataTransport.md](docs/development/reference/source/DataTransport.md). |
 | TD-597 (MEDIUM) | A GPU Build Can't Train a Chatbot Without a GPU. Left: bind the device optimizer only when `GPUManager::is_available()` and fall back to the host path (and 1 more). See [ChatbotTrainer.md](docs/development/reference/source/ChatbotTrainer.md). |
 | TD-602 (MEDIUM) | Tizen Signing Keys and Keystore Passwords Are in Public Git History. History purged from both remotes December 20, 2026 (old-to-new hashes in `docs/development/archive/td602-commit-map.txt`); the leaked keys never signed the app. Left: the owner runs `tizen-metrics-app/certs/rekey_live_keystores.sh` (a new password for the live keystores), and asks GitHub Support to drop PR #1's ref (and 1 more). See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
-| TD-613 (LOW) | Roku Loss Chart and Gauges. Planned. Left: the chart from rotated `Rectangle` segments and markers (SceneGraph has no canvas), and the gauges (and 3 more). |
 | TD-614 (LOW) | Roku Sample Quality Card and Lowest-Scoring Pairs. Planned. Left: TD-559's two views on the Roku, tests first (and 3 more). |
 | TD-615 (LOW) | Check the Roku App on a Roku and Write Its Install Guide. Planned; needs a Roku. Left: walk every view on the owner's Roku against a real `metrics_api_server`, scripted over ECP where possible (and 3 more). |

@@ -131,7 +131,8 @@ curve. The chart is built from what there is:
   allocating hundreds of nodes every poll.
 - **Points:** small square `Rectangle`s, or a round `Poster`.
 - **Grid and labels:** `Rectangle` lines and `Label`s, as in `chart.js`.
-- **Gaps:** a non-finite value ends a run of segments, as `chart.js` skips it.
+- **Gaps:** a non-finite value is skipped and keeps its x position, and the line joins the points either side of it,
+  as `chart.js` does. (This plan first said a gap ends the line; TD-613 found `chart.js` joins across it.)
 - **Dropped:** the Bézier smoothing and the filled area under each line. Either needs per-pixel drawing. A Roku can draw
   pixels into an `roBitmap`, but SceneGraph screens can't show an `roBitmap` directly, so this plan doesn't use one. If the
   owner wants the filled area, it can be revisited on the device as its own item.
@@ -235,7 +236,7 @@ and its password follow the same rules as the developer password, and that is it
 | 3 | [TD-610](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-610-roku-app-settings-polling-and-display-logic) (done) | `logic/*.brs` (settings, polling, display rules) and `MetricsTask`, tests first | 1, 2 |
 | 4 | [TD-611](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-611-roku-dashboard-screen-both-layouts-and-the-remote) (done) | MainScene's layout, the cards, both layouts, the header, the key map and focus map | 3 |
 | 5 | [TD-612](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-612-roku-session-picker-and-settings) (done) | The session picker and Settings | 3, 4 |
-| 6 | [TD-613](../development/guides/TECHNICAL_DEBT.md#td-613-roku-loss-chart-and-gauges) | The loss chart and the gauges | 3, 4 |
+| 6 | [TD-613](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-613-roku-loss-chart-and-gauges) (done) | The loss chart and the gauges | 3, 4 |
 | 7 | [TD-614](../development/guides/TECHNICAL_DEBT.md#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) | The Sample Quality card and the lowest-scoring pairs panel | 3, 4 |
 | 8 | [TD-615](../development/guides/TECHNICAL_DEBT.md#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) | The walk-through on a Roku against a real `metrics_api_server`, the install guide, status tags | 1–7, decision 2 |
 

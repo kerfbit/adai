@@ -1,5 +1,5 @@
 ' @adai-status: experimental
-' @adai-version: 0.1.0
+' @adai-version: 0.2.0
 ' @adai-reviewed: 2026-12-22
 '
 ' MetricCard's drawing (TD-611). What to show comes from cardContent() (source/logic/dashboard.brs), tested off the
@@ -17,6 +17,7 @@ sub init()
     m.stats = m.top.findNode("stats")
     m.flash = m.top.findNode("flash")
     m.lastValue = invalid
+    m.gauge = invalid
     setFont(m.title, true, 22)
     setFont(m.hint, false, 20)
     setFont(m.sub, false, 22)
@@ -57,6 +58,34 @@ sub render()
     m.title.text = c.title
     m.hint.text = c.hint
     if c.hint = "ENABLED" then m.hint.color = levelColor("good") else m.hint.color = "0x484F58FF"
+
+    ' A gauge (TD-613) sits at the right; the value and stats keep clear of it.
+    textRight = w - 20
+    hasGauge = type(c.gauge) = "roAssociativeArray"
+    if hasGauge
+        if m.gauge = invalid
+            m.gauge = m.top.createChild("Gauge")
+            if c.big
+                m.gauge.radius = 78
+            else if m.top.h >= 150
+                m.gauge.radius = 50
+            else
+                m.gauge.radius = 44
+            end if
+        end if
+        gx = w - m.gauge.boxWidth - 12
+        if c.big
+            gy = 46
+        else if m.top.h >= 150
+            gy = 40
+        else
+            gy = Int((m.top.h - m.gauge.boxHeight) / 2)
+        end if
+        m.gauge.translation = [gx, gy]
+        m.gauge.reading = c.gauge
+        textRight = gx - 20
+    end if
+    if m.gauge <> invalid then m.gauge.visible = hasGauge
 
     y = 46
     hasValue = type(c.value) = "roAssociativeArray"
@@ -102,13 +131,14 @@ sub render()
     for each s in c.stats
         if Len(s.label) > longest then longest = Len(s.label)
     end for
-    beside = hasValue and not c.big and c.stats.count() > 0 and longest <= 16
+    beside = hasValue and not c.big and c.stats.count() > 0 and longest <= 16 and not hasGauge
     if beside then left = Int(w / 2) else left = 20
     if beside then top = 50 else top = y
     rowH = 26
     if c.stats.count() > 4 then rowH = 29
     if not hasValue then top = 50
-    drawStats(c.stats, left, top, w - 20 - left, rowH)
+    if c.stats.count() = 4 then rowH = 24
+    drawStats(c.stats, left, top, Int(textRight - left), rowH)
 end sub
 
 ' One label/value row per stat, reusing the Label nodes between redraws.

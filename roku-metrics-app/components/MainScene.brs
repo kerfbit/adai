@@ -1,10 +1,10 @@
 ' @adai-status: experimental
-' @adai-version: 0.4.0
+' @adai-version: 0.5.0
 ' @adai-reviewed: 2026-12-22
 '
 ' MainScene's behaviour. TD-608: the clock. TD-610: the poll loop. TD-611: the cards, both layouts, focus and the
-' remote. TD-612: the session picker and Settings. The rules are in source/logic/ (settings, polling, display,
-' dashboard, picker, settings_form), tested off the device; this file wires them to nodes, timers and MetricsTask.
+' remote. TD-612: the session picker and Settings. TD-613: the loss chart. The rules are in source/logic/ (settings,
+' polling, display, dashboard, picker, settings_form, chart_math), tested off the device; this file wires them to nodes, timers and MetricsTask.
 ' Back on the bare dashboard isn't handled, so Roku leaves the app.
 
 sub init()
@@ -35,6 +35,7 @@ sub init()
         group.appendChild(card)
         m.cards[c.id] = card
     end for
+    m.chart = m.top.findNode("chart")
     m.isLejepa = invalid
     m.focusId = ""
     applyLayout(false)
@@ -91,6 +92,11 @@ sub applyLayout(isLejepa as boolean)
         card.h = place.h
         card.visible = place.visible
     end for
+    ' The chart sits inside its card, below the title.
+    c = m.layout.chart
+    m.chart.translation = [c.x + 16, c.y + 56]
+    m.chart.w = c.w - 32
+    m.chart.h = c.h - 72
     setFocusCard(keepFocus(m.focusId, m.layout))
 end sub
 
@@ -160,6 +166,8 @@ sub onPollResult(event as object)
     if out.outcome = "ok"
         applyLayout(result.isLejepa)
         showCards(cardsDisplay(result.current, result.lejepa, result.isLejepa, m.settings.sessionKey))
+        series = chartSeries(m.settings.chart, result.epochs, result.history, result.lejepa, result.isLejepa)
+        if series <> invalid then m.chart.series = series
     end if
     m.pollTimer.duration = out.delay / 1000
     m.pollTimer.control = "start"
@@ -290,7 +298,7 @@ function onKeyEvent(key as string, press as boolean) as boolean
     if action = "toggleChart"
         if m.settings.chart = "samples" then m.settings.chart = "epochs" else m.settings.chart = "samples"
         saveSettings(m.registry, m.settings)
-        notice("Chart: " + m.settings.chart + " (the chart itself is TD-613)")
+        notice("Chart: by " + m.settings.chart)
         return true
     end if
     if action = "openSettings"

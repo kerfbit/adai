@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  One dial gauge (TD-613), as the Tizen app's: a half dial with green, amber and red bands, tick labels, and a needle
+  eased to its value. Set `radius` once, then `reading` ({name: "loss" | "perplexity" | "gradNorm", value}) on every
+  poll. The geometry is source/logic/gauge_math.brs's. boxWidth/boxHeight report the space it takes.
+-->
+<component name="Gauge" extends="Group">
+    <interface>
+        <field id="radius" type="float" value="60" onChange="build" />
+        <field id="reading" type="assocarray" onChange="update" />
+        <field id="boxWidth" type="float" />
+        <field id="boxHeight" type="float" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/Gauge.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/clock.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/format.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/display.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/chart_math.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/gauge_math.brs" />
+    <children>
+        <Group id="bands" />
+        <Group id="ticks" />
+        <Rectangle id="needle" height="4" color="0xE6EDF3FF" />
+        <Rectangle id="hub" width="12" height="12" color="0xE6EDF3FF" />
+        <Animation id="sweep" duration="0.5" repeat="false" easeFunction="inOutCubic">
+            <FloatFieldInterpolator id="sweepValue" key="[0.0, 1.0]" keyValue="[3.14159, 3.14159]" fieldToInterp="needle.rotation" />
+        </Animation>
+    </children>
+</component>

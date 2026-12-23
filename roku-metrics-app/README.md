@@ -9,8 +9,8 @@ code is traced in [RokuMetricsApp.md](../docs/development/reference/source/RokuM
 `metrics_api_server` session the way the Tizen app does (TD-610), and shows the Tizen dashboard's header and three
 columns of cards in both layouts, chatbot and world model, with focus and the key map below (TD-611), and the session
 picker and Settings (TD-612). With no session chosen it opens the picker, listing the sessions on the default server
-`192.168.1.16:8081`; `*` changes the server. The chart and gauges (TD-613) and the sample-quality views (TD-614) are
-still to come. The screens have been checked in the simulator, not yet on the TV.
+`192.168.1.16:8081`; `*` changes the server. The loss chart and the three dial gauges are in (TD-613); the
+sample-quality views (TD-614) are still to come. The screens have been checked in the simulator, not yet on the TV.
 
 ## The remote
 
@@ -35,8 +35,8 @@ A Roku remote has no colour keys, so the Tizen app's Blue, Green and Yellow move
 |---|---|
 | `manifest` | Roku's app manifest: title, version, icons, splash, `ui_resolutions=fhd` |
 | `source/main.brs` | Entry point: creates the screen and `MainScene` |
-| `source/logic/` | Pure BrightScript (no SceneGraph), run by the off-device tests: the clock, number formatting, settings, display rules, the poller, one poll's requests, the dashboard's cards, layout, focus and key map, and the picker's and Settings' rules |
-| `components/` | SceneGraph components: `MainScene` (the screen, the poll loop and the remote), `MetricCard` (one card), `SessionPicker` and `SessionRow` (the picker), `SettingsDialog`, and `MetricsTask` (the HTTP requests) |
+| `source/logic/` | Pure BrightScript (no SceneGraph), run by the off-device tests: the clock, number formatting, settings, display rules, the poller, one poll's requests, the dashboard's cards, layout, focus and key map, the picker's and Settings' rules, and the chart's and gauges' geometry |
+| `components/` | SceneGraph components: `MainScene` (the screen, the poll loop and the remote), `MetricCard` (one card), `Gauge`, `LossChart`, `SessionPicker` and `SessionRow` (the picker), `SettingsDialog`, and `MetricsTask` (the HTTP requests) |
 | `images/` | Channel icons (540×405, 290×218) and splash (1920×1080), drawn by `tools/make_images.py` |
 | `deploy.sh` | Packages the app and installs it on the Roku (below) |
 | `roku_target.sh` | The Roku's address, `192.168.1.35` by default |
@@ -95,6 +95,7 @@ The BrightScript console: `telnet 192.168.1.35 8085` while the app runs (compile
   against the fixtures shared with the Tizen app), `RokuBrsTests_settings`, `RokuBrsTests_display`,
   `RokuBrsTests_polling`, `RokuBrsTests_poll_run` (TD-610's rules, the last with recorded server responses) and
   `RokuBrsTests_dashboard` (TD-611's cards, layout, focus and key map), `RokuBrsTests_picker` and
-  `RokuBrsTests_settings_form` (TD-612's picker and Settings rules),
+  `RokuBrsTests_settings_form` (TD-612's picker and Settings rules), `RokuBrsTests_chart_math` and
+  `RokuBrsTests_gauge` (TD-613's chart and gauge geometry),
   `RokuTests_bsc` (BrighterScript's compiler over the whole app) and `RokuTests_runner`. Without the packages they're
   skipped.

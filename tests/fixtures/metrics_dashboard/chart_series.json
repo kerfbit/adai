@@ -5,7 +5,7 @@
   "function": "chartSeries",
   "needs": []
  },
- "roku": null,
+ "roku": "chartSeries",
  "cases": [
   {
    "name": "chatbot, epochs",

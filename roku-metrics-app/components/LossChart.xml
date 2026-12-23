@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  The loss chart (TD-613): grid, y and x labels, a legend, and each series as straight segments and point markers.
+  Set `w`/`h`, then `series` (chartSeries()'s result) on every poll; it redraws only when the series changed, reusing
+  its nodes. The geometry is source/logic/chart_math.brs's.
+-->
+<component name="LossChart" extends="Group">
+    <interface>
+        <field id="series" type="assocarray" onChange="render" />
+        <field id="w" type="integer" value="640" />
+        <field id="h" type="integer" value="340" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/LossChart.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/clock.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/format.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/chart_math.brs" />
+    <children>
+        <Group id="grid" />
+        <Group id="yLabels" />
+        <Group id="xLabels" />
+        <Rectangle id="yAxis" width="2" color="0xFFFFFF26" />
+        <Rectangle id="xAxis" height="2" color="0xFFFFFF26" />
+        <Group id="lines0" />
+        <Group id="lines1" />
+        <Group id="dots0" />
+        <Group id="dots1" />
+        <Label id="legendTrain" color="0x58A6FFFF" horizAlign="right" />
+        <Label id="legendVal" color="0x3FB950FF" horizAlign="right" />
+        <Label id="empty" horizAlign="center" vertAlign="center" color="0xFFFFFF40" visible="false" />
+    </children>
+</component>

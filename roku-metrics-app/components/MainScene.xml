@@ -2,8 +2,8 @@
 <!--
   The Roku dashboard's one scene. TD-608: the title and the clock. TD-610: polling through MetricsTask. TD-611: the
   header and the three columns of cards (source/logic/dashboard.brs), both layouts, focus and the remote's key map.
-  TD-612: the session picker and Settings overlays. The chart and gauges (TD-613) and the sample-quality views
-  (TD-614) are still to come.
+  TD-612: the session picker and Settings overlays. TD-613: the loss chart (over the chart card) and the gauges (in
+  their cards). The sample-quality views (TD-614) are still to come.
 -->
 <component name="MainScene" extends="Scene">
     <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
@@ -15,6 +15,7 @@
     <script type="text/brightscript" uri="pkg:/source/logic/dashboard.brs" />
     <script type="text/brightscript" uri="pkg:/source/logic/picker.brs" />
     <script type="text/brightscript" uri="pkg:/source/logic/settings_form.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/chart_math.brs" />
     <children>
         <Rectangle id="background" width="1920" height="1080" color="0x0D1117FF" />
         <Label id="title" translation="[64,36]" text="ADAI TRAINING METRICS" color="0xE6EDF3FF" />
@@ -23,6 +24,7 @@
         <Label id="connectionLabel" translation="[1210,48]" width="400" color="0x8B949EFF" text="Starting" />
         <Label id="clock" translation="[1556,44]" width="300" horizAlign="right" color="0x8B949EFF" />
         <Group id="cards" />
+        <LossChart id="chart" />
         <Label id="status" translation="[64,1046]" width="1100" color="0x8B949EFF" />
         <Label id="footer" translation="[1176,1046]" width="680" horizAlign="right" color="0x484F58FF" />
         <SessionPicker id="picker" visible="false" />

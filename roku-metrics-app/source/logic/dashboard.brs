@@ -1,5 +1,5 @@
 ' @adai-status: experimental
-' @adai-version: 0.1.0
+' @adai-version: 0.2.0
 ' @adai-reviewed: 2026-12-22
 '
 ' The dashboard screen's decisions (TD-611), as data: its cards (tizen-metrics-app/index.html's, in the same order and
@@ -27,11 +27,11 @@ function dashboardCards() as object
         { id: "sigreg", column: 1, h: 176, only: "lejepa" },
         { id: "chart", column: 1, h: 420, only: "" },
         { id: "lr", column: 2, h: 96, only: "" },
-        { id: "perplexity", column: 2, h: 136, only: "chatbot" },
-        { id: "variance", column: 2, h: 136, only: "lejepa" },
+        { id: "perplexity", column: 2, h: 156, only: "chatbot" },
+        { id: "variance", column: 2, h: 156, only: "lejepa" },
         { id: "gradNorm", column: 2, h: 112, only: "" },
-        { id: "session", column: 2, h: 160, only: "" },
-        { id: "genQuality", column: 2, h: 160, only: "chatbot" },
+        { id: "session", column: 2, h: 150, only: "" },
+        { id: "genQuality", column: 2, h: 150, only: "chatbot" },
         { id: "sampleQuality", column: 2, h: 124, only: "chatbot" },
     ]
 end function
@@ -66,9 +66,11 @@ function statRow(label as string, card as object) as object
 end function
 
 ' What one card shows: { title, hint, value ({text, level} or invalid), big (a large value), sub, bar (0-1, or -1 for
-' none), stats ([{label, text, level}]) }. d is cardsDisplay()'s result.
+' none), stats ([{label, text, level}]), gauge ({name, value} for the loss, perplexity and gradient norm cards, TD-613) }.
+' d is cardsDisplay()'s result.
 function cardContent(id as string, d as object) as object
-    c = { title: "", hint: "", value: invalid, big: false, sub: "", bar: -1, stats: [] }
+    c = { title: "", hint: "", value: invalid, big: false, sub: "", bar: -1, stats: [], gauge: invalid }
+    if id = "loss" or id = "perplexity" or id = "gradNorm" then c.gauge = { name: id, value: d.gaugeValues[id] }
     ok = "OK " + Chr(9656) + " "
     if id = "epoch"
         c.title = "EPOCH PROGRESS"

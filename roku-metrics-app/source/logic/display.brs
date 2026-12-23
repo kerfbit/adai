@@ -1,5 +1,5 @@
 ' @adai-status: experimental
-' @adai-version: 0.2.0
+' @adai-version: 0.3.0
 ' @adai-reviewed: 2026-12-22
 '
 ' What the dashboard shows (TD-610): the Tizen app's display rules (tizen-metrics-app/js/app.js, TizenMetricsApp.md
@@ -263,6 +263,9 @@ function cardsDisplay(current as dynamic, lejepaData as dynamic, lejepa as boole
         sid = num(c, "session_id")
         if sid <> invalid and sid <> 0 then badgeKey = "SESSION " + fmt(sid, 0) else badgeKey = "SESSION " + dash()
     end if
+    ' The gauges' raw values (TD-613): the loss gauge shows the predictor loss in a LeJEPA session too, as on Tizen.
+    d.gaugeValues = { loss: num(c, "current_loss"), perplexity: num(c, "current_perplexity"), gradNorm: num(c, "current_gradient_norm") }
+
     active = false
     if type(c.is_training) = "Boolean" or type(c.is_training) = "roBoolean" then active = c.is_training
     if active then d.badge = { text: badgeKey + "  ACTIVE", active: true } else d.badge = { text: badgeKey + "  IDLE", active: false }

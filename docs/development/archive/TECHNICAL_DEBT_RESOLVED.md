@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (529 on December 22, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (530 on December 22, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,45 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-613: Roku Loss Chart and Gauges
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 22, 2026 | Roku / Metrics dashboard | Code (LOW, created December 22, 2026) |
+
+Description:
+SceneGraph has no canvas, so the Tizen app's `chart.js` and its canvas gauges can't be ported as they are. The chart becomes straight
+segments (rotated `Rectangle`s) and point markers, the gauges a dial and a rotated needle (plan §6).
+
+Action Items:
+
+- [x] Tests first: `logic/chart_math.brs`: `chartSeries()`'s modes, legends and empty texts; the y range (finite values, 12% padding,
+      negatives kept), five grid lines to three decimals, at most ten x labels, each point's position, each segment's length and angle;
+      non-finite values as gaps; a lone point kept.
+- [x] `components/LossChart`: reuses its nodes between redraws, redraws only when the series changed, shows the empty-state text.
+- [x] `components/Gauge`: loss 0–6 (bands at 2, 4), perplexity 0–750 (50, 500), gradient norm 0–20 (1, 10); the needle eased over
+      300–800 ms with a `FloatFieldInterpolator`, an animation in progress replaced by the new one.
+- [x] Wire both into the middle and right columns; update RokuMetricsApp.md.
+
+Resolution (December 22, 2026):
+- `chart_math.brs` has `chartSeries()` (now on the shared fixture's Roku side) and `chartGeometry()`, which follows
+  `chart.js`: a gap keeps its x position and the line joins across it. The plan had said a gap ends the line, and is
+  corrected. It also has `chartSignature()`. `gauge_math.brs` has the specs, needle angle, animation time, band chords and
+  ticks. Tests first: `chart_math_test.brs` (8) and `gauge_test.brs` (6), plus gauge cases in `dashboard_test.brs`.
+- `LossChart` pools its nodes and redraws only on a changed signature. `Gauge` animates the needle with
+  `inOutCubic`, the nearest built-in to Tizen's smoothstep. Both sit in their cards; Perplexity grew 20 px for its gauge.
+- Deliberate differences: no smoothing or filled area; a tick label too close to the next one is blank (Tizen's overlap).
+- The simulator showed both modes and both layouts. The drawing cost on the TV is TD-615's to measure.
+
+Location in code: `roku-metrics-app/source/logic/chart_math.brs`, `components/{LossChart,Gauge}.*`.
+
+Files to Modify:
+
+- `roku-metrics-app/source/logic/chart_math.brs` (new), `components/{LossChart,Gauge}.{xml,brs}` (new), `images/` (dial art if used)
+- `tests/roku/`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-600 (archived: the Tizen chart's lone point), TD-611, TD-615 (the drawing cost on the device).
 
 ### TD-612: Roku Session Picker and Settings
 

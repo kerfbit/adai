@@ -10,6 +10,8 @@ function testSuite() as object
         { name: "LeJEPA layout: its cards take the chatbot cards' places, generation and sample quality go", run: testLejepaLayout },
         { name: "card contents for a recorded chatbot session", run: testChatbotContent },
         { name: "card contents for a recorded LeJEPA session", run: testLejepaContent },
+        { name: "the loss, perplexity and gradient norm cards carry their gauges", run: testGauges },
+        { name: "cards with a gauge are tall enough for it", run: testGaugeRoom },
         { name: "focus moves within a column and to the nearest card across", run: testFocusMap },
         { name: "hidden cards drop out of the focus map", run: testFocusMapLejepa },
         { name: "focus survives a layout change", run: testKeepFocus },
@@ -205,4 +207,23 @@ sub testActivate(t as object)
     assertEqual(t, activateAction("session"), "openPicker", "Session Totals opens the picker")
     assertEqual(t, activateAction("sampleQuality"), "openPairs", "Sample Quality opens the lowest pairs")
     assertEqual(t, activateAction("loss"), "none", "other cards do nothing")
+end sub
+
+sub testGauges(t as object)
+    d = cardsDisplay(fixtureResponse("chatbot/metrics_current"), invalid, false, "chat-fixture")
+    assertEqual(t, cardContent("loss", d).gauge, { name: "loss", value: 1.85 }, "loss")
+    assertEqual(t, cardContent("perplexity", d).gauge, { name: "perplexity", value: 6.35982 }, "perplexity")
+    assertEqual(t, cardContent("gradNorm", d).gauge, { name: "gradNorm", value: 1.2 }, "gradient norm")
+    assertEqual(t, cardContent("lr", d).gauge, invalid, "no gauge elsewhere")
+    lj = cardsDisplay(fixtureResponse("lejepa-later/metrics_current"), invalid, true, "lejepa-fixture-b")
+    assertEqual(t, cardContent("loss", lj).gauge, { name: "loss", value: 0.45 }, "the predictor loss has the loss gauge, as on Tizen")
+    empty = cardsDisplay(invalid, invalid, false, "")
+    assertEqual(t, cardContent("loss", empty).gauge, { name: "loss", value: invalid }, "no value yet")
+end sub
+
+sub testGaugeRoom(t as object)
+    layout = cardLayout(false)
+    assertTrue(t, layout.perplexity.h >= 156, "perplexity: value, two stats below it, and the gauge")
+    assertTrue(t, layout.loss.h >= 200, "loss")
+    assertTrue(t, layout.gradNorm.h >= 104, "gradient norm")
 end sub
