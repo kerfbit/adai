@@ -169,3 +169,7 @@ intel-oneapi-toolkit-*.sh
 
 # Owner's personal to-do list
 /TODO.md
+
+# Roku dashboard (TD-608): the developer password and built packages never go in git.
+/roku-metrics-app/.roku_dev_password
+/roku-metrics-app/**/*.zip

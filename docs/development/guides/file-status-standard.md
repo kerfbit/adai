@@ -84,6 +84,7 @@ Required on:
 - `src/**/*.{cpp,hpp,h,cu}`
 - `android/**/src/**/*.{kt,java}`
 - `tizen-metrics-app/js/*.js`
+- `roku-metrics-app/source/**/*.brs`, `roku-metrics-app/components/*.brs` (BrightScript: the tag lines are `'` comments; TD-608)
 - Operational scripts in `scripts/*.sh` / `scripts/*.py` / `scripts/cloudflared/*.sh` /
   `scripts/cloudflared/*.py` (install/deploy/service scripts — not one-off analysis throwaways;
   tag `experimental` if genuinely unsure)
@@ -114,7 +115,7 @@ Two scripts live in `scripts/`:
 
 - **`gen_status_report.py`** — runs the same scan and (re)writes
   `docs/development/PRODUCTION_READINESS.md`: counts and percentages by status, grouped by
-  top-level component (`src`, `android`, `tizen-metrics-app`, `scripts`), the list of
+  top-level component (`src`, `android`, `tizen-metrics-app`, `roku-metrics-app`, `scripts`), the list of
   `experimental`/`beta` files with any TD-### cross-reference, and the list of `stable` files
   overdue for re-attestation. The generated file says so at the top — hand edits to it get
   clobbered on the next run.

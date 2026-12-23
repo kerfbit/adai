@@ -1,6 +1,6 @@
 # Roku TV Metrics Dashboard (`roku-metrics-app/`)
 
-**Status:** Proposed, December 22, 2026. Implementation is tracked as TD-608 to TD-615 in
+**Status:** In progress. Proposed December 22, 2026; TD-608's skeleton landed the same day. Implementation is tracked as TD-608 to TD-615 in
 [TECHNICAL_DEBT.md](../development/guides/TECHNICAL_DEBT.md).
 **Source app:** [`tizen-metrics-app/`](../../tizen-metrics-app/), traced in
 [TizenMetricsApp.md](../development/reference/source/TizenMetricsApp.md).

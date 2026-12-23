@@ -1,0 +1,73 @@
+# ADAI Training Metrics for Roku
+
+The training dashboard of [`tizen-metrics-app/`](../tizen-metrics-app/) for a Roku TV: a read-only view of one
+`metrics_api_server` session, driven by the remote. A Roku has no browser, so this is a BrightScript and SceneGraph
+rewrite, not a copy. The plan is [roku_metrics_app_plan.md](../docs/proposals/roku_metrics_app_plan.md), and the
+code is traced in [RokuMetricsApp.md](../docs/development/reference/source/RokuMetricsApp.md).
+
+**Status (December 22, 2026):** the skeleton (TD-608). The app installs and shows its title and a clock; the
+dashboard itself comes with TD-610 to TD-614. Not yet installed on a Roku.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `manifest` | Roku's app manifest: title, version, icons, splash, `ui_resolutions=fhd` |
+| `source/main.brs` | Entry point: creates the screen and `MainScene` |
+| `source/logic/` | Pure BrightScript (no SceneGraph), for off-device tests: `clock.brs` so far |
+| `components/` | SceneGraph components: `MainScene.xml`/`.brs` so far |
+| `images/` | Channel icons (540×405, 290×218) and splash (1920×1080), drawn by `tools/make_images.py` |
+| `deploy.sh` | Packages the app and installs it on the Roku (below) |
+| `roku_target.sh` | The Roku's address, `192.168.1.35` by default |
+
+Only `manifest`, `source/`, `components/` and `images/` go into the package.
+
+## Installing
+
+1. **Developer mode**, once: on the remote press Home three times, Up twice, then Right, Left, Right, Left, Right.
+   Accept the agreement, choose a developer password, and let the TV restart.
+2. **The password**, kept on this machine only. Either set it for one run:
+
+   ```bash
+   ROKU_DEV_PASSWORD='…' ./deploy.sh
+   ```
+
+   or put it in `roku-metrics-app/.roku_dev_password` (one line) and make it private. `deploy.sh` refuses a
+   password file other users can read. Git ignores the file.
+
+   ```bash
+   chmod 600 roku-metrics-app/.roku_dev_password
+   ```
+
+3. **Install and launch:**
+
+   ```bash
+   ./roku-metrics-app/deploy.sh
+   ```
+
+   `--no-launch` installs without starting it. `ROKU_IP=… ./deploy.sh` targets another Roku for one run; change
+   `roku_target.sh` to change the default.
+
+`deploy.sh` zips the app into `ADAI_ROKU_STAGE_DIR` (default `/tmp/adai-roku-stage`), uploads it to the TV's
+developer installer (`http://<roku>/plugin_install`, user `rokudev`, digest auth), and launches it over ECP
+(`POST http://<roku>:8060/launch/dev`). The password goes to `curl` on standard input, never on its command line,
+and is never printed. Exit codes: 0 installed, 1 the install failed (unreachable, wrong password, or an installer
+error, which it prints), 2 a usage or setup error.
+
+**If the launch is refused:** the install still counts. The TV's "Control by mobile apps" setting
+(Settings > System > Advanced system settings) limits what ECP accepts; allow network access there, or open the
+app from the Home screen, where a sideloaded app shows as "dev".
+
+**One sideloaded app at a time.** A Roku holds a single developer app. Installing another one replaces this one.
+
+## Debugging
+
+The BrightScript console: `telnet 192.168.1.35 8085` while the app runs (compile errors and crashes show there).
+
+## Tests
+
+- `tests/scripts/roku_deploy_test.sh` (ctest `ScriptsTests_roku_deploy_test`): `deploy.sh` against a stub `curl`:
+  what is packaged, the password handling, the installer's replies, the launch.
+- `tests/scripts/test_roku_app_folder.py` (ctest `ScriptsTests_roku_app_folder`): the manifest, the image sizes,
+  the components and the scripts they load, and that the password file and zips can't be committed.
+- Off-device BrightScript tests come with TD-609.

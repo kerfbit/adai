@@ -60,6 +60,18 @@ int main() {{}}
 """)
         self.assertEqual(cfs.check_file(p), [])
 
+    def test_brightscript_comment_header_is_valid(self):
+        # TD-608: roku-metrics-app's .brs files carry the tag in BrightScript's ' comments.
+        p = write_header(self.tmp_path, f"""\
+' @adai-status: experimental
+' @adai-version: 0.1.0
+' @adai-reviewed: {TODAY}
+
+sub Main()
+end sub
+""", suffix=".brs")
+        self.assertEqual(cfs.check_file(p), [])
+
     def test_missing_tag_entirely(self):
         p = write_header(self.tmp_path, "int main() {}\n")
         problems = cfs.check_file(p)
@@ -217,6 +229,13 @@ class InScopeFilesTests(unittest.TestCase):
             (REPO_ROOT / "scripts" / "cloudflared" / "install_cloudflared.sh").resolve(),
             files,
         )
+
+    def test_roku_brightscript_files_are_in_scope(self):
+        # TD-608: the Roku dashboard's source/ and components/ .brs files, logic/ subfolder included.
+        files = cfs.in_scope_files()
+        for rel in ("roku-metrics-app/source/main.brs", "roku-metrics-app/components/MainScene.brs",
+                    "roku-metrics-app/source/logic/clock.brs"):
+            self.assertIn((REPO_ROOT / rel).resolve(), files, rel)
 
 
 class ChangedFilesTests(unittest.TestCase):

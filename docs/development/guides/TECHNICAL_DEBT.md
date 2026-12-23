@@ -30,6 +30,10 @@ The order to take them in is in [Recommended Execution Order](#recommended-execu
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
 
+**December 22, 2026:** [TD-608](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (MEDIUM): code landed. `roku-metrics-app/`
+has a skeleton app (title and clock), `deploy.sh` (the developer password from the environment or an ignored mode-600 file, given to
+`curl` on standard input), tests and the folder's conventions. Left: the owner's first install on the Roku.
+
 **December 22, 2026:** Filed [TD-608](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) to [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (2 MEDIUM, 6 LOW) from the
 [Roku plan](../../proposals/roku_metrics_app_plan.md), at the owner's request: the Tizen training dashboard ported to a Roku TV in a new
 `roku-metrics-app/` folder. A Roku has no browser, so it is a BrightScript and SceneGraph rewrite with the same routes, layouts and views,
@@ -4955,7 +4959,7 @@ Related: TD-603 (archived: the passwords taken out of tracked files), TD-606.
 
 | Priority | Status | Component | Created | Effort Estimate |
 |----------|--------|-----------|---------|------------------|
-| MEDIUM | Open — planned | Roku / Metrics dashboard | December 22, 2026 | 4-6 hours |
+| MEDIUM | Open — code fix landed December 22, 2026 (the first install on the Roku remains) | Roku / Metrics dashboard | December 22, 2026 | 4-6 hours |
 
 Description:
 Filed at the owner's request with the [Roku plan](../../proposals/roku_metrics_app_plan.md): the training dashboard the Samsung TV runs
@@ -4965,26 +4969,34 @@ an empty screen, the install script, and the secrets rules TD-602 to TD-606 had 
 
 Action Items:
 
-- [ ] `roku-metrics-app/manifest` (title, version, `ui_resolutions=fhd`, `mm_icon_focus_fhd`, `splash_screen_fhd`), `source/main.brs`
+- [x] `roku-metrics-app/manifest` (title, version, `ui_resolutions=fhd`, `mm_icon_focus_fhd`, `splash_screen_fhd`), `source/main.brs`
       and an empty `components/MainScene.xml`/`.brs` that shows the title and the clock; `images/` with the FHD icon (540×405) and splash
-      (1920×1080).
-- [ ] `roku_target.sh` (`ROKU_IP`, default `192.168.1.35`, the owner's TV; overridable from the environment, as `tv_target.sh`) and `deploy.sh`: zip into `ADAI_ROKU_STAGE_DIR`,
+      (1920×1080). (December 22, 2026: also the HD icon (290×218); the clock's text is `source/logic/clock.brs`, the first pure-logic
+      file for TD-609; `tools/make_images.py` draws the images. `bsc` 0.69.13, run by hand, reports nothing.)
+- [x] `roku_target.sh` (`ROKU_IP`, default `192.168.1.35`, the owner's TV; overridable from the environment, as `tv_target.sh`) and `deploy.sh`: zip into `ADAI_ROKU_STAGE_DIR`,
       upload to `http://$ROKU_IP/plugin_install` with digest auth as `rokudev`, check the reply, launch over ECP
-      (`POST :8060/launch/dev`) unless `--no-launch` (plan §8).
-- [ ] The developer password from `ROKU_DEV_PASSWORD` or the ignored `roku-metrics-app/.roku_dev_password` (mode 600), never printed and
-      never in `curl`'s `argv` (a config on standard input instead). `.gitignore` covers it and the built zip.
-- [ ] Tests first: a shell test (`tests/scripts/roku_deploy_test.sh`, the harness and a stub `curl` on `PATH`) that `deploy.sh` packages
+      (`POST :8060/launch/dev`) unless `--no-launch` (plan §8). (Done; a refused launch explains the "Control by mobile apps" setting
+      and still exits 0.)
+- [x] The developer password from `ROKU_DEV_PASSWORD` or the ignored `roku-metrics-app/.roku_dev_password` (mode 600), never printed and
+      never in `curl`'s `argv` (a config on standard input instead). `.gitignore` covers it and the built zip. (Done: a password file
+      others can read is refused; `.gitignore` covers any zip under the folder.)
+- [x] Tests first: a shell test (`tests/scripts/roku_deploy_test.sh`, the harness and a stub `curl` on `PATH`) that `deploy.sh` packages
       exactly the app's files, sends the password only through standard input, fails on an installer error reply, and honours
       `--no-launch`; a Python test (as `test_tizen_app_folder.py`) that no password file or zip is tracked and both are ignored.
-- [ ] `roku-metrics-app/README.md` (what it is, developer mode, `deploy.sh`, one sideloaded app at a time).
-- [ ] Conventions (plan §9): `docs/development/reference/source/RokuMetricsApp.md`; `CLAUDE.md`'s reference-doc rule and file status
+      (`roku_deploy_test.sh`: 15 cases, 48 checks, 38 failing before the script existed; `test_roku_app_folder.py`: 9 tests, also the
+      manifest, image sizes and every component's scripts, 8 failing first. The deploy test caught a quoting bug that stopped the script
+      after the install.)
+- [x] `roku-metrics-app/README.md` (what it is, developer mode, `deploy.sh`, one sideloaded app at a time).
+- [x] Conventions (plan §9): `docs/development/reference/source/RokuMetricsApp.md`; `CLAUDE.md`'s reference-doc rule and file status
       scope gain `roku-metrics-app/`; `scripts/check_file_status.py` learns the `.brs` globs and the `'` comment marker (with a test case).
+      (Done: its tag regex already ignores the comment marker, so only the globs changed (1.1.0); `file-status-standard.md` and
+      `PRODUCTION_READINESS.md` updated.)
 - [ ] Install it once on the owner's Roku (owner decision 2: the device, its address, developer mode and its password). (The TV is
       given, December 22, 2026: a Roku Plus Series 55" TV, model 55R6A5R, made October 2023, at `192.168.1.35`. Read from it the
       same day over ECP: Roku OS 16.0.4, 1080p UI, developer mode on (the installer asks for digest auth), ECP in `limited` mode;
       check that `launch/dev` works in that mode, and have `deploy.sh` say so if it's refused.)
 
-Location in code: new `roku-metrics-app/`; `.gitignore`; `scripts/check_file_status.py`; `tests/CMakeLists.txt`.
+Location in code: `roku-metrics-app/`; `.gitignore`; `scripts/check_file_status.py`; `tests/CMakeLists.txt`.
 
 Files to Modify:
 

@@ -11,8 +11,8 @@ Usage:
     ./scripts/check_file_status.py --changed HEAD~5     # custom base ref
 """
 # @adai-status: stable
-# @adai-version: 1.0.2
-# @adai-reviewed: 2026-11-09
+# @adai-version: 1.1.0
+# @adai-reviewed: 2026-12-22
 from __future__ import annotations
 
 import argparse
@@ -49,6 +49,9 @@ IN_SCOPE_GLOBS = [
     "android/**/src/**/*.kt",
     "android/**/src/**/*.java",
     "tizen-metrics-app/js/*.js",
+    # TD-608: the Roku dashboard's BrightScript, tagged in ' comments (TAG_RE ignores the comment marker).
+    "roku-metrics-app/source/**/*.brs",
+    "roku-metrics-app/components/*.brs",
     "scripts/*.sh",
     "scripts/*.py",
     "scripts/cloudflared/*.sh",

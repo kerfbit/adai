@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  The Roku dashboard's one scene (TD-608). For now: the title and the clock on the Tizen app's
+  background colour. The cards, overlays and polling arrive with TD-610 to TD-614.
+-->
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/clock.brs" />
+    <children>
+        <Rectangle id="background" width="1920" height="1080" color="0x0D1117FF" />
+        <Label id="title" translation="[96,56]" text="ADAI TRAINING METRICS"
+               font="font:LargeBoldSystemFont" color="0xE6EDF3FF" />
+        <Label id="clock" translation="[1424,64]" width="400" horizAlign="right"
+               font="font:MediumSystemFont" color="0x8B949EFF" />
+        <Label id="placeholder" translation="[0,500]" width="1920" horizAlign="center"
+               text="Dashboard coming soon"
+               font="font:MediumSystemFont" color="0x8B949EFF" />
+        <Timer id="clockTimer" repeat="true" duration="1" />
+    </children>
+</component>
