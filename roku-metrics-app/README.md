@@ -10,7 +10,8 @@ code is traced in [RokuMetricsApp.md](../docs/development/reference/source/RokuM
 columns of cards in both layouts, chatbot and world model, with focus and the key map below (TD-611), and the session
 picker and Settings (TD-612). With no session chosen it opens the picker, listing the sessions on the default server
 `192.168.1.16:8081`; `*` changes the server. The loss chart and the three dial gauges are in (TD-613), and the
-Sample Quality card and its lowest-scoring pairs (TD-614), so every Tizen dashboard feature is here. The screens have been checked in the simulator, not yet on the TV.
+Sample Quality card and its lowest-scoring pairs (TD-614), so every Tizen dashboard feature is here. While it's open it also keeps the TV's screensaver
+from starting, by reporting activity to the TV every 30 seconds. The screens have been checked in the simulator, not yet on the TV.
 
 ## The remote
 
@@ -97,6 +98,6 @@ The BrightScript console: `telnet 192.168.1.35 8085` while the app runs (compile
   `RokuBrsTests_dashboard` (TD-611's cards, layout, focus and key map), `RokuBrsTests_picker` and
   `RokuBrsTests_settings_form` (TD-612's picker and Settings rules), `RokuBrsTests_chart_math` and
   `RokuBrsTests_gauge` (TD-613's chart and gauge geometry), `RokuBrsTests_sample_quality` (TD-614's card
-  and pairs panel),
+  and pairs panel), `RokuBrsTests_awake` (the screensaver keep-awake),
   `RokuTests_bsc` (BrighterScript's compiler over the whole app) and `RokuTests_runner`. Without the packages they're
   skipped.

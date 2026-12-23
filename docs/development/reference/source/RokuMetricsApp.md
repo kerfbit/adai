@@ -1,13 +1,13 @@
 # `roku-metrics-app` — Source File Reference
 
-- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (20); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (128), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (50), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (273), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (97), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (252), [`picker.brs`](../../../../roku-metrics-app/source/logic/picker.brs) (69), [`settings_form.brs`](../../../../roku-metrics-app/source/logic/settings_form.brs) (112), [`chart_math.brs`](../../../../roku-metrics-app/source/logic/chart_math.brs) (163), [`gauge_math.brs`](../../../../roku-metrics-app/source/logic/gauge_math.brs) (71), [`sample_quality.brs`](../../../../roku-metrics-app/source/logic/sample_quality.brs) (81); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (39), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (346), [`LowestPairsPanel.xml`](../../../../roku-metrics-app/components/LowestPairsPanel.xml) (23), [`LowestPairsPanel.brs`](../../../../roku-metrics-app/components/LowestPairsPanel.brs) (31), [`PairRow.xml`](../../../../roku-metrics-app/components/PairRow.xml) (24), [`PairRow.brs`](../../../../roku-metrics-app/components/PairRow.brs) (34), [`LossChart.xml`](../../../../roku-metrics-app/components/LossChart.xml) (31), [`LossChart.brs`](../../../../roku-metrics-app/components/LossChart.brs) (126), [`Gauge.xml`](../../../../roku-metrics-app/components/Gauge.xml) (29), [`Gauge.brs`](../../../../roku-metrics-app/components/Gauge.brs) (79), [`SessionPicker.xml`](../../../../roku-metrics-app/components/SessionPicker.xml) (33), [`SessionPicker.brs`](../../../../roku-metrics-app/components/SessionPicker.brs) (53), [`SessionRow.xml`](../../../../roku-metrics-app/components/SessionRow.xml) (22), [`SessionRow.brs`](../../../../roku-metrics-app/components/SessionRow.brs) (45), [`SettingsDialog.xml`](../../../../roku-metrics-app/components/SettingsDialog.xml) (26), [`SettingsDialog.brs`](../../../../roku-metrics-app/components/SettingsDialog.brs) (124), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (223), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82)
+- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (27); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (128), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (50), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (273), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (97), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (252), [`picker.brs`](../../../../roku-metrics-app/source/logic/picker.brs) (69), [`settings_form.brs`](../../../../roku-metrics-app/source/logic/settings_form.brs) (112), [`chart_math.brs`](../../../../roku-metrics-app/source/logic/chart_math.brs) (163), [`gauge_math.brs`](../../../../roku-metrics-app/source/logic/gauge_math.brs) (71), [`sample_quality.brs`](../../../../roku-metrics-app/source/logic/sample_quality.brs) (81), [`awake.brs`](../../../../roku-metrics-app/source/logic/awake.brs) (24); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (39), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (346), [`LowestPairsPanel.xml`](../../../../roku-metrics-app/components/LowestPairsPanel.xml) (23), [`LowestPairsPanel.brs`](../../../../roku-metrics-app/components/LowestPairsPanel.brs) (31), [`PairRow.xml`](../../../../roku-metrics-app/components/PairRow.xml) (24), [`PairRow.brs`](../../../../roku-metrics-app/components/PairRow.brs) (34), [`LossChart.xml`](../../../../roku-metrics-app/components/LossChart.xml) (31), [`LossChart.brs`](../../../../roku-metrics-app/components/LossChart.brs) (126), [`Gauge.xml`](../../../../roku-metrics-app/components/Gauge.xml) (29), [`Gauge.brs`](../../../../roku-metrics-app/components/Gauge.brs) (79), [`SessionPicker.xml`](../../../../roku-metrics-app/components/SessionPicker.xml) (33), [`SessionPicker.brs`](../../../../roku-metrics-app/components/SessionPicker.brs) (53), [`SessionRow.xml`](../../../../roku-metrics-app/components/SessionRow.xml) (22), [`SessionRow.brs`](../../../../roku-metrics-app/components/SessionRow.brs) (45), [`SettingsDialog.xml`](../../../../roku-metrics-app/components/SettingsDialog.xml) (26), [`SettingsDialog.brs`](../../../../roku-metrics-app/components/SettingsDialog.brs) (124), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (223), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82)
 - **Built into:** nothing in CMake. It is a Roku SceneGraph app: a zip of `manifest`, `source/`, `components/` and `images/`, installed in developer mode by `deploy.sh` (§7)
-- **Status tags:** every `.brs` file `experimental`: `MainScene.brs` 0.6.0, `display.brs`, `dashboard.brs` and `MetricCard.brs` 0.3.0, `polling.brs` 0.2.0, the rest 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
-- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (9 tests: the manifest, image sizes, components and the scripts they load, and git hygiene); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (16: all fifteen helpers in the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run, none pending), `RokuBrsTests_settings` (5), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (10), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (13), `RokuBrsTests_picker` (5), `RokuBrsTests_settings_form` (6), `RokuBrsTests_chart_math` (8), `RokuBrsTests_gauge` (6), `RokuBrsTests_sample_quality` (4); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (9) tests the runner. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
+- **Status tags:** every `.brs` file `experimental`: `MainScene.brs` 0.6.0, `display.brs`, `dashboard.brs` and `MetricCard.brs` 0.3.0, `polling.brs` and `main.brs` 0.2.0, the rest 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
+- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (9 tests: the manifest, image sizes, components and the scripts they load, and git hygiene); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (16: all fifteen helpers in the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run, none pending), `RokuBrsTests_settings` (5), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (10), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (13), `RokuBrsTests_picker` (5), `RokuBrsTests_settings_form` (6), `RokuBrsTests_chart_math` (8), `RokuBrsTests_gauge` (6), `RokuBrsTests_sample_quality` (4), `RokuBrsTests_awake` (3); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (9) tests the runner. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
 - **User guide:** [roku-metrics-app/README.md](../../../../roku-metrics-app/README.md)
 - **Plan:** [roku_metrics_app_plan.md](../../../proposals/roku_metrics_app_plan.md) (TD-608 to TD-615)
 - **Server side:** [TrainingMetricsAPI](TrainingMetricsAPI.md); the Tizen app this ports is traced in [TizenMetricsApp.md](TizenMetricsApp.md)
-- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map; TD-612: the session picker and Settings; TD-613: the loss chart and gauges; TD-614: sample quality and the pairs panel)
+- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map; TD-612: the session picker and Settings; TD-613: the loss chart and gauges; TD-614: sample quality and the pairs panel; December 23: keeping the screensaver away)
 
 > Code-traced reference. **Checked on a Roku** (December 22, 2026, TD-608): the owner ran `deploy.sh` against the 55R6A5R
 > (Roku OS 16.0.4); it installed, launched over ECP, and showed the title and clock correctly. TD-610's poll loop, TD-611's
@@ -33,7 +33,8 @@ What it does today:
 - **TD-613:** the loss chart and the three dial gauges.
 - **TD-614:** the Sample Quality card's report and the lowest-scoring pairs panel (OK on the card).
 
-That completes the Tizen dashboard's features; what is left is checking it all on the TV (TD-615). All of the rules live
+That completes the Tizen dashboard's features. One Roku-only addition, at the owner's request: while the app is open it
+keeps the TV's screensaver from starting (§2, `awake.brs`). What is left is checking it all on the TV (TD-615). All of the rules live
 in `source/logic/` as pure BrightScript (no SceneGraph calls), so the off-device tests run them; the components only wire
 them to nodes, timers and the network.
 
@@ -50,8 +51,33 @@ them to nodes, timers and the network.
 The images use the Tizen app's colours. `tools/make_images.py` draws them with Pillow and the DejaVu fonts; they are
 committed, so it only runs to change them, and it isn't packaged.
 
-**`Main()`** creates an `roSGScreen` with a message port, creates the `MainScene` scene, shows it, and waits on the port
-until an `roSGScreenEvent` reports the screen closed, then returns, which ends the app.
+**`Main()`** creates an `roSGScreen` with a message port, creates the `MainScene` scene and shows it. It then waits on the
+port until an `roSGScreenEvent` reports the screen closed, and returns, which ends the app.
+
+**Keeping the screensaver away.** A dashboard is watched, not used, so the remote sits idle and the Roku's screensaver would
+start after its wait, one minute at the shortest.
+- `Main()` makes an `roAppManager` and calls `keepScreenAwake()` once at the start.
+- It then waits with a timeout of `keepAwakeSeconds() * 1000`, 30 s, rather than forever.
+- Each timeout with no message calls `keepScreenAwake()` again, which reports a key press to the TV
+  (`UpdateLastKeyPressTime()`), so the idle timer never reaches the screensaver.
+- It runs in the main thread, the one that owns the app's lifetime, so it stops when the app closes.
+
+### `awake.brs`
+
+- **`keepAwakeSeconds()`:** 30, at least twice per minute.
+- **`keepScreenAwake(appManager)`:** calls `appManager.UpdateLastKeyPressTime()` inside `try`/`catch`. It returns `false`,
+  and nothing else happens, with no app manager or one without the call, so a Roku lacking it carries on rather than
+  ending the app.
+
+**Tested:** `awake_test.brs` with a stand-in app manager, plus `test_roku_app_folder.py`, which checks that `main.brs` waits
+with the timeout and calls it.
+- **In the simulator** (`brs-cli`, December 23, 2026), a copy that printed each call reported it at 1, 31 and 61 s.
+- **Not confirmed:**
+  - Roku's documentation pages refused automated fetches, so the call is known from `brs-node`, which implements
+    `roAppManager.updateLastKeyPressTime`. `bsc`'s older API snapshot doesn't list it.
+  - Whether it keeps a Roku TV's own power-saving switch-off away, separate from the screensaver, is unknown.
+
+Both are for the TV (TD-615).
 
 ---
 
@@ -670,6 +696,7 @@ environment already has one. `deploy.sh` sources it.
 | The port is typed on the full keyboard; nothing checks that it is a number (Tizen doesn't either) | `SettingsDialog.brs` | — |
 | `chartSeries`, `clipText`, `latestSampleQuality`, `sampleQualityDisplay` aren't ported yet (pending in the shared fixtures) | `source/logic/` | TD-613, TD-614 |
 | `toFixed()` falls back to `toStr()` for values past 2^31 when scaled (e.g. the server's 3.4e38 "no best validation loss") | `format.brs` | — (Tizen shows that sentinel's 39 digits) |
+| The screensaver keep-awake hasn't run on the TV, and whether it also holds off a Roku TV's power-saving switch-off is unknown | `awake.brs` | TD-615 |
 | `deploy.sh` doesn't check that `zip` and `unzip` are installed; `set -e` stops it with the shell's own error if they aren't | `deploy.sh` | — (cosmetic) |
 
 ---
@@ -733,3 +760,10 @@ environment already has one. `deploy.sh` sources it.
     `quality`/`input_text`/`target_text`. The server accepted them, and nothing read them until now. `record_responses.sh`
     is fixed and the responses re-recorded, adding a 300-character input for clipping.
   - Re-recording changed the timing fields two TD-611 tests compared against, so those tests now pin them.
+- **2026-12-23 — keeping the screensaver away** (the owner's request): `awake.brs`.
+  - `main.brs`'s loop waits 30 s at a time and reports a key press to the TV (`roAppManager.UpdateLastKeyPressTime()`,
+    guarded by `try`/`catch`).
+  - Tests first: `awake_test.brs` and a folder-test check failed before the files changed.
+  - The folder test's "every file is loaded" check now also accepts a `source/logic/` file whose functions `main.brs`
+    calls, since everything under `source/` is in the main thread's scope.
+  - Checked firing every 30 s in the simulator; not yet on the TV.

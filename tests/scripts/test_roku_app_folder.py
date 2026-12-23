@@ -72,6 +72,15 @@ class ManifestTests(unittest.TestCase):
         self.assertRegex(main, r"(?im)^\s*sub\s+main\s*\(")
         self.assertIn('CreateScene("MainScene")', main)
 
+    def test_main_keeps_the_screen_awake(self):
+        # The event loop wakes on a timeout (not wait(0), which would block forever) and reports activity to the
+        # TV through the app manager, so the screensaver never starts while the app is open.
+        main = (APP / "source" / "main.brs").read_text()
+        self.assertIn('CreateObject("roAppManager")', main)
+        self.assertIn("keepScreenAwake(", main)
+        self.assertRegex(main, r"wait\(\s*keepAwakeSeconds\(\)\s*\*\s*1000")
+        self.assertNotRegex(main, r"wait\(\s*0\s*,")
+
 
 class ComponentTests(unittest.TestCase):
     def components(self) -> list[Path]:
@@ -97,10 +106,17 @@ class ComponentTests(unittest.TestCase):
         self.assertEqual(root.get("extends"), "Scene")
 
     def test_every_brs_file_is_loaded_by_something(self):
+        # A component loads it, or (for source/logic/) main.brs calls one of its functions: everything under source/
+        # is in the main thread's scope without being listed.
         loaded = {pkg_path(s.get("uri")).resolve()
                   for xml_path in self.components() for s in ET.parse(xml_path).getroot().iter("script")}
+        main = (APP / "source" / "main.brs").read_text()
         for brs in sorted(APP.glob("components/**/*.brs")) + sorted(APP.glob("source/logic/**/*.brs")):
-            self.assertIn(brs.resolve(), loaded, f"{brs.relative_to(APP)} is never loaded")
+            if brs.resolve() in loaded:
+                continue
+            names = re.findall(r"(?im)^\s*(?:function|sub)\s+(\w+)", brs.read_text())
+            self.assertTrue(any(re.search(r"\b" + n + r"\(", main) for n in names),
+                            f"{brs.relative_to(APP)} is never loaded")
 
 
 @unittest.skipUnless(shutil.which("git") and git("rev-parse", "--git-dir").returncode == 0,

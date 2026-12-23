@@ -208,6 +208,12 @@ and its password follow the same rules as the developer password, and that is it
 - **User guides:** `roku-metrics-app/README.md` and `ROKU_INSTALL_GUIDE.md`, written from what was done on the device.
 - **Proposals index:** this file is listed in [README.md](README.md).
 
+### Added after the plan: keeping the screen awake
+
+At the owner's request (December 23, 2026), while the app is open it keeps the TV's screensaver from starting. `main.brs`
+reports a key press to the TV every 30 seconds (`roAppManager.UpdateLastKeyPressTime()`, `source/logic/awake.brs`). TD-615
+checks it on the TV.
+
 ## 10. Owner decisions
 
 1. **Test tooling (TD-609):** allow two pinned npm dev packages (`brs-engine`, `brighterscript`) for the Roku tests

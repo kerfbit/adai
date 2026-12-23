@@ -1675,6 +1675,7 @@ if(NODE_EXECUTABLE)
         chart_math_test.brs
         gauge_test.brs
         sample_quality_test.brs
+        awake_test.brs
     )
         string(REPLACE "_test.brs" "" _brs_test_name "${_brs_test}")
         add_test(NAME RokuBrsTests_${_brs_test_name}
