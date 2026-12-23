@@ -1,10 +1,11 @@
 ' @adai-status: experimental
-' @adai-version: 0.3.0
+' @adai-version: 0.4.0
 ' @adai-reviewed: 2026-12-22
 '
 ' MainScene's behaviour. TD-608: the clock. TD-610: the poll loop. TD-611: the cards, both layouts, focus and the
-' remote. The rules are in source/logic/ (settings, polling, display, dashboard), tested off the device; this file
-' wires them to nodes, timers and MetricsTask. Back on the bare dashboard isn't handled, so Roku leaves the app.
+' remote. TD-612: the session picker and Settings. The rules are in source/logic/ (settings, polling, display,
+' dashboard, picker, settings_form), tested off the device; this file wires them to nodes, timers and MetricsTask.
+' Back on the bare dashboard isn't handled, so Roku leaves the app.
 
 sub init()
     setFont(m.top.findNode("title"), true, 40)
@@ -47,7 +48,20 @@ sub init()
     m.pollTimer.observeField("fire", "poll")
     m.task = invalid
 
-    if m.settings.sessionKey = "" then chooseSession() else startPolling()
+    m.overlay = ""
+    m.picker = m.top.findNode("picker")
+    m.pickerList = m.picker.findNode("list")
+    m.picker.observeField("selected", "onSessionSelected")
+    m.pickerTimer = m.top.findNode("pickerTimer")
+    m.pickerTimer.observeField("fire", "refreshPicker")
+    m.pickerGen = 0
+    m.pickerTask = invalid
+    m.dialog = m.top.findNode("settingsDialog")
+    m.dialog.observeField("action", "onSettingsAction")
+    m.settingsFrom = ""
+
+    ' With a stored session, watch it; else the picker.
+    if m.settings.sessionKey = "" then openPicker() else startPolling()
 end sub
 
 ' A named system font at a given size: the label gets its own Font node, whose size is then set.
@@ -112,39 +126,10 @@ sub setConnection(status as string, label as string)
     m.connection.text = label
 end sub
 
-' Until the session picker (TD-612): ask for the session list and watch the first one training.
-sub chooseSession()
-    stopPolling(m.poller)
-    m.pollTimer.control = "stop"
-    m.status.text = "Looking for a training session on " + apiBase(m.settings) + " ..."
-    runTask({ kind: "sessions", base: apiBase(m.settings), generation: m.poller.pollGen }, "onSessions")
-end sub
-
-sub onSessions(event as object)
-    r = event.getData()
-    if r.generation <> m.poller.pollGen then return
-    key = ""
-    if r.ok then key = firstTrainingSession(r.data)
-    if key = ""
-        if r.ok then setConnection("connected", "Connected") else setConnection("disconnected", "Offline")
-        if r.ok then m.status.text = "No sessions on " + apiBase(m.settings) + "; trying again." else m.status.text = "Can't reach " + apiBase(m.settings) + "; trying again."
-        m.pollTimer.unobserveField("fire")
-        m.pollTimer.observeField("fire", "chooseSession")
-        m.pollTimer.duration = 5
-        m.pollTimer.control = "start"
-        return
-    end if
-    m.settings.sessionKey = key
-    saveSettings(m.registry, m.settings)
-    startPolling()
-end sub
-
 sub startPolling()
     stopPolling(m.poller)
     forgetSession(m.poller)
     m.pollTimer.control = "stop"
-    m.pollTimer.unobserveField("fire")
-    m.pollTimer.observeField("fire", "poll")
     notice("Watching " + m.settings.sessionKey + " on " + apiBase(m.settings))
     poll()
 end sub
@@ -169,9 +154,7 @@ sub onPollResult(event as object)
     if out.stale then return
     setConnection(out.status, out.label)
     if out.outcome = "lost"
-        m.settings.sessionKey = ""
-        saveSettings(m.registry, m.settings)
-        chooseSession()
+        openPicker()
         return
     end if
     if out.outcome = "ok"
@@ -183,11 +166,112 @@ sub onPollResult(event as object)
     m.footer.text = pollLabel(m.poller)
 end sub
 
+' --- The session picker (TD-612) ---------------------------------------------------------------------------------
+
+sub openPicker()
+    stopPolling(m.poller)
+    m.pollTimer.control = "stop"
+    m.overlay = "picker"
+    m.pickerState = newPickerState(apiBase(m.settings))
+    m.pickerGen = m.pickerGen + 1
+    m.pickerTask = invalid
+    m.picker.focusKey = m.settings.sessionKey
+    m.picker.rows = []
+    m.picker.subtitle = "Fetching sessions from " + apiBase(m.settings) + Chr(8230)
+    m.picker.message = "Loading" + Chr(8230)
+    m.picker.visible = true
+    setConnection("connecting", "Connecting" + Chr(8230))
+    focusPicker()
+    refreshPicker()
+    m.pickerTimer.control = "start"
+end sub
+
+sub focusPicker()
+    if m.pickerList.visible then m.pickerList.setFocus(true) else m.picker.setFocus(true)
+end sub
+
+' Every 5 s while open, and on Play. One request at a time.
+sub refreshPicker()
+    if m.overlay <> "picker" or m.pickerTask <> invalid then return
+    m.pickerTask = CreateObject("roSGNode", "MetricsTask")
+    m.pickerTask.observeField("result", "onPickerSessions")
+    m.pickerTask.request = { kind: "sessions", base: apiBase(m.settings), generation: m.pickerGen }
+    m.pickerTask.control = "RUN"
+end sub
+
+sub onPickerSessions(event as object)
+    r = event.getData()
+    if r.generation <> m.pickerGen then return
+    m.pickerTask = invalid
+    if m.overlay <> "picker" then return
+    out = pickerRefresh(m.pickerState, r, m.settings.sessionKey)
+    setConnection(out.status, out.label)
+    keep = m.picker.currentKey
+    if keep = "" then keep = m.settings.sessionKey
+    m.picker.focusKey = keep
+    m.picker.rows = out.rows
+    m.picker.message = out.message
+    m.picker.subtitle = out.subtitle
+    focusPicker()
+end sub
+
+sub hidePicker()
+    m.pickerGen = m.pickerGen + 1
+    m.pickerTask = invalid
+    m.pickerTimer.control = "stop"
+    m.picker.visible = false
+    m.picker.currentKey = ""
+    m.overlay = ""
+    m.top.setFocus(true)
+end sub
+
+sub onSessionSelected()
+    m.settings.sessionKey = m.picker.selected
+    saveSettings(m.registry, m.settings)
+    hidePicker()
+    startPolling()
+end sub
+
+' --- Settings (TD-612) --------------------------------------------------------------------------------------------
+
+sub openSettings()
+    m.settingsFrom = m.overlay
+    if m.overlay = "picker" then hidePicker()
+    m.overlay = "settings"
+    m.dialog.form = settingsForm(m.settings)
+    m.dialog.visible = true
+    m.dialog.setFocus(true)
+end sub
+
+sub onSettingsAction()
+    action = m.dialog.action
+    if action = "save"
+        m.settings = applySettingsForm(m.settings, m.dialog.form, m.poller)
+        saveSettings(m.registry, m.settings)
+    end if
+    m.dialog.visible = false
+    m.overlay = ""
+    m.top.setFocus(true)
+    nextStep = afterSettings(action, m.settingsFrom, m.settings.sessionKey <> "")
+    if nextStep = "poll"
+        startPolling()
+    else if nextStep = "picker"
+        openPicker()
+    end if
+end sub
+
 ' --- The remote (plan §5) -----------------------------------------------------------------------------------------
 
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
-    action = keyAction(key, "", m.settings.sessionKey <> "")
+    action = keyAction(key, m.overlay, m.settings.sessionKey <> "")
+    if action = "close"
+        if m.overlay = "picker"
+            hidePicker()
+            startPolling()
+        end if
+        return true
+    end if
     if action = "move"
         target = m.focus[m.focusId][LCase(key)]
         if target <> invalid then setFocusCard(target)
@@ -195,7 +279,9 @@ function onKeyEvent(key as string, press as boolean) as boolean
     end if
     if action = "activate" then action = activateAction(m.focusId)
     if action = "refresh"
-        if m.settings.sessionKey <> ""
+        if m.overlay = "picker"
+            refreshPicker()
+        else if m.settings.sessionKey <> ""
             m.pollTimer.control = "stop"
             poll()
         end if
@@ -208,11 +294,11 @@ function onKeyEvent(key as string, press as boolean) as boolean
         return true
     end if
     if action = "openSettings"
-        notice("Settings isn't built yet (TD-612)")
+        openSettings()
         return true
     end if
     if action = "openPicker"
-        notice("The session picker isn't built yet (TD-612)")
+        openPicker()
         return true
     end if
     if action = "openPairs"

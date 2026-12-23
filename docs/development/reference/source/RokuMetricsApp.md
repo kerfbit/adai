@@ -1,17 +1,18 @@
 # `roku-metrics-app` — Source File Reference
 
-- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (20); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (128), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (50), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (270), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (112), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (237); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (30), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (223), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (139), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82)
+- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (20); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (128), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (50), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (270), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (97), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (237), [`picker.brs`](../../../../roku-metrics-app/source/logic/picker.brs) (69), [`settings_form.brs`](../../../../roku-metrics-app/source/logic/settings_form.brs) (112); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (35), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (309), [`SessionPicker.xml`](../../../../roku-metrics-app/components/SessionPicker.xml) (33), [`SessionPicker.brs`](../../../../roku-metrics-app/components/SessionPicker.brs) (53), [`SessionRow.xml`](../../../../roku-metrics-app/components/SessionRow.xml) (22), [`SessionRow.brs`](../../../../roku-metrics-app/components/SessionRow.brs) (45), [`SettingsDialog.xml`](../../../../roku-metrics-app/components/SettingsDialog.xml) (26), [`SettingsDialog.brs`](../../../../roku-metrics-app/components/SettingsDialog.brs) (124), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (139), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82)
 - **Built into:** nothing in CMake. It is a Roku SceneGraph app: a zip of `manifest`, `source/`, `components/` and `images/`, installed in developer mode by `deploy.sh` (§7)
-- **Status tags:** every `.brs` file `experimental`: `MainScene.brs` 0.3.0, `display.brs` 0.2.0, the rest 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
-- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (9 tests: the manifest, image sizes, components and the scripts they load, and git hygiene); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (12: eleven helpers against the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run; four more are pending until TD-613/TD-614 port them), `RokuBrsTests_settings` (5), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (11), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (11); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (9) tests the runner. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
+- **Status tags:** every `.brs` file `experimental`: `MainScene.brs` 0.4.0, `display.brs` and `polling.brs` 0.2.0, the rest 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
+- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (9 tests: the manifest, image sizes, components and the scripts they load, and git hygiene); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (12: eleven helpers against the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run; four more are pending until TD-613/TD-614 port them), `RokuBrsTests_settings` (5), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (10), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (11), `RokuBrsTests_picker` (5), `RokuBrsTests_settings_form` (6); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (9) tests the runner. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
 - **User guide:** [roku-metrics-app/README.md](../../../../roku-metrics-app/README.md)
 - **Plan:** [roku_metrics_app_plan.md](../../../proposals/roku_metrics_app_plan.md) (TD-608 to TD-615)
 - **Server side:** [TrainingMetricsAPI](TrainingMetricsAPI.md); the Tizen app this ports is traced in [TizenMetricsApp.md](TizenMetricsApp.md)
-- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map)
+- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map; TD-612: the session picker and Settings)
 
 > Code-traced reference. **Checked on a Roku** (December 22, 2026, TD-608): the owner ran `deploy.sh` against the 55R6A5R
-> (Roku OS 16.0.4); it installed, launched over ECP, and showed the title and clock correctly. TD-610's poll loop and TD-611's
-> screen ran in the `brs-cli` simulator against a throwaway `metrics_api_server`, with screenshots (§6); neither has run on the TV yet.
+> (Roku OS 16.0.4); it installed, launched over ECP, and showed the title and clock correctly. TD-610's poll loop, TD-611's
+> screen and TD-612's picker and Settings ran in the `brs-cli` simulator against a throwaway `metrics_api_server`, with
+> screenshots (§6); none of them has run on the TV yet.
 
 ---
 
@@ -25,10 +26,11 @@ What it does today:
 - **TD-610:** polls one session's metrics the way the Tizen app does, with the connection status and the poll footer.
 - **TD-611:** the Tizen dashboard's header and three columns of cards, in both layouts (chatbot and LeJEPA), fitted to
   1920×1080 with no scrolling. Focus moves between cards with the arrows, and the remote's other keys follow plan §5.
-- **Until the session picker (TD-612):** it watches the stored session, or the first session that is training. Options,
-  Rewind and OK on Session Totals or Sample Quality show a notice that their overlay isn't built yet.
+- **TD-612:** the session picker (at startup with no stored session, on Rewind, on OK on Session Totals, and when the
+  watched session is lost) and Settings (on `*`), as the Tizen app has them. OK on Sample Quality shows a notice until
+  TD-614.
 
-Settings and the picker (TD-612), the chart and gauges (TD-613) and the sample-quality views (TD-614) are still to come. All of the rules live
+The chart and gauges (TD-613) and the sample-quality views (TD-614) are still to come. All of the rules live
 in `source/logic/` as pure BrightScript (no SceneGraph calls), so the off-device tests run them; the components only wire
 them to nodes, timers and the network.
 
@@ -165,9 +167,7 @@ The poller: the Tizen polling rules (TizenMetricsApp.md §3; TD-598, TD-599) on 
 
 **Helpers:**
 - `sampleQualityDue()` (shared fixture);
-- `nowMs()`, the wall clock in ms;
-- `firstTrainingSession(list)`, the interim choice until TD-612: the first session whose `is_training` is true, else the
-  first, else `""`.
+- `nowMs()`, the wall clock in ms.
 
 **Tested** in `polling_test.brs`.
 
@@ -240,12 +240,62 @@ The screen's decisions, as data (TD-611):
 - `keepFocus()`;
 - the whole key map.
 
+### `picker.brs`
+
+The session picker's rules (TD-612), as the Tizen app's `renderSessionList()` and `fetchAndRenderSessions()` have them:
+
+- **`sessionRows(list, activeKey)`:** one row per session in `GET /api/sessions`. Training sessions come first, with the
+  server's order kept within each group. Each row is `{key, watching, worldModel, training, status, epoch, lossLabel, loss,
+  val}`:
+  - `WORLD MODEL` comes from a `lejepa-` key;
+  - the status is `TRAINING` or `IDLE`;
+  - the epoch is `current / total`, or the dash when `total_epochs` is 0;
+  - the loss label is `Pred` for a world model, else `Loss`;
+  - the loss and validation loss have four decimals when positive, else the dash.
+- **`newPickerState(base)`** and **`pickerRefresh(p, result, activeKey)`:** a refresh returns `{rows, message, subtitle,
+  status, label}`.
+  - A success replaces the rows. With none, the message is `No sessions available. Waiting for a trainer to connect…`.
+  - A failure keeps the last rows, with the dot `disconnected` and `Offline`. Only with no rows does it show `Cannot reach
+    <base>. Press * to change the server address.`
+- **`pickerFocusRow(rows, key)`:** the row to focus: the given session's, else the first.
+- **A deliberate difference from Tizen:** a refresh keeps focus on the session that had it. Tizen moves focus back to the
+  first row on every 5-second refresh.
+
+**Tested** with the recorded session list (`picker_test.brs`).
+
+### `settings_form.brs`
+
+The Settings dialog's rules (TD-612), as the Tizen app's `openSettings()`, `saveSettings()`, `closeSettings()` and
+`updateUrlPreview()` have them (TD-598, TD-601):
+
+- **`settingsForm(s)`:** a copy to edit, `{host, port, poll, chart, row}`. It opens on the interval chosen (0 for Auto), not
+  the one the poller has adapted to.
+- **The choices:** `intervalChoices()` (Auto, 1 s, 2 s, 5 s, 10 s) and `chartChoices()` (By Epoch, By Sample).
+- **`urlPreview(f)`:** `http://host:port`, with `…` for a blank host and 8081 for a blank port.
+- **`settingsFormRows()`:** `host`, `port`, `interval`, `chart`, `save`, `cancel`.
+- **`settingsFormKey(f, key)`** handles one key:
+  - up and down move between rows;
+  - left, right and OK step the interval or chart choice, round the end;
+  - OK returns `editHost`/`editPort` on those rows, `save` on Save and `cancel` on Cancel;
+  - Back is `cancel`, and anything else `none`.
+- **`setFormText(f, action, text)`:** stores what was typed.
+- **`applySettingsForm(s, f, p)`** saves:
+  - host and port are trimmed, and a blank one falls back to its default;
+  - the poller follows the interval chosen: a fixed one is used as is, switching to Auto starts from 2 s, and staying on
+    Auto keeps the interval it has adapted to;
+  - the session key is kept.
+- **`afterSettings(action, openedFrom, hasSession)`** says what comes next:
+  - with no session, both Save and Cancel go to the picker (TD-601);
+  - otherwise Save is `poll`, and Cancel returns to where Settings was opened from (`dashboard` or `picker`).
+
+**Tested** in `settings_form_test.brs`.
+
 ---
 
 ## 4. The scene (`components/MainScene.xml`, `MainScene.brs`) and the cards (`MetricCard.*`)
 
-`MainScene` extends `Scene` and loads `MainScene.brs` and `clock`, `format`, `settings`, `display`, `polling` and
-`dashboard` from `source/logic/`.
+`MainScene` extends `Scene` and loads `MainScene.brs` and `clock`, `format`, `settings`, `display`, `polling`,
+`dashboard`, `picker` and `settings_form` from `source/logic/`.
 
 **Children:**
 - the background;
@@ -253,7 +303,8 @@ The screen's decisions, as data (TD-611):
   and label (1180–1610, 48–58), and the clock right-aligned at (1556, 44);
 - a `cards` group holding one `MetricCard` per card;
 - the footer: a notice line on the left and the poll label on the right, at y 1046;
-- three `Timer`s: the clock (1 s), the next poll (one-shot) and the notice (4 s).
+- the two overlays, `SessionPicker` and `SettingsDialog`, hidden until opened;
+- four `Timer`s: the clock (1 s), the next poll (one-shot), the notice (4 s) and the picker's refresh (5 s, repeating).
 
 Every label gets a named system font (`font:MediumSystemFont` or `font:MediumBoldSystemFont`) and then its own size
 (`setFont()`). A `Font` node with a file URI (`font:SystemFontFile`) drew no text in the simulator.
@@ -263,24 +314,51 @@ Every label gets a named system font (`font:MediumSystemFont` or `font:MediumBol
 - `applyLayout(false)`;
 - shows empty contents (`cardsDisplay(invalid, …)`, dashes);
 - takes the remote's focus (`setFocus(true)`);
-- loads the settings, makes a poller, and either starts polling the stored session or calls `chooseSession()`.
+- loads the settings, makes a poller, and either starts polling the stored session or, with none, opens the picker.
 
 **`applyLayout(isLejepa)`** works only on a change: it moves and sizes every card from `cardLayout()`, hides the other
 layout's cards, rebuilds the focus map and moves focus with `keepFocus()`. **`showCards(d)`** sets each visible card's
 `content` from `cardContent()` and the badge.
 
 **The poll loop** (TD-610):
-- `chooseSession()` (interim, until TD-612), `startPolling()`, `poll()`, `runTask()` and `onPollResult()`.
+- `startPolling()`, `poll()`, `runTask()` and `onPollResult()`.
 - After a successful poll: `applyLayout(result.isLejepa)`, then `showCards(cardsDisplay(…))`.
-- A lost session clears the stored key and goes back to `chooseSession()`.
+- A lost session opens the picker. As on Tizen, the stored key stays.
+
+**The picker** (TD-612) is `m.overlay = "picker"`:
+- **`openPicker()`:**
+  - stops polling and makes a fresh `newPickerState()`;
+  - shows `Fetching sessions from …` and `Loading…`, and sets the dot to `Connecting…`;
+  - focuses the list, or the picker itself when the list is empty;
+  - fetches at once, then every 5 s.
+- **`refreshPicker()`:**
+  - runs a `kind: "sessions"` `MetricsTask`, one at a time;
+  - its result goes through `pickerRefresh()`, dropped if the picker has closed or reopened since (the picker's own
+    generation).
+  - The focused row is kept through `currentKey` and `focusKey`.
+- **OK on a row** sets the picker's `selected`. MainScene stores the key, closes the picker and starts polling.
+- **Back** (only with a session chosen) closes it, and polling restarts.
+
+**Settings** (TD-612) is `m.overlay = "settings"`:
+- **`openSettings()`:**
+  - remembers where it was opened from (the dashboard or the picker), closing the picker if open;
+  - gives the dialog `settingsForm(m.settings)` and focuses it.
+- **`onSettingsAction()`:**
+  - on Save, applies `applySettingsForm()` and stores the result;
+  - closes the dialog and follows `afterSettings()`: start polling, open the picker, or just return to the dashboard,
+    which kept polling meanwhile.
 - `notice()` writes the footer's left line for 4 s.
 
-**Keys** (`onKeyEvent()`, on a press) go through `keyAction()` with no overlay:
+**Keys** (`onKeyEvent()`, on a press) go through `keyAction()` with the open overlay. Keys an overlay's list takes (the
+arrows, OK) never get here; Settings takes every key itself.
 - `move` follows the focus map;
 - `activate` becomes `activateAction()` of the focused card;
-- `refresh` polls at once if a session is chosen (an in-flight poll makes it a no-op, as on Tizen);
+- `close` closes the picker and restarts polling;
+- `refresh` refreshes the picker's list when it is open, else polls at once if a session is chosen (an in-flight poll
+  makes it a no-op, as on Tizen);
 - `toggleChart` flips `epochs`/`samples`, saves it and says so. The next poll follows the mode; the chart itself is TD-613;
-- `openSettings`, `openPicker` and `openPairs` show a notice that the overlay isn't built yet (TD-612, TD-614);
+- `openSettings` and `openPicker` open them;
+- `openPairs` shows a notice until TD-614;
 - `exit` and `none` return `false`, so Back on the dashboard leaves the app.
 
 ### `MetricCard`
@@ -298,6 +376,42 @@ A `Group` with `content` (`cardContent()`'s result), `w`, `h` and `focused` fiel
   - below the value (or below the title, with no value), 26 px apart, or 29 px with more than four;
   - in the right half beside a normal value when every label is at most 16 characters (Perplexity's).
 
+### `SessionPicker` and `SessionRow`
+
+**`SessionPicker`** is a full-screen dim over a 1200×840 panel. It holds the title `SELECT SESSION`, the subtitle, a
+message line, a `MarkupList` of `SessionRow`s (1120×96 each, 12 px apart, six on screen) and a hint line for the keys.
+
+Its fields:
+- `rows`: `sessionRows()`'s result. Each becomes a `ContentNode` whose `rowData` field holds it.
+- `message` and `subtitle`.
+- `focusKey`: the session to focus after the rows change, through `pickerFocusRow()`.
+- `currentKey`: the focused session, updated as focus moves.
+- `selected`: set on OK.
+
+The list draws no focus of its own (`drawFocusFeedback="false"`). Keys it doesn't take go on to MainScene.
+
+**`SessionRow`** draws a row:
+- the key, in blue when watched;
+- the badges joined right-aligned, green while training;
+- `Epoch …  Loss/Pred …  Val …` below;
+- a blue border and a lighter background when focused (`focusPercent` > 0.5).
+
+### `SettingsDialog`
+
+A full-screen dim over a 900×700 panel: `SETTINGS`, then the six rows from `settingsFormRows()`.
+- **The rows:**
+  - Server and Port with their values;
+  - the address preview between Port and the poll interval;
+  - the interval and chart choices, with the chosen one in brackets;
+  - Save and Cancel.
+- The focused row has a blue border. A hint line at the bottom gives the keys.
+- **Keys:** `onKeyEvent()` takes every key. It runs `settingsFormKey()` on a copy of `form`, stores the copy back, and acts
+  on the result:
+  - `editHost`/`editPort` open Roku's `StandardKeyboardDialog` (Roku OS 10+; the owner's TV runs 16.0.4) through the
+    scene's `dialog` field, holding the current text. OK stores what was typed with `setFormText()`, then the keyboard
+    closes and focus returns to the dialog.
+  - `save` and `cancel` set `action`.
+
 ---
 
 ## 5. HTTP (`components/MetricsTask.xml`, `MetricsTask.brs`)
@@ -307,7 +421,7 @@ fields are `assocarray`, and it loads `MetricsTask.brs` and `clock`, `format`, `
 `poll_run`. `clock` is there because `format.brs`'s `fmtTime()` needs `pad2()`; `bsc` caught it missing.
 
 **`runTask()`** handles two kinds of request:
-- `kind: "sessions"`: reads `GET /api/sessions` and returns `{kind, generation, ok, httpStatus, data}`;
+- `kind: "sessions"`: reads `GET /api/sessions` for the picker and returns `{kind, generation, ok, httpStatus, data}`;
 - anything else: returns `runPoll(request, httpGet)`.
 
 **`httpGet(url)`:**
@@ -320,7 +434,7 @@ MainScene makes a new Task for each request.
 
 ---
 
-## 6. Checked in the simulator (TD-610, TD-611)
+## 6. Checked in the simulator (TD-610 to TD-612)
 
 On December 22, 2026, a copy of the app ran in `brs-cli`. Its default address pointed at a throwaway
 `metrics_api_server`; your real server wasn't used.
@@ -342,6 +456,16 @@ ECP server:
 - **A LeJEPA session:** SIGReg Loss and Projection Variance in the chatbot cards' places, PREDICTOR LOSS uncoloured,
   Generation and Sample Quality gone.
   - The variance card's long stat label first overlapped its value, which is why long labels go below.
+
+**TD-612**, against a server with two training sessions, an ended one and the default:
+- **At startup** (no stored session), the picker opened: `lejepa-wm` (WORLD MODEL, TRAINING) and `chat-a` (TRAINING)
+  first, then `old-run` and `0-default` (IDLE), with dashes for what isn't reported.
+- **Down and OK** watched `chat-a`, and the dashboard filled in.
+- **In Settings,** `*` opened it, and Down, Down, Right, Right stepped the interval from Auto to 2 s.
+- **Back** cancelled, then **Rewind** reopened the picker focused on `chat-a`, marked WATCHING.
+- **OK on Server** opened the `StandardKeyboardDialog` holding `127.0.0.1`.
+
+Save, a lost session and typing on the keyboard weren't driven; their rules are tested.
 
 The simulator's ECP doesn't serve `query/sgnodes`, so the screenshots are the only check of what the screen shows.
 
@@ -394,9 +518,10 @@ environment already has one. `deploy.sh` sources it.
 
 | Gap | Where | Tracked |
 |---|---|---|
-| The poll loop and the cards haven't run on the Roku; fonts and spacing were checked in the simulator's screenshots only | `MainScene.brs`, `MetricCard.brs` | TD-615 |
+| The poll loop, the cards, the picker and Settings haven't run on the Roku; fonts and spacing were checked in the simulator's screenshots only | `components/` | TD-615 |
 | The installer's failure phrases are unconfirmed on the TV | `deploy.sh` | TD-615 |
-| Settings, the picker, the chart, the gauges and the sample-quality views; until TD-612 the session is chosen automatically, and Options, Rewind and OK on Session Totals or Sample Quality only show a notice | — | TD-612 to TD-614 |
+| The chart, the gauges and the sample-quality views; OK on Sample Quality only shows a notice | — | TD-613, TD-614 |
+| The port is typed on the full keyboard; nothing checks that it is a number (Tizen doesn't either) | `SettingsDialog.brs` | — |
 | `chartSeries`, `clipText`, `latestSampleQuality`, `sampleQualityDisplay` aren't ported yet (pending in the shared fixtures) | `source/logic/` | TD-613, TD-614 |
 | `toFixed()` falls back to `toStr()` for values past 2^31 when scaled (e.g. the server's 3.4e38 "no best validation loss") | `format.brs` | — (Tizen shows that sentinel's 39 digits) |
 | `deploy.sh` doesn't check that `zip` and `unzip` are installed; `set -e` stops it with the shell's own error if they aren't | `deploy.sh` | — (cosmetic) |
@@ -436,3 +561,11 @@ environment already has one. `deploy.sh` sources it.
   - `bsc` caught `MetricCard` missing `clock.brs`, the same mistake TD-610 made in the Task.
   - The simulator's screenshots found what the tests couldn't: text missing with a file-URI `Font`, overlapping sub lines,
     clipped rows and a long label over its value. All are fixed.
+- **2026-12-22 — TD-612:** the session picker (`picker.brs`, `SessionPicker`, `SessionRow`) and Settings
+  (`settings_form.brs`, `SettingsDialog` with `StandardKeyboardDialog`).
+  - MainScene opens them from their keys, at startup with no session and on a lost session.
+  - The interim `chooseSession()` and `firstTrainingSession()` are gone.
+  - Tests first: `picker_test.brs` and `settings_form_test.brs` failed before their files existed, and passed on the first
+    run after.
+  - `bsc` caught a local variable named `poll` in `applySettingsForm()` shadowing MainScene's `poll()` function.
+  - The simulator showed the picker, choosing a session, Settings, Rewind back to the picker and the keyboard.

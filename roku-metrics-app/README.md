@@ -7,10 +7,10 @@ code is traced in [RokuMetricsApp.md](../docs/development/reference/source/RokuM
 
 **Status (December 22, 2026):** it installs on the Roku (TD-608, checked on the owner's 55R6A5R), polls a
 `metrics_api_server` session the way the Tizen app does (TD-610), and shows the Tizen dashboard's header and three
-columns of cards in both layouts, chatbot and world model, with focus and the key map below (TD-611). Until the session
-picker (TD-612) it watches the stored session, else the first one training, on the default server `192.168.1.16:8081`.
-Settings and the picker (TD-612), the chart and gauges (TD-613) and the sample-quality views (TD-614) are still to
-come. The screen has been checked in the simulator, not yet on the TV.
+columns of cards in both layouts, chatbot and world model, with focus and the key map below (TD-611), and the session
+picker and Settings (TD-612). With no session chosen it opens the picker, listing the sessions on the default server
+`192.168.1.16:8081`; `*` changes the server. The chart and gauges (TD-613) and the sample-quality views (TD-614) are
+still to come. The screens have been checked in the simulator, not yet on the TV.
 
 ## The remote
 
@@ -19,13 +19,15 @@ A Roku remote has no colour keys, so the Tizen app's Blue, Green and Yellow move
 | Key | Does | Tizen key |
 |---|---|---|
 | Arrows | Move between cards | Arrows |
-| `*` (Options) | Settings (TD-612; for now a notice) | Blue |
-| Play/Pause | Refresh now | Green |
-| Rewind | The session picker (TD-612; for now a notice) | Yellow |
+| `*` (Options) | Settings, from the dashboard or the picker | Blue |
+| Play/Pause | Refresh now (the picker's list when it's open) | Green |
+| Rewind | The session picker | Yellow |
 | Fast-forward | Switch the chart between epochs and samples (saved) | Settings only |
-| OK on Session Totals | The session picker (TD-612) | OK |
+| In the picker: arrows, OK | Move between sessions; watch the one focused | Arrows, OK |
+| In Settings: arrows, OK | Up/Down between rows; Left/Right or OK change a choice; OK on Server or Port opens the keyboard | Arrows, OK |
+| OK on Session Totals | The session picker | OK |
 | OK on Sample Quality | The lowest-scoring pairs (TD-614) | OK |
-| Back | Close an overlay; on the dashboard, leave the app | Back / Exit |
+| Back | Close an overlay (the picker only once a session is chosen); on the dashboard, leave the app | Back / Exit |
 
 ## Files
 
@@ -33,8 +35,8 @@ A Roku remote has no colour keys, so the Tizen app's Blue, Green and Yellow move
 |---|---|
 | `manifest` | Roku's app manifest: title, version, icons, splash, `ui_resolutions=fhd` |
 | `source/main.brs` | Entry point: creates the screen and `MainScene` |
-| `source/logic/` | Pure BrightScript (no SceneGraph), run by the off-device tests: the clock, number formatting, settings, display rules, the poller, one poll's requests, and the dashboard's cards, layout, focus and key map |
-| `components/` | SceneGraph components: `MainScene` (the screen, the poll loop and the remote), `MetricCard` (one card) and `MetricsTask` (the HTTP requests) |
+| `source/logic/` | Pure BrightScript (no SceneGraph), run by the off-device tests: the clock, number formatting, settings, display rules, the poller, one poll's requests, the dashboard's cards, layout, focus and key map, and the picker's and Settings' rules |
+| `components/` | SceneGraph components: `MainScene` (the screen, the poll loop and the remote), `MetricCard` (one card), `SessionPicker` and `SessionRow` (the picker), `SettingsDialog`, and `MetricsTask` (the HTTP requests) |
 | `images/` | Channel icons (540×405, 290×218) and splash (1920×1080), drawn by `tools/make_images.py` |
 | `deploy.sh` | Packages the app and installs it on the Roku (below) |
 | `roku_target.sh` | The Roku's address, `192.168.1.35` by default |
@@ -92,6 +94,7 @@ The BrightScript console: `telnet 192.168.1.35 8085` while the app runs (compile
 - Off the TV (TD-609): `npm ci` in `tests/roku/` once, then ctest runs `RokuBrsTests_shared_fixtures` (`source/logic/`
   against the fixtures shared with the Tizen app), `RokuBrsTests_settings`, `RokuBrsTests_display`,
   `RokuBrsTests_polling`, `RokuBrsTests_poll_run` (TD-610's rules, the last with recorded server responses) and
-  `RokuBrsTests_dashboard` (TD-611's cards, layout, focus and key map),
+  `RokuBrsTests_dashboard` (TD-611's cards, layout, focus and key map), `RokuBrsTests_picker` and
+  `RokuBrsTests_settings_form` (TD-612's picker and Settings rules),
   `RokuTests_bsc` (BrighterScript's compiler over the whole app) and `RokuTests_runner`. Without the packages they're
   skipped.

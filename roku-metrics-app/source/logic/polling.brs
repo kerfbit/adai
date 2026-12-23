@@ -1,5 +1,5 @@
 ' @adai-status: experimental
-' @adai-version: 0.1.0
+' @adai-version: 0.2.0
 ' @adai-reviewed: 2026-12-22
 '
 ' The poller (TD-610): the Tizen dashboard's polling rules (TizenMetricsApp.md §3; TD-598, TD-599) on a plain
@@ -95,18 +95,3 @@ end sub
 sub forgetSession(p as object)
     p.sqLast = invalid
 end sub
-
-' Until the session picker (TD-612): the first session that is training, else the first, from GET /api/sessions;
-' "" with none.
-function firstTrainingSession(list as dynamic) as string
-    if type(list) <> "roAssociativeArray" then return ""
-    sessions = list.sessions
-    if type(sessions) <> "roArray" or sessions.count() = 0 then return ""
-    for each s in sessions
-        if type(s) = "roAssociativeArray"
-            if (type(s.is_training) = "Boolean" or type(s.is_training) = "roBoolean") and s.is_training then return s.key
-        end if
-    end for
-    if type(sessions[0]) = "roAssociativeArray" and sessions[0].key <> invalid then return sessions[0].key
-    return ""
-end function

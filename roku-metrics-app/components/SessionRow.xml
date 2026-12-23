@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  One session in the picker's MarkupList (TD-612): the key, its badges (WATCHING, WORLD MODEL, TRAINING/IDLE) and the
+  epoch, loss and validation loss. The row data is sessionRow()'s (source/logic/picker.brs), in the content node's
+  rowData field.
+-->
+<component name="SessionRow" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="show" />
+        <field id="focusPercent" type="float" onChange="showFocus" />
+        <field id="width" type="float" />
+        <field id="height" type="float" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/SessionRow.brs" />
+    <children>
+        <Rectangle id="border" width="1120" height="96" color="0x30363DFF" />
+        <Rectangle id="bg" translation="[2,2]" width="1116" height="92" color="0x0D1117FF" />
+        <Label id="key" translation="[24,12]" width="620" color="0xE6EDF3FF" />
+        <Label id="badges" translation="[620,16]" width="476" horizAlign="right" color="0x8B949EFF" />
+        <Label id="stats" translation="[24,54]" width="1072" color="0x8B949EFF" />
+    </children>
+</component>

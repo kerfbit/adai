@@ -14,7 +14,6 @@ function testSuite() as object
         { name: "a 404 is a lost session", run: testLost },
         { name: "an answer for an older generation is dropped", run: testStale },
         { name: "the sample-quality fetch time is kept, even from a failed poll", run: testSqLast },
-        { name: "until the picker (TD-612): the first training session, else the first", run: testInterimSession },
     ]
 end function
 
@@ -145,15 +144,4 @@ sub testSqLast(t as object)
     assertEqual(t, req.sqLast, { epoch: 2, time: 5000 }, "passed to the next request")
     forgetSession(p)
     assertEqual(t, p.sqLast, invalid, "a new session starts empty")
-end sub
-
-sub testInterimSession(t as object)
-    assertEqual(t, firstTrainingSession(fixtureResponse("sessions/list")), "lejepa-fixture-b", "the recorded list: a training session")
-    idle = { sessions: [ { key: "a", is_training: false }, { key: "b", is_training: false } ] }
-    assertEqual(t, firstTrainingSession(idle), "a", "none training: the first")
-    mixed = { sessions: [ { key: "a", is_training: false }, { key: "b", is_training: true } ] }
-    assertEqual(t, firstTrainingSession(mixed), "b", "the training one")
-    assertEqual(t, firstTrainingSession({ sessions: [ { key: "x" }, { key: "y", is_training: true } ] }), "y", "a session without is_training is skipped")
-    assertEqual(t, firstTrainingSession({ sessions: [] }), "", "none")
-    assertEqual(t, firstTrainingSession(invalid), "", "no answer")
 end sub

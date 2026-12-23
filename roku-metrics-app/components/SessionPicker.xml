@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  The session picker overlay (TD-612). MainScene fetches the list (every 5 s while open) and sets rows, message and
+  subtitle from pickerRefresh() (source/logic/picker.brs); OK on a row sets `selected` to its key. Keys the list
+  doesn't take (Back, Options, Play) go on to MainScene.
+-->
+<component name="SessionPicker" extends="Group">
+    <interface>
+        <field id="rows" type="array" onChange="showRows" />
+        <field id="message" type="string" onChange="showMessage" />
+        <field id="subtitle" type="string" onChange="showSubtitle" />
+        <field id="focusKey" type="string" />
+        <field id="currentKey" type="string" />
+        <field id="selected" type="string" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/SessionPicker.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/format.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/clock.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/display.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/picker.brs" />
+    <children>
+        <Rectangle id="dim" width="1920" height="1080" color="0x000000C8" />
+        <Rectangle id="panelBorder" translation="[358,118]" width="1204" height="844" color="0x30363DFF" />
+        <Rectangle id="panel" translation="[360,120]" width="1200" height="840" color="0x161B22FF" />
+        <Label id="title" translation="[400,150]" text="SELECT SESSION" color="0xE6EDF3FF" />
+        <Label id="subtitle" translation="[400,204]" width="1120" color="0x8B949EFF" />
+        <Label id="message" translation="[400,300]" width="1120" wrap="true" color="0x8B949EFF" />
+        <MarkupList id="list" translation="[400,260]" itemComponentName="SessionRow" itemSize="[1120,96]"
+                    itemSpacing="[0,12]" numRows="6" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" />
+        <Label id="hint" translation="[400,900]" width="1120" color="0x484F58FF"
+               text="OK  watch      *  settings      Play  refresh      Back  close" />
+    </children>
+</component>

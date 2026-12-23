@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (528 on December 22, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (529 on December 22, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,56 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-612: Roku Session Picker and Settings
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 22, 2026 | Roku / Metrics dashboard | Code (LOW, created December 22, 2026) |
+
+Description:
+The two overlays the Roku dashboard needs before it can show anything: the session picker (`GET /api/sessions`) and Settings (host, port,
+poll interval, chart mode), as `openPicker()`, `renderSessionList()` and the Settings overlay behave on Tizen (TizenMetricsApp.md §2).
+
+Action Items:
+
+- [x] `components/SessionPicker`: training sessions first, `WATCHING`, `WORLD MODEL`, `TRAINING`/`IDLE`, epoch, loss (`Pred` for LeJEPA),
+      validation loss (`—` when 0); refetched every 5 s while open; a failed refresh keeps the last list; selecting stores the key and starts
+      polling. The sort and the row text in `logic/` with tests.
+- [x] `components/SettingsDialog`: host and port through `StandardKeyboardDialog` (the owner's TV runs Roku OS 16.0.4; `KeyboardDialog`
+      only if supporting firmware before Roku OS 10 costs little), the
+      URL preview, the interval (Auto, 1, 2, 5, 10 s) and chart-mode choices, opening on the interval chosen rather than the one in use;
+      Save stores and reconnects (or opens the picker with no session), Cancel and Back return to the picker when no session is selected.
+- [x] Startup: with a stored session key start polling, else open the picker.
+- [x] Open the overlays from their keys: Options opens Settings, Rewind and OK on Session Totals open the picker. Today MainScene's
+      `onKeyEvent()` shows a notice for `openSettings`/`openPicker` (TD-611); pass the open overlay to `keyAction()`, which already
+      gives each overlay's keys (tested), and let the overlay's list handle `none`.
+- [x] A lost session (404) opens the picker: today MainScene's `onPollResult()` clears the key and calls the interim `chooseSession()`
+      (TD-610); replace that, and `firstTrainingSession()`, with the picker.
+- [x] Update RokuMetricsApp.md.
+
+Resolution (December 22, 2026):
+- The rules are `source/logic/picker.brs` (rows, sort, refresh, focus row) and `settings_form.brs` (the form, its keys,
+  Save's defaults and poller rule, where Save and Cancel go). Tests first: `picker_test.brs` (5) and `settings_form_test.brs`
+  (6) failed before the files existed.
+- The components are `SessionPicker` (a `MarkupList` of `SessionRow`s) and `SettingsDialog`, which types the host and port in
+  `StandardKeyboardDialog`. MainScene opens them from their keys, at startup with no session and on a lost session. The
+  interim `chooseSession()` and `firstTrainingSession()` are gone.
+- One deliberate difference from Tizen: a picker refresh keeps focus on the same session (Tizen moves it back to the first
+  row every 5 s).
+- `bsc` caught a local `poll` shadowing MainScene's `poll()`.
+- The simulator showed the picker at startup, choosing a session, Settings stepping the interval, Rewind back to the picker,
+  and the keyboard.
+- Not yet on the TV.
+
+Location in code: `roku-metrics-app/components/{SessionPicker,SettingsDialog}.*`, `components/MainScene.brs`.
+
+Files to Modify:
+
+- `roku-metrics-app/components/{SessionPicker,SettingsDialog}.{xml,brs}` (new), `components/MainScene.brs`, `source/logic/`
+- `tests/roku/`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-598, TD-601 (archived), TD-611.
 
 ### TD-611: Roku Dashboard Screen, Both Layouts and the Remote
 

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  The Settings overlay (TD-612): server, port (typed in Roku's StandardKeyboardDialog), the URL they make, the poll
+  interval and the chart mode, then Save and Cancel. `form` is settingsForm()'s copy of the settings; the keys go
+  through settingsFormKey() (source/logic/settings_form.brs); Save or Cancel sets `action`, and MainScene reads the
+  edited `form`.
+-->
+<component name="SettingsDialog" extends="Group">
+    <interface>
+        <field id="form" type="assocarray" onChange="render" />
+        <field id="action" type="string" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/SettingsDialog.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/settings.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/settings_form.brs" />
+    <children>
+        <Rectangle id="dim" width="1920" height="1080" color="0x000000C8" />
+        <Rectangle translation="[508,168]" width="904" height="704" color="0x30363DFF" />
+        <Rectangle translation="[510,170]" width="900" height="700" color="0x161B22FF" />
+        <Label id="title" translation="[550,196]" text="SETTINGS" color="0xE6EDF3FF" />
+        <Group id="rows" translation="[550,270]" />
+        <Label id="preview" translation="[550,428]" width="820" color="0x8B949EFF" />
+        <Label id="hint" translation="[550,826]" width="820" color="0x484F58FF"
+               text="Up/Down  move      Left/Right or OK  change      Back  cancel" />
+    </children>
+</component>
