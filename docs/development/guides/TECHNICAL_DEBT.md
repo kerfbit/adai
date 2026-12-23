@@ -33,8 +33,8 @@ that are still open; the earlier ones are in the archive's
 **December 22, 2026:** Filed [TD-608](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) to [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (2 MEDIUM, 6 LOW) from the
 [Roku plan](../../proposals/roku_metrics_app_plan.md), at the owner's request: the Tizen training dashboard ported to a Roku TV in a new
 `roku-metrics-app/` folder. A Roku has no browser, so it is a BrightScript and SceneGraph rewrite with the same routes, layouts and views,
-a new key map (no colour keys) and test fixtures shared with the Tizen tests. TD-609 waits on an owner decision (two pinned npm dev
-packages for the tests), TD-615 on a Roku.
+a new key map (no colour keys) and test fixtures shared with the Tizen tests. TD-615 waits on a Roku. The same day the owner allowed two
+pinned npm dev packages (`brs-engine`, `brighterscript`) for the Roku tests only, TD-609's decision.
 
 **December 21, 2026:** Closed [TD-606](../archive/TECHNICAL_DEBT_RESOLVED.md#td-606-stale-tizen-signing-output-is-tracked-at-the-top-of-the-app-folder)
 (LOW): the stale Tizen signing output is removed from the repository and ignored.
@@ -415,7 +415,7 @@ as TD-426 and TD-467 were:
 
 The Roku dashboard ([plan](../../proposals/roku_metrics_app_plan.md), filed December 22, 2026), in this order:
 - [TD-608](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (MEDIUM): the `roku-metrics-app/` folder, an app that installs, `deploy.sh` and the password rules (the owner's Roku for the first install).
-- [TD-609](#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) (MEDIUM): the off-device tests and the fixtures shared with the Tizen tests (owner decision first: two pinned npm dev packages).
+- [TD-609](#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) (MEDIUM): the off-device tests and the fixtures shared with the Tizen tests (two pinned npm dev packages, allowed for these tests only).
 - [TD-610](#td-610-roku-app-settings-polling-and-display-logic) (LOW): settings, polling and the display rules, then [TD-611](#td-611-roku-dashboard-screen-both-layouts-and-the-remote) (LOW): the main screen, both layouts and the key map.
 - [TD-612](#td-612-roku-session-picker-and-settings) (LOW, picker and Settings), [TD-613](#td-613-roku-loss-chart-and-gauges) (LOW, chart and gauges) and [TD-614](#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) (LOW, sample quality), in any order once TD-611 is in.
 - [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (LOW): the check on a Roku and the install guide, last.
@@ -4968,7 +4968,7 @@ Action Items:
 - [ ] `roku-metrics-app/manifest` (title, version, `ui_resolutions=fhd`, `mm_icon_focus_fhd`, `splash_screen_fhd`), `source/main.brs`
       and an empty `components/MainScene.xml`/`.brs` that shows the title and the clock; `images/` with the FHD icon (540×405) and splash
       (1920×1080).
-- [ ] `roku_target.sh` (`ROKU_IP`, overridable from the environment, as `tv_target.sh`) and `deploy.sh`: zip into `ADAI_ROKU_STAGE_DIR`,
+- [ ] `roku_target.sh` (`ROKU_IP`, default `192.168.1.35`, the owner's TV; overridable from the environment, as `tv_target.sh`) and `deploy.sh`: zip into `ADAI_ROKU_STAGE_DIR`,
       upload to `http://$ROKU_IP/plugin_install` with digest auth as `rokudev`, check the reply, launch over ECP
       (`POST :8060/launch/dev`) unless `--no-launch` (plan §8).
 - [ ] The developer password from `ROKU_DEV_PASSWORD` or the ignored `roku-metrics-app/.roku_dev_password` (mode 600), never printed and
@@ -4979,7 +4979,10 @@ Action Items:
 - [ ] `roku-metrics-app/README.md` (what it is, developer mode, `deploy.sh`, one sideloaded app at a time).
 - [ ] Conventions (plan §9): `docs/development/reference/source/RokuMetricsApp.md`; `CLAUDE.md`'s reference-doc rule and file status
       scope gain `roku-metrics-app/`; `scripts/check_file_status.py` learns the `.brs` globs and the `'` comment marker (with a test case).
-- [ ] Install it once on the owner's Roku (owner decision 2: the device, its address, developer mode and its password).
+- [ ] Install it once on the owner's Roku (owner decision 2: the device, its address, developer mode and its password). (The TV is
+      given, December 22, 2026: a Roku Plus Series 55" TV, model 55R6A5R, made October 2023, at `192.168.1.35`. Read from it the
+      same day over ECP: Roku OS 16.0.4, 1080p UI, developer mode on (the installer asks for digest auth), ECP in `limited` mode;
+      check that `launch/dev` works in that mode, and have `deploy.sh` say so if it's refused.)
 
 Location in code: new `roku-metrics-app/`; `.gitignore`; `scripts/check_file_status.py`; `tests/CMakeLists.txt`.
 
@@ -4994,7 +4997,7 @@ Related: TD-609 to TD-615; TD-602 to TD-606 (archived, the Tizen side's secrets 
 
 | Priority | Status | Component | Created | Effort Estimate |
 |----------|--------|-----------|---------|------------------|
-| MEDIUM | Open — planned (owner decision first) | Roku / Testing | December 22, 2026 | 4-8 hours |
+| MEDIUM | Open — planned (owner decision made December 22, 2026) | Roku / Testing | December 22, 2026 | 4-8 hours |
 
 Description:
 The Tizen dashboard's behaviour is pinned by 101 Node tests (`tests/tizen/`). The Roku app needs the same, mostly without a Roku, and the
@@ -5003,9 +5006,10 @@ its own, so this needs an off-device interpreter, which brings npm packages the 
 
 Action Items:
 
-- [ ] Owner decision (plan §10, decision 1): allow `brs-engine` and `brighterscript` (`bsc`), pinned by exact version in
+- [x] Owner decision (plan §10, decision 1): allow `brs-engine` and `brighterscript` (`bsc`), pinned by exact version in
       `tests/roku/package.json` with a lock file, installed by hand into an ignored `node_modules/`, for the Roku tests only
-      (recommended); or test the logic only on the device, with Rooibos.
+      (recommended); or test the logic only on the device, with Rooibos. (December 22, 2026: the owner allowed the two packages for
+      the Roku tests only. The Tizen tests keep using none.)
 - [ ] `tests/roku/`: a runner that loads the real `roku-metrics-app/source/logic/*.brs` and runs BrightScript test files against them;
       one ctest entry per file (`RokuBrsTests_<name>`), registered only when the tools are installed, as `TizenJsTests_*` need `node`.
 - [ ] A ctest entry that runs `bsc` over the whole app (syntax, undefined names, the SceneGraph XML), skipped without the tools.
@@ -5106,7 +5110,8 @@ Action Items:
 - [ ] `components/SessionPicker`: training sessions first, `WATCHING`, `WORLD MODEL`, `TRAINING`/`IDLE`, epoch, loss (`Pred` for LeJEPA),
       validation loss (`—` when 0); refetched every 5 s while open; a failed refresh keeps the last list; selecting stores the key and starts
       polling. The sort and the row text in `logic/` with tests.
-- [ ] `components/SettingsDialog`: host and port through `StandardKeyboardDialog` (`KeyboardDialog` on firmware before Roku OS 10), the
+- [ ] `components/SettingsDialog`: host and port through `StandardKeyboardDialog` (the owner's TV runs Roku OS 16.0.4; `KeyboardDialog`
+      only if supporting firmware before Roku OS 10 costs little), the
       URL preview, the interval (Auto, 1, 2, 5, 10 s) and chart-mode choices, opening on the interval chosen rather than the one in use;
       Save stores and reconnects (or opens the picker with no session), Cancel and Back return to the picker when no session is selected.
 - [ ] Startup: with a stored session key start polling, else open the picker.

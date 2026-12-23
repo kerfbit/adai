@@ -158,7 +158,7 @@ needing a Roku for most of it. Three layers:
 3. **Syntax and component checks.** BrighterScript's compiler (`bsc`, npm `brighterscript`) checks every `.brs` and `.xml`
    file for syntax and undefined names, including the SceneGraph components the interpreter can't run.
 
-**The npm question (owner decision 1).** The Tizen tests deliberately use no npm packages (TD-049: Node's built-in
+**The npm question (owner decision 1; decided December 22, 2026: allowed, as recommended).** The Tizen tests deliberately use no npm packages (TD-049: Node's built-in
 `node:test` only). Layers 1 and 3 need two npm packages. The recommended rule: allow them for this folder only, pinned by
 exact version in `tests/roku/package.json` with its lock file, installed by hand (`npm ci` in `tests/roku/`, into an
 ignored `node_modules/`), and run by ctest only when they are installed, as the Tizen tests run only when `node` is found.
@@ -207,10 +207,17 @@ and its password follow the same rules as the developer password, and that is it
 
 ## 10. Owner decisions
 
-1. **Test tooling (blocks TD-609):** allow two pinned npm dev packages (`brs-engine`, `brighterscript`) for the Roku tests
-   only (recommended), or test the logic on the device only with Rooibos. §7.
+1. **Test tooling (TD-609):** allow two pinned npm dev packages (`brs-engine`, `brighterscript`) for the Roku tests
+   only (recommended), or test the logic on the device only with Rooibos. §7. **Decided December 22, 2026:** allowed, for the
+   Roku tests only; the Tizen tests keep using no packages.
 2. **The Roku (blocks TD-608's install and TD-615):** which Roku TV or stick, its OS version and its address for
-   `roku_target.sh`; developer mode enabled and its password set by the owner, kept only on this machine.
+   `roku_target.sh`; developer mode enabled and its password set by the owner, kept only on this machine. **Given December
+   22, 2026:** a Roku Plus Series 55" TV, model 55R6A5R, made October 2023, at `192.168.1.35`. Read from the TV the same day
+   (`curl http://192.168.1.35:8060/query/device-info`, after a first try found it asleep): model number G851X, **Roku OS
+   16.0.4** (build 853), 1080p UI, on Wi-Fi, **developer mode on** (the installer on port 80 asks for digest auth, as
+   expected). ECP's setting is `limited` (the TV's "Control by mobile apps" option): device-info answers in that mode; whether
+   `launch/dev` and `keypress` do is to be checked with the first install (TD-608), and if not, the owner sets it to
+   enabled.
 3. **Distribution:** sideloading in developer mode only (recommended for one household TV), or a private beta channel,
    which needs a Roku developer account, a signing key and an item of its own.
 4. **The key map in §5**, including Back on the dashboard leaving the app without asking.
@@ -222,7 +229,7 @@ and its password follow the same rules as the developer password, and that is it
 | # | TD | What | Depends on |
 |---|---|---|---|
 | 1 | [TD-608](../development/guides/TECHNICAL_DEBT.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) | Folder, manifest, an empty MainScene, `deploy.sh`, `roku_target.sh`, the password handling and its folder test, README, the reference doc and the conventions (§9) | Decision 2 for the first install |
-| 2 | [TD-609](../development/guides/TECHNICAL_DEBT.md#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) | `tests/roku/`, the shared fixtures, the Tizen tests run against the fixtures, ctest entries | Decision 1 |
+| 2 | [TD-609](../development/guides/TECHNICAL_DEBT.md#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) | `tests/roku/`, the shared fixtures, the Tizen tests run against the fixtures, ctest entries | Decision 1 (made) |
 | 3 | [TD-610](../development/guides/TECHNICAL_DEBT.md#td-610-roku-app-settings-polling-and-display-logic) | `logic/*.brs` (settings, polling, display rules) and `MetricsTask`, tests first | 1, 2 |
 | 4 | [TD-611](../development/guides/TECHNICAL_DEBT.md#td-611-roku-dashboard-screen-both-layouts-and-the-remote) | MainScene's layout, the cards, both layouts, the header, the key map and focus map | 3 |
 | 5 | [TD-612](../development/guides/TECHNICAL_DEBT.md#td-612-roku-session-picker-and-settings) | The session picker and Settings | 3, 4 |
@@ -242,4 +249,7 @@ TD-612, TD-613 and TD-614 touch different components and can be done in any orde
 - **Two apps to keep in step.** Every later change to the dashboard's behaviour has to be made twice. The shared fixtures
   (§7) make a missed side fail a test; a change's TD lists both apps.
 - **Firmware differences.** `StandardKeyboardDialog` needs Roku OS 10 or later; older firmware gets `KeyboardDialog`. The
-  manifest's minimum and the dialog choice wait on decision 2.
+  owner's TV runs Roku OS 16.0.4, so the app uses `StandardKeyboardDialog`; the fallback is kept only if it costs little.
+- **ECP in `limited` mode.** If the TV refuses `launch/dev` or `keypress` from the LAN, `deploy.sh` can't launch the app and
+  TD-615 can't script the walk-through until the owner enables "Control by mobile apps"; `deploy.sh` should say so rather
+  than fail silently.
