@@ -211,8 +211,8 @@ and its password follow the same rules as the developer password, and that is it
 ### Added after the plan: keeping the screen awake
 
 At the owner's request (December 23, 2026), while the app is open it keeps the TV's screensaver from starting. `main.brs`
-reports a key press to the TV every 30 seconds (`roAppManager.UpdateLastKeyPressTime()`, `source/logic/awake.brs`). TD-615
-checks it on the TV.
+reports a key press to the TV every 30 seconds (`roAppManager.UpdateLastKeyPressTime()`, `source/logic/awake.brs`). On the
+owner's TV the screensaver no longer starts; whether the TV's power-saving switch-off is held off too is TD-615's to record.
 
 ## 10. Owner decisions
 

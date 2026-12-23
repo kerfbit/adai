@@ -4992,6 +4992,8 @@ Action Items:
 - [ ] The screensaver keep-awake (added December 23, 2026 at the owner's request, `awake.brs`): set the TV's screensaver wait to
       1 minute, leave the app open on a session for at least 5 minutes, and check the screensaver never starts. Note whether the
       Roku TV's own power-saving switch-off (after hours without a key press) is held off too; if not, say so in the guide.
+      (December 23, 2026: on the owner's TV the screensaver no longer starts while the app is open. The power-off part is being
+      watched overnight.)
 - [ ] `roku-metrics-app/ROKU_INSTALL_GUIDE.md` from what was done (developer mode, the installer, troubleshooting); record the check in
       RokuMetricsApp.md; set the files' status tags from what was checked.
 

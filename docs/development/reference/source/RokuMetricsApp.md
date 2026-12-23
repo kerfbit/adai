@@ -72,12 +72,10 @@ start after its wait, one minute at the shortest.
 **Tested:** `awake_test.brs` with a stand-in app manager, plus `test_roku_app_folder.py`, which checks that `main.brs` waits
 with the timeout and calls it.
 - **In the simulator** (`brs-cli`, December 23, 2026), a copy that printed each call reported it at 1, 31 and 61 s.
-- **Not confirmed:**
-  - Roku's documentation pages refused automated fetches, so the call is known from `brs-node`, which implements
-    `roAppManager.updateLastKeyPressTime`. `bsc`'s older API snapshot doesn't list it.
-  - Whether it keeps a Roku TV's own power-saving switch-off away, separate from the screensaver, is unknown.
-
-Both are for the TV (TD-615).
+- **On the TV** (December 23, 2026): on the owner's 55R6A5R, the screensaver no longer starts while the app is open. That
+  confirms the call, which Roku's documentation pages, refusing automated fetches, couldn't.
+- **Not confirmed:** whether it also keeps the Roku TV's own power-saving switch-off away, separate from the screensaver.
+  It is being watched overnight (TD-615).
 
 ---
 
@@ -696,7 +694,7 @@ environment already has one. `deploy.sh` sources it.
 | The port is typed on the full keyboard; nothing checks that it is a number (Tizen doesn't either) | `SettingsDialog.brs` | — |
 | `chartSeries`, `clipText`, `latestSampleQuality`, `sampleQualityDisplay` aren't ported yet (pending in the shared fixtures) | `source/logic/` | TD-613, TD-614 |
 | `toFixed()` falls back to `toStr()` for values past 2^31 when scaled (e.g. the server's 3.4e38 "no best validation loss") | `format.brs` | — (Tizen shows that sentinel's 39 digits) |
-| The screensaver keep-awake hasn't run on the TV, and whether it also holds off a Roku TV's power-saving switch-off is unknown | `awake.brs` | TD-615 |
+| Whether the keep-awake also holds off the Roku TV's power-saving switch-off is unknown (the screensaver part works on the TV) | `awake.brs` | TD-615 |
 | `deploy.sh` doesn't check that `zip` and `unzip` are installed; `set -e` stops it with the shell's own error if they aren't | `deploy.sh` | — (cosmetic) |
 
 ---
@@ -767,3 +765,5 @@ environment already has one. `deploy.sh` sources it.
   - The folder test's "every file is loaded" check now also accepts a `source/logic/` file whose functions `main.brs`
     calls, since everything under `source/` is in the main thread's scope.
   - Checked firing every 30 s in the simulator; not yet on the TV.
+- **2026-12-23 — keep-awake on the TV:** the owner confirmed the screensaver no longer starts while the app is open; the
+  power-saving switch-off is being watched overnight.
