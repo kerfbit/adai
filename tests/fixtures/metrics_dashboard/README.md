@@ -47,6 +47,9 @@ does. See the script's header for what each session contains. Re-record after a 
 tests/fixtures/metrics_dashboard/record_responses.sh
 ```
 
+The sessions' pushes are in `fixture_sessions.sh`, which `roku-metrics-app/tools/test_server.sh` also pushes
+(TD-615), so the Roku walk-through on the TV shows the same data the tests use.
+
 Volatile fields (timestamps, rates, ETA, elapsed time) change with each recording. The fixtures don't use them,
 and a Roku test that does pins them first (`pinnedCurrent()` in `display_test.brs` and `dashboard_test.brs`). Each
 lowest-scoring pair is `{quality, input_text, target_text}`, as the trainer sends it.

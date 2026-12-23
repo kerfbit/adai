@@ -1,6 +1,6 @@
 ' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-version: 0.2.0
+' @adai-reviewed: 2026-12-23
 '
 ' The session picker's rules (TD-612), as the Tizen app's renderSessionList() and fetchAndRenderSessions() behave
 ' (TizenMetricsApp.md §2): training sessions first (the server's order kept within each group); WATCHING for the
@@ -58,6 +58,18 @@ function pickerRefresh(p as object, result as object, activeKey as string) as ob
     msg = ""
     if p.rows.count() = 0 then msg = "Cannot reach " + p.base + ". Press * to change the server address."
     return { rows: p.rows, message: msg, subtitle: "Sessions on " + p.base, status: "disconnected", label: "Offline" }
+end function
+
+' Whether a refresh lists the same sessions in the same order as the rows shown (TD-615): then the picker updates the
+' rows in place and leaves the focus where it is, rather than rebuilding the list and jumping to the focused key, which
+' lost a key pressed during the refresh. Nothing shown yet counts as different.
+function sameRowKeys(shown as dynamic, rows as dynamic) as boolean
+    if type(shown) <> "roArray" or type(rows) <> "roArray" then return false
+    if shown.count() = 0 or shown.count() <> rows.count() then return false
+    for i = 0 to rows.count() - 1
+        if shown[i].key <> rows[i].key then return false
+    end for
+    return true
 end function
 
 ' The row to focus after a refresh: the given session's (the one focused before, or the one watched), else the first.

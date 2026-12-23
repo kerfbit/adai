@@ -1,6 +1,6 @@
 ' @adai-status: experimental
-' @adai-version: 0.6.0
-' @adai-reviewed: 2026-12-22
+' @adai-version: 0.7.0
+' @adai-reviewed: 2026-12-23
 '
 ' MainScene's behaviour. TD-608: the clock. TD-610: the poll loop. TD-611: the cards, both layouts, focus and the
 ' remote. TD-612: the session picker and Settings. TD-613: the loss chart. TD-614: sample quality and the pairs panel.
@@ -51,6 +51,7 @@ sub init()
     m.task = invalid
 
     m.overlay = ""
+    m.overlayClosedAt = invalid  ' when an OK last closed the picker or Settings (okEchoed(), TD-615)
     m.picker = m.top.findNode("picker")
     m.pickerList = m.picker.findNode("list")
     m.picker.observeField("selected", "onSessionSelected")
@@ -244,6 +245,7 @@ sub hidePicker()
 end sub
 
 sub onSessionSelected()
+    m.overlayClosedAt = nowMs()
     m.settings.sessionKey = m.picker.selected
     saveSettings(m.registry, m.settings)
     hidePicker()
@@ -279,6 +281,7 @@ sub openSettings()
 end sub
 
 sub onSettingsAction()
+    m.overlayClosedAt = nowMs()
     action = m.dialog.action
     if action = "save"
         m.settings = applySettingsForm(m.settings, m.dialog.form, m.poller)
@@ -299,6 +302,7 @@ end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
+    if okEchoed(key, nowMs(), m.overlayClosedAt) then return true
     action = keyAction(key, m.overlay, m.settings.sessionKey <> "")
     if action = "close"
         if m.overlay = "picker"

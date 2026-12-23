@@ -18,6 +18,7 @@ function testSuite() as object
         { name: "keys on the dashboard", run: testDashboardKeys },
         { name: "keys with an overlay open", run: testOverlayKeys },
         { name: "OK on a card", run: testActivate },
+        { name: "the OK that closed an overlay doesn't also press the focused card", run: testOkEcho },
     ]
 end function
 
@@ -207,6 +208,18 @@ sub testActivate(t as object)
     assertEqual(t, activateAction("session"), "openPicker", "Session Totals opens the picker")
     assertEqual(t, activateAction("sampleQuality"), "openPairs", "Sample Quality opens the lowest pairs")
     assertEqual(t, activateAction("loss"), "none", "other cards do nothing")
+end sub
+
+' TD-615: in the simulator the OK that chose a session (or saved Settings) went on to the dashboard, which pressed
+' the focused card: Session Totals reopened the picker. An OK within okEchoMs() of the overlay closing is that echo.
+sub testOkEcho(t as object)
+    assertTrue(t, okEchoMs() > 0 and okEchoMs() <= 1000, "a short window, well under a deliberate second press")
+    assertTrue(t, okEchoed("OK", 1000100#, 1000000#), "OK 100 ms after the overlay closed is the echo")
+    assertTrue(t, okEchoed("ok", 1000000#, 1000000#), "the same instant, any case")
+    assertTrue(t, not okEchoed("OK", 1000000# + okEchoMs(), 1000000#), "at the window's end it's a new press")
+    assertTrue(t, not okEchoed("OK", 1005000#, 1000000#), "OK five seconds later is a new press")
+    assertTrue(t, not okEchoed("down", 1000100#, 1000000#), "only OK echoes")
+    assertTrue(t, not okEchoed("OK", 1000100#, invalid), "no overlay closed yet")
 end sub
 
 sub testGauges(t as object)

@@ -1,6 +1,6 @@
 ' @adai-status: experimental
-' @adai-version: 0.3.0
-' @adai-reviewed: 2026-12-22
+' @adai-version: 0.3.1
+' @adai-reviewed: 2026-12-23
 '
 ' MetricCard's drawing (TD-611). What to show comes from cardContent() (source/logic/dashboard.brs), tested off the
 ' device; this file only places labels. Fonts are sized for the 1920x1080 (fhd) coordinate space.
@@ -115,6 +115,16 @@ sub render()
     m.sub.text = c.sub
     m.sub.visible = c.sub <> ""
     m.sub.translation = [20, y - 6]
+    if c.table <> invalid
+        ' TD-615: the table's heads share this row at the right, and "GENERATION · EPOCH 3" at 22 px ran into
+        ' "MEAN" (the simulator walk-through). Smaller, and stopped short of the first head's text (right-aligned
+        ' in its 90 px box, so it starts about 50 px in), so a longer label is cut short rather than overlapping.
+        setFont(m.sub, false, 18)
+        m.sub.width = w - 20 - (c.table.head.count() - 1) * 100 - 90 + 30 - 20
+    else
+        setFont(m.sub, false, 22)
+        m.sub.width = w - 40
+    end if
 
     showBar = c.bar >= 0
     m.barTrack.visible = showBar

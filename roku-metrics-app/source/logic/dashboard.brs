@@ -1,6 +1,6 @@
 ' @adai-status: experimental
-' @adai-version: 0.3.0
-' @adai-reviewed: 2026-12-22
+' @adai-version: 0.4.0
+' @adai-reviewed: 2026-12-23
 '
 ' The dashboard screen's decisions (TD-611), as data: its cards (tizen-metrics-app/index.html's, in the same order and
 ' wording), what each shows from cardsDisplay(), where each sits for the chatbot and LeJEPA layouts at 1920x1080 with
@@ -242,6 +242,19 @@ function keyAction(key as string, overlay as string, hasSession as boolean) as s
         return "none"
     end if
     return "none"
+end function
+
+' TD-615: the OK that chose a session or saved Settings can reach the scene too once the overlay has closed (the
+' simulator passes it on), and would press the focused card: on Session Totals, reopening the picker. An OK within
+' this many milliseconds of an overlay closing is taken as that echo and ignored; a second press takes longer.
+function okEchoMs() as integer
+    return 500
+end function
+
+' Whether key is the echo of the OK that closed an overlay at closedAt (nowMs() values, or invalid for none yet).
+function okEchoed(key as string, now as dynamic, closedAt as dynamic) as boolean
+    if closedAt = invalid or LCase(key) <> "ok" then return false
+    return now - closedAt < okEchoMs()
 end function
 
 ' OK on a card: Session Totals opens the picker, Sample Quality the lowest-scoring pairs; the rest do nothing.

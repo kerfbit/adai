@@ -4975,7 +4975,7 @@ Related: TD-603 (archived: the passwords taken out of tracked files), TD-606.
 
 | Priority | Status | Component | Created | Effort Estimate |
 |----------|--------|-----------|---------|------------------|
-| LOW | Open — planned (needs a Roku) | Roku / Metrics dashboard | December 22, 2026 | 3-5 hours |
+| LOW | Open — walk-through tools ready, run on the TV pending | Roku / Metrics dashboard | December 22, 2026 | 3-5 hours |
 
 Description:
 What only a Roku can show: the drawing, focus, the keyboard dialog, timing and a real `metrics_api_server` over the LAN (plan §7, layer 4).
@@ -4987,8 +4987,17 @@ Action Items:
       for TD-559's browser check): every card, both layouts, the picker, Settings, the chart in both modes, the gauges, the sample-quality
       views, the key map, a stopped server (offline and recovery) and an evicted session (404). Script what ECP can drive
       (`/keypress/...`, `/query/active-app`) so it can be rerun.
+      (December 23, 2026: scripted. `roku-metrics-app/tools/test_server.sh` runs a throwaway server with the fixture
+      sessions and a 300-sample one, and `tools/ecp_walk.py` drives every view over ECP and records the answers;
+      `ROKU_INSTALL_GUIDE.md` §5 says how. An unattended run in the simulator found three problems, all fixed: the OK that
+      chose a session also pressed the focused card; a picker refresh lost a Down; and Sample Quality's label overlapped its
+      column heads. The run on the TV remains; whether "Limited" ECP accepts key presses is the first thing it shows.)
 - [ ] Compare a fixture's strings on the device with TD-609's off-device results (number formatting is where an interpreter can differ).
+      (December 23, 2026: the walk's chatbot and LeJEPA steps print each card's expected text, worked out by `source/logic/`
+      in `brs-cli` from the same server responses. In the simulator it matched line for line.)
 - [ ] Measure a samples-mode chart redraw (about 400 nodes) on the device; cap the points or drop markers if it lags.
+      (December 23, 2026: the chart now prints `LossChart: redrew N nodes in M ms` to the debug console, which `ecp_walk.py
+      --console` reads. With validation it is about 800 nodes: 824 in 300–334 ms in the simulator.)
 - [x] The screensaver keep-awake (added December 23, 2026 at the owner's request, `awake.brs`): set the TV's screensaver wait to
       1 minute, leave the app open on a session for at least 5 minutes, and check the screensaver never starts. Note whether the
       Roku TV's own power-saving switch-off (after hours without a key press) is held off too; if not, say so in the guide.
@@ -4997,6 +5006,8 @@ Action Items:
 - [ ] `roku-metrics-app/ROKU_INSTALL_GUIDE.md` from what was done (developer mode, the installer, troubleshooting, and that the TV
       stays on while the app is open: close the app or switch the TV off by hand); record the check in RokuMetricsApp.md; set the
       files' status tags from what was checked.
+      (December 23, 2026: the guide is drafted from what was done, with what hasn't been seen on the TV marked; it is final
+      after the walk.)
 
 Location in code: `roku-metrics-app/`.
 

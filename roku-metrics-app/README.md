@@ -13,7 +13,8 @@ picker and Settings (TD-612). With no session chosen it opens the picker, listin
 Sample Quality card and its lowest-scoring pairs (TD-614), so every Tizen dashboard feature is here. While it's open it also keeps the TV's screensaver
 from starting, by reporting activity to the TV every 30 seconds. That also stops the TV's power-saving switch-off (checked
 overnight on the owner's TV), so the TV stays on until you leave the app or switch it off. The screens have been checked in the
-simulator, not yet on the TV.
+simulator, not yet on the TV. [ROKU_INSTALL_GUIDE.md](ROKU_INSTALL_GUIDE.md) (a draft) covers installing and the walk-through
+that checks every view on the TV (TD-615).
 
 ## The remote
 
@@ -43,6 +44,9 @@ A Roku remote has no colour keys, so the Tizen app's Blue, Green and Yellow move
 | `images/` | Channel icons (540×405, 290×218) and splash (1920×1080), drawn by `tools/make_images.py` |
 | `deploy.sh` | Packages the app and installs it on the Roku (below) |
 | `roku_target.sh` | The Roku's address, `192.168.1.35` by default |
+| `tools/test_server.sh` | A throwaway `metrics_api_server` with test sessions, for checking the app on the TV (TD-615) |
+| `tools/ecp_walk.py` | Walks the app on the TV over ECP and records what you saw (TD-615; [ROKU_INSTALL_GUIDE.md](ROKU_INSTALL_GUIDE.md) §5) |
+| `ROKU_INSTALL_GUIDE.md` | Installing, pointing it at a server, the walk-through and troubleshooting |
 
 Only `manifest`, `source/`, `components/` and `images/` go into the package.
 
@@ -94,6 +98,9 @@ The BrightScript console: `telnet 192.168.1.35 8085` while the app runs (compile
   what is packaged, the password handling, the installer's replies, the launch.
 - `tests/scripts/test_roku_app_folder.py` (ctest `ScriptsTests_roku_app_folder`): the manifest, the image sizes,
   the components and the scripts they load, and that the password file and zips can't be committed.
+- `tests/scripts/roku_test_server_test.sh` (ctest `ScriptsTests_roku_test_server_test`, skipped with no
+  `metrics_api_server` built) and `tests/scripts/test_roku_walk.py` (ctest `ScriptsTests_roku_walk`): the walk-through
+  tools.
 - Off the TV (TD-609): `npm ci` in `tests/roku/` once, then ctest runs `RokuBrsTests_shared_fixtures` (`source/logic/`
   against the fixtures shared with the Tizen app), `RokuBrsTests_settings`, `RokuBrsTests_display`,
   `RokuBrsTests_polling`, `RokuBrsTests_poll_run` (TD-610's rules, the last with recorded server responses) and

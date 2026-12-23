@@ -1,7 +1,8 @@
 # Roku TV Metrics Dashboard (`roku-metrics-app/`)
 
 **Status:** In progress. Proposed December 22, 2026; TD-608 to TD-614 done the same day (the skeleton installed on the owner's Roku;
-the rest checked in the simulator). Left: TD-615, the check on the TV. Implementation is tracked as TD-608 to TD-615 in
+the rest checked in the simulator). Left: TD-615, the check on the TV; its walk-through tools and a draft install guide
+were ready December 23, 2026. Implementation is tracked as TD-608 to TD-615 in
 [TECHNICAL_DEBT.md](../development/guides/TECHNICAL_DEBT.md).
 **Source app:** [`tizen-metrics-app/`](../../tizen-metrics-app/), traced in
 [TizenMetricsApp.md](../development/reference/source/TizenMetricsApp.md).
@@ -141,7 +142,8 @@ curve. The chart is built from what there is:
   segments, and the needle as a rotated `Rectangle`, eased with a `FloatFieldInterpolator` over 300–800 ms.
 
 A redraw happens only when the series changed (the Tizen app's `setText()` has the same rule). A 200-point samples chart is
-at most about 400 nodes (segments and points); a low-end Roku should be checked for that on the device (TD-615).
+at most about 400 nodes (segments and points) a series, about 800 with both; a low-end Roku should be checked for that on
+the device (TD-615; 824 nodes took 300 ms in the simulator).
 
 ## 7. Testing
 

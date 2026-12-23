@@ -176,3 +176,5 @@ intel-oneapi-toolkit-*.sh
 
 # Roku tests (TD-609): npm packages installed by hand with `npm ci` in tests/roku/.
 /tests/roku/node_modules/
+# TD-615: ecp_walk.py's report, copied into TD-615 by hand
+roku_walk_report.md

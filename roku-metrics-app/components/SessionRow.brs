@@ -1,6 +1,6 @@
 ' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-version: 0.2.0
+' @adai-reviewed: 2026-12-23
 '
 ' SessionRow's drawing (TD-612). What it says comes from sessionRow() (source/logic/picker.brs), tested off the device.
 
@@ -16,11 +16,19 @@ sub init()
     m.badges.font.size = 20
     m.stats.font = "font:MediumSystemFont"
     m.stats.font.size = 22
+    m.watched = invalid
 end sub
 
 sub show()
     c = m.top.itemContent
     if c = invalid then return
+    ' SessionPicker updates a row's rowData in place when a refresh lists the same sessions (TD-615): redraw on that
+    ' too, watching only the current content node.
+    if m.watched = invalid or not m.watched.isSameNode(c)
+        if m.watched <> invalid then m.watched.unobserveField("rowData")
+        c.observeField("rowData", "show")
+        m.watched = c
+    end if
     r = c.rowData
     if r = invalid then return
     m.key.text = r.key

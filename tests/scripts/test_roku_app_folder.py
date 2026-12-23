@@ -82,6 +82,17 @@ class ManifestTests(unittest.TestCase):
         self.assertNotRegex(main, r"wait\(\s*0\s*,")
 
 
+class ChartTimingTests(unittest.TestCase):
+    def test_chart_redraw_time_goes_to_the_console(self):
+        # TD-615: the walk-through reads the redraw time of a full samples-mode chart from the debug console (port
+        # 8085), in the line ecp_walk.py's chart_timing() parses.
+        chart = (APP / "components" / "LossChart.brs").read_text()
+        self.assertIn('CreateObject("roTimespan")', chart)
+        self.assertRegex(chart, r'print\s+"LossChart: redrew "\s*\+')
+        self.assertIn('" nodes in "', chart)
+        self.assertIn("TotalMilliseconds()", chart)
+
+
 class ComponentTests(unittest.TestCase):
     def components(self) -> list[Path]:
         found = sorted((APP / "components").glob("*.xml"))

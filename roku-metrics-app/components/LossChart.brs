@@ -1,6 +1,6 @@
 ' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-version: 0.2.0
+' @adai-reviewed: 2026-12-23
 '
 ' LossChart's drawing (TD-613). What to draw and where is source/logic/chart_math.brs's, tested off the device; this
 ' file reuses Rectangle and Label nodes to match, so a redraw doesn't allocate hundreds of nodes every poll.
@@ -41,6 +41,15 @@ sub render()
     sig = chartSignature(s)
     if m.lastSig <> invalid and sig = m.lastSig then return
     m.lastSig = sig
+    ' TD-615: how long a redraw takes on the TV, for the debug console (port 8085); ecp_walk.py's chart_timing()
+    ' reads this line. It times setting up the nodes, not the frame they are drawn in.
+    t = CreateObject("roTimespan")
+    n = draw(s)
+    print "LossChart: redrew " + n.toStr() + " nodes in " + t.TotalMilliseconds().toStr() + " ms"
+end sub
+
+' Lay the chart out for series s, reusing the pooled nodes; returns how many nodes it shows.
+function draw(s as object) as integer
     w = m.top.w
     h = m.top.h
 
@@ -65,10 +74,12 @@ sub render()
         end for
         m.top.findNode("yAxis").visible = false
         m.top.findNode("xAxis").visible = false
-        return
+        return 1
     end if
 
     p = g.plot
+    ' The grid lines and their labels, the x labels, both axes and both legend labels, then each series'.
+    nodes = 2 * g.grid.count() + g.xLabels.count() + 4
     grid = pool("grid", g.grid.count(), "Rectangle")
     ylab = pool("yLabels", g.grid.count(), "Label")
     for i = 0 to g.grid.count() - 1
@@ -122,5 +133,7 @@ sub render()
             d.color = m.colors[si].dot
             d.translation = [ser.points[i].x - 4, ser.points[i].y - 4]
         end for
+        nodes = nodes + ser.segments.count() + ser.points.count()
     end for
-end sub
+    return nodes
+end function

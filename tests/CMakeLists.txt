@@ -1501,6 +1501,7 @@ foreach(_script_test IN ITEMS
     rekey_live_keystores_test.sh
     get_tv_duid_test.sh
     roku_deploy_test.sh
+    roku_test_server_test.sh
     package_windows_test.sh
     run_chatbot_gui_test.sh
     run_chatbot_test.sh
@@ -1517,6 +1518,8 @@ foreach(_script_test IN ITEMS
     add_test(NAME ScriptsTests_${_test_name}
              COMMAND bash "${ADAI_SCRIPTS_TEST_DIR}/${_script_test}")
 endforeach()
+# TD-615: roku_test_server_test.sh runs a real metrics_api_server and exits 77 when none is built.
+set_tests_properties(ScriptsTests_roku_test_server_test PROPERTIES SKIP_RETURN_CODE 77)
 
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
@@ -1535,6 +1538,7 @@ if(Python3_Interpreter_FOUND)
         test_get_samsung_dist_cert.py
         test_tizen_app_folder.py
         test_roku_app_folder.py
+        test_roku_walk.py
     )
         string(REPLACE "test_" "" _py_test_name "${_py_test}")
         string(REPLACE ".py" "" _py_test_name "${_py_test_name}")

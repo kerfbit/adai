@@ -1,18 +1,18 @@
 # `roku-metrics-app` — Source File Reference
 
-- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (27); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (128), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (50), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (273), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (97), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (252), [`picker.brs`](../../../../roku-metrics-app/source/logic/picker.brs) (69), [`settings_form.brs`](../../../../roku-metrics-app/source/logic/settings_form.brs) (112), [`chart_math.brs`](../../../../roku-metrics-app/source/logic/chart_math.brs) (163), [`gauge_math.brs`](../../../../roku-metrics-app/source/logic/gauge_math.brs) (71), [`sample_quality.brs`](../../../../roku-metrics-app/source/logic/sample_quality.brs) (81), [`awake.brs`](../../../../roku-metrics-app/source/logic/awake.brs) (24); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (39), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (346), [`LowestPairsPanel.xml`](../../../../roku-metrics-app/components/LowestPairsPanel.xml) (23), [`LowestPairsPanel.brs`](../../../../roku-metrics-app/components/LowestPairsPanel.brs) (31), [`PairRow.xml`](../../../../roku-metrics-app/components/PairRow.xml) (24), [`PairRow.brs`](../../../../roku-metrics-app/components/PairRow.brs) (34), [`LossChart.xml`](../../../../roku-metrics-app/components/LossChart.xml) (31), [`LossChart.brs`](../../../../roku-metrics-app/components/LossChart.brs) (126), [`Gauge.xml`](../../../../roku-metrics-app/components/Gauge.xml) (29), [`Gauge.brs`](../../../../roku-metrics-app/components/Gauge.brs) (79), [`SessionPicker.xml`](../../../../roku-metrics-app/components/SessionPicker.xml) (33), [`SessionPicker.brs`](../../../../roku-metrics-app/components/SessionPicker.brs) (53), [`SessionRow.xml`](../../../../roku-metrics-app/components/SessionRow.xml) (22), [`SessionRow.brs`](../../../../roku-metrics-app/components/SessionRow.brs) (45), [`SettingsDialog.xml`](../../../../roku-metrics-app/components/SettingsDialog.xml) (26), [`SettingsDialog.brs`](../../../../roku-metrics-app/components/SettingsDialog.brs) (124), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (223), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82)
+- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (27); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (128), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (50), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (273), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (97), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (265), [`picker.brs`](../../../../roku-metrics-app/source/logic/picker.brs) (81), [`settings_form.brs`](../../../../roku-metrics-app/source/logic/settings_form.brs) (112), [`chart_math.brs`](../../../../roku-metrics-app/source/logic/chart_math.brs) (163), [`gauge_math.brs`](../../../../roku-metrics-app/source/logic/gauge_math.brs) (71), [`sample_quality.brs`](../../../../roku-metrics-app/source/logic/sample_quality.brs) (81), [`awake.brs`](../../../../roku-metrics-app/source/logic/awake.brs) (24); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (39), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (350), [`LowestPairsPanel.xml`](../../../../roku-metrics-app/components/LowestPairsPanel.xml) (23), [`LowestPairsPanel.brs`](../../../../roku-metrics-app/components/LowestPairsPanel.brs) (31), [`PairRow.xml`](../../../../roku-metrics-app/components/PairRow.xml) (24), [`PairRow.brs`](../../../../roku-metrics-app/components/PairRow.brs) (34), [`LossChart.xml`](../../../../roku-metrics-app/components/LossChart.xml) (31), [`LossChart.brs`](../../../../roku-metrics-app/components/LossChart.brs) (139), [`Gauge.xml`](../../../../roku-metrics-app/components/Gauge.xml) (29), [`Gauge.brs`](../../../../roku-metrics-app/components/Gauge.brs) (79), [`SessionPicker.xml`](../../../../roku-metrics-app/components/SessionPicker.xml) (33), [`SessionPicker.brs`](../../../../roku-metrics-app/components/SessionPicker.brs) (61), [`SessionRow.xml`](../../../../roku-metrics-app/components/SessionRow.xml) (22), [`SessionRow.brs`](../../../../roku-metrics-app/components/SessionRow.brs) (53), [`SettingsDialog.xml`](../../../../roku-metrics-app/components/SettingsDialog.xml) (26), [`SettingsDialog.brs`](../../../../roku-metrics-app/components/SettingsDialog.brs) (124), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (233), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82); checking on the TV (TD-615): [`tools/test_server.sh`](../../../../roku-metrics-app/tools/test_server.sh) (188), [`tools/ecp_walk.py`](../../../../roku-metrics-app/tools/ecp_walk.py) (696), and the shared [`tests/fixtures/metrics_dashboard/fixture_sessions.sh`](../../../../tests/fixtures/metrics_dashboard/fixture_sessions.sh)
 - **Built into:** nothing in CMake. It is a Roku SceneGraph app: a zip of `manifest`, `source/`, `components/` and `images/`, installed in developer mode by `deploy.sh` (§7)
-- **Status tags:** every `.brs` file `experimental`: `MainScene.brs` 0.6.0, `display.brs`, `dashboard.brs` and `MetricCard.brs` 0.3.0, `polling.brs` and `main.brs` 0.2.0, the rest 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
-- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (9 tests: the manifest, image sizes, components and the scripts they load, and git hygiene); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (16: all fifteen helpers in the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run, none pending), `RokuBrsTests_settings` (5), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (10), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (13), `RokuBrsTests_picker` (5), `RokuBrsTests_settings_form` (6), `RokuBrsTests_chart_math` (8), `RokuBrsTests_gauge` (6), `RokuBrsTests_sample_quality` (4), `RokuBrsTests_awake` (3); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (9) tests the runner. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
-- **User guide:** [roku-metrics-app/README.md](../../../../roku-metrics-app/README.md)
+- **Status tags:** every `.brs` file `experimental`: `MainScene.brs` 0.7.0, `dashboard.brs` 0.4.0, `display.brs` 0.3.0, `MetricCard.brs` 0.3.1, `polling.brs`, `main.brs`, `picker.brs`, `LossChart.brs`, `SessionPicker.brs` and `SessionRow.brs` 0.2.0, the rest 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
+- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (11 tests: the manifest, image sizes, components and the scripts they load, the keep-awake loop, the chart's console timing line, and git hygiene); [`tests/scripts/roku_test_server_test.sh`](../../../../tests/scripts/roku_test_server_test.sh) → ctest `ScriptsTests_roku_test_server_test` (14 cases, 43 checks against a real `metrics_api_server`; skipped when none is built); [`tests/scripts/test_roku_walk.py`](../../../../tests/scripts/test_roku_walk.py) → ctest `ScriptsTests_roku_walk` (23 tests against stand-in ECP and metrics servers; the expected-screen tests need `brs-cli`); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (16: all fifteen helpers in the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run, none pending), `RokuBrsTests_settings` (5), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (10), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (14), `RokuBrsTests_picker` (6), `RokuBrsTests_settings_form` (6), `RokuBrsTests_chart_math` (8), `RokuBrsTests_gauge` (6), `RokuBrsTests_sample_quality` (4), `RokuBrsTests_awake` (3); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (9) tests the runner. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
+- **User guides:** [roku-metrics-app/README.md](../../../../roku-metrics-app/README.md), and [ROKU_INSTALL_GUIDE.md](../../../../roku-metrics-app/ROKU_INSTALL_GUIDE.md) (TD-615; a draft until the check on the TV)
 - **Plan:** [roku_metrics_app_plan.md](../../../proposals/roku_metrics_app_plan.md) (TD-608 to TD-615)
 - **Server side:** [TrainingMetricsAPI](TrainingMetricsAPI.md); the Tizen app this ports is traced in [TizenMetricsApp.md](TizenMetricsApp.md)
-- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map; TD-612: the session picker and Settings; TD-613: the loss chart and gauges; TD-614: sample quality and the pairs panel; December 23: keeping the screensaver away)
+- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map; TD-612: the session picker and Settings; TD-613: the loss chart and gauges; TD-614: sample quality and the pairs panel; December 23: keeping the screensaver away, then TD-615's walk-through tools and the three fixes their simulator run found)
 
 > Code-traced reference. **Checked on a Roku** (December 22, 2026, TD-608): the owner ran `deploy.sh` against the 55R6A5R
 > (Roku OS 16.0.4); it installed, launched over ECP, and showed the title and clock correctly. TD-610's poll loop, TD-611's
 > screen, TD-612's picker and Settings, TD-613's chart and gauges and TD-614's sample-quality views ran in the `brs-cli` simulator against a throwaway `metrics_api_server`, with
-> screenshots (§6); none of them has run on the TV yet.
+> screenshots (§6); none of them has run on the TV yet. TD-615's walk-through (§7) is that check.
 
 ---
 
@@ -264,13 +264,18 @@ The screen's decisions, as data (TD-611):
 
   Everything else is `none`.
 - **`activateAction(card)`:** Session Totals → `openPicker`, Sample Quality → `openPairs`.
+- **`okEchoed(key, now, closedAt)`** (TD-615): whether an OK is the echo of the OK that just closed the picker or
+  Settings, which is when it comes less than `okEchoMs()` (500) after `closedAt`. Any other key, or no `closedAt`
+  yet, is not. In the simulator the OK that chose a session went on to the scene too and pressed the focused card;
+  with Session Totals focused that reopened the picker, so the new session never loaded.
 
 **Tested** in `dashboard_test.brs`:
 - every visible card fits the screen and no two overlap, in both layouts;
 - the contents for the recorded chatbot and LeJEPA sessions;
 - the focus map, and that every neighbour is visible;
 - `keepFocus()`;
-- the whole key map.
+- the whole key map;
+- `okEchoed()`'s window.
 
 ### `chart_math.brs`
 
@@ -357,6 +362,10 @@ The session picker's rules (TD-612), as the Tizen app's `renderSessionList()` an
   - A failure keeps the last rows, with the dot `disconnected` and `Offline`. Only with no rows does it show `Cannot reach
     <base>. Press * to change the server address.`
 - **`pickerFocusRow(rows, key)`:** the row to focus: the given session's, else the first.
+- **`sameRowKeys(shown, rows)`** (TD-615): whether a refresh lists the same sessions in the same order as the rows on
+  screen. Nothing shown yet counts as different. Then the picker updates the rows in place and leaves the focus alone.
+  Rebuilding the list and jumping to the focused key lost a Down pressed during a refresh in the simulator, because
+  the list's focus had moved but the key it reports hadn't yet.
 - **A deliberate difference from Tizen:** a refresh keeps focus on the session that had it. Tizen moves focus back to the
   first row on every 5-second refresh.
 
@@ -448,7 +457,8 @@ layout's cards, rebuilds the focus map and moves focus with `keepFocus()`. **`sh
   - its result goes through `pickerRefresh()`, dropped if the picker has closed or reopened since (the picker's own
     generation).
   - The focused row is kept through `currentKey` and `focusKey`.
-- **OK on a row** sets the picker's `selected`. MainScene stores the key, closes the picker and starts polling.
+- **OK on a row** sets the picker's `selected`. MainScene records the time (`m.overlayClosedAt`), stores the key,
+  closes the picker and starts polling.
 - **Back** (only with a session chosen) closes it, and polling restarts.
 
 **Settings** (TD-612) is `m.overlay = "settings"`:
@@ -456,12 +466,14 @@ layout's cards, rebuilds the focus map and moves focus with `keepFocus()`. **`sh
   - remembers where it was opened from (the dashboard or the picker), closing the picker if open;
   - gives the dialog `settingsForm(m.settings)` and focuses it.
 - **`onSettingsAction()`:**
+  - records the time in `m.overlayClosedAt`, as a picker choice does;
   - on Save, applies `applySettingsForm()` and stores the result;
   - closes the dialog and follows `afterSettings()`: start polling, open the picker, or just return to the dashboard,
     which kept polling meanwhile.
 - `notice()` writes the footer's left line for 4 s.
 
-**Keys** (`onKeyEvent()`, on a press) go through `keyAction()` with the open overlay. Keys an overlay's list takes (the
+**Keys** (`onKeyEvent()`, on a press) first drop an OK that `okEchoed()` says is the echo of the OK that closed an
+overlay; the rest go through `keyAction()` with the open overlay. Keys an overlay's list takes (the
 arrows, OK) never get here; Settings takes every key itself.
 - `move` follows the focus map;
 - `activate` becomes `activateAction()` of the focused card;
@@ -483,7 +495,8 @@ A `Group` with `content` (`cardContent()`'s result), `w`, `h` and `focused` fiel
 - the value, coloured by `levelColor()`:
   - bold 64 for big cards, 36 when the card also has a sub line or bar, else 44;
   - an `Animation` fades it in from 35% opacity over 0.5 s when its text changes, and only then;
-- the sub line (22);
+- the sub line (22, or 18 on a card with a table, TD-615: stopped 20 px short of the first column head's text, so a
+  long label such as `GENERATION · EPOCH 3` is cut short rather than running into `MEAN`);
 - a 6 px progress bar 18 px from the bottom;
 - the stats, one label/value row each, reusing their `Label` nodes:
   - below the value (or below the title, with no value), 26 px apart, or 29 px with more than four;
@@ -518,6 +531,12 @@ A `Group` with `series`, `w` and `h`. On a new series whose `chartSignature()` c
 
 Nodes are pooled: each group keeps its children and hides the extra ones, so a redraw doesn't create nodes each poll.
 
+**Timing (TD-615):** `render()` times `draw()` with an `roTimespan` and prints `LossChart: redrew N nodes in M ms` to
+the debug console. N counts the grid lines and their labels, the x labels, the two axes and legend labels, and every
+segment and point (1 for the empty text). It times setting up the nodes, not the frame they are drawn in.
+`ecp_walk.py --console` reads these lines. In the simulator, a samples-mode chart of 200 points a series drew 824
+nodes in 300–334 ms, and an epochs chart drew 29 nodes in 5–30 ms.
+
 ### `Gauge`
 
 A `Group` with `radius` and `reading` (`{name, value}`). It reports `boxWidth` (2r + 80) and `boxHeight`. It draws:
@@ -535,7 +554,9 @@ rotation to `gaugeAngle()` over `gaugeDuration()`. An animation still running is
 message line, a `MarkupList` of `SessionRow`s (1120×96 each, 12 px apart, six on screen) and a hint line for the keys.
 
 Its fields:
-- `rows`: `sessionRows()`'s result. Each becomes a `ContentNode` whose `rowData` field holds it.
+- `rows`: `sessionRows()`'s result. Each becomes a `ContentNode` whose `rowData` field holds it. When
+  `sameRowKeys()` says the sessions are unchanged, each `rowData` is replaced in place and the list's content and focus
+  are left alone (TD-615).
 - `message` and `subtitle`.
 - `focusKey`: the session to focus after the rows change, through `pickerFocusRow()`.
 - `currentKey`: the focused session, updated as focus moves.
@@ -543,7 +564,8 @@ Its fields:
 
 The list draws no focus of its own (`drawFocusFeedback="false"`). Keys it doesn't take go on to MainScene.
 
-**`SessionRow`** draws a row:
+**`SessionRow`** redraws when its `itemContent` changes, and when that node's `rowData` changes: it observes the
+field on the current content node only. It draws a row:
 - the key, in blue when watched;
 - the badges joined right-aligned, green while training;
 - `Epoch …  Loss/Pred …  Val …` below;
@@ -587,7 +609,7 @@ MainScene makes a new Task for each request.
 
 ---
 
-## 6. Checked in the simulator (TD-610 to TD-614)
+## 6. Checked in the simulator (TD-610 to TD-615)
 
 On December 22, 2026, a copy of the app ran in `brs-cli`. Its default address pointed at a throwaway
 `metrics_api_server`; your real server wasn't used.
@@ -637,6 +659,20 @@ Save, a lost session and typing on the keyboard weren't driven; their rules are 
 - Back returned to the focused card.
 - The first rows let a two-line input crowd the OUT line, so the rows grew from 128 to 148 px.
 
+**TD-615** (December 23, 2026): `ecp_walk.py`'s whole walk, unattended, against `tools/test_server.sh` on this
+machine, with a screenshot after each step. The simulator's ECP answers `query/device-info` and `keypress`, but it
+reports no `dev` app in front, so the launch step fails there and the last step quits the simulator.
+- The chatbot cards matched the expected text the walk printed, line for line.
+- Offline showed `Reconnecting (4)`, and the app recovered when the server came back. The dropped `walk-long` opened
+  the picker with it gone.
+- The pairs panel scrolled eight pairs: the long input was cut short, `<script>` and `<b>` showed as text, and the
+  accents were drawn.
+- Both LeJEPA layouts showed, with the WORLD MODEL badge.
+- **Three problems found and fixed:**
+  - the OK that chose a session also pressed the focused card (`okEchoed()`);
+  - a picker refresh lost a Down (`sameRowKeys()`);
+  - Sample Quality's `GENERATION · EPOCH 3` ran into `MEAN` (the smaller sub line).
+
 The simulator's ECP doesn't serve `query/sgnodes`, so the screenshots are the only check of what the screen shows.
 
 ---
@@ -682,6 +718,70 @@ environment already has one. `deploy.sh` sources it.
      opened from the Home screen. It still exits 0, since the install worked.
    - The owner's TV reports ECP in `limited` mode and accepted `launch/dev` in it (`Launched.`, December 22, 2026).
 
+### Checking on the TV (`tools/test_server.sh`, `tools/ecp_walk.py`, TD-615)
+
+[ROKU_INSTALL_GUIDE.md](../../../../roku-metrics-app/ROKU_INSTALL_GUIDE.md) §5 says how to run them. Neither goes into the package.
+
+**`test_server.sh start | stop | end <key> | status`** runs a throwaway `metrics_api_server` for the TV to watch:
+- **Where:** `METRICS_API_SERVER`, else the first one built under `build/debug`, `build/portable` or `build/release`.
+  Its port is `ADAI_ROKU_WALK_PORT` (default 18081), and its state goes in `ADAI_ROKU_WALK_DIR` (default
+  `/tmp/adai-roku-walk-<uid>`, wiped on each start).
+- **How it runs:** under `setsid`, so it outlives the script, with its own empty config, no name service, SQLite, and
+  staleness at a day so the sessions stay training. Every sample goes into history (`--persist-samples 1`). An ended
+  session is dropped after `ADAI_ROKU_WALK_TTL` s (default 20) and sweeps run every `ADAI_ROKU_WALK_SWEEP` s
+  (default 5).
+- **`start`** stops a running one first. It waits for the server to answer, then pushes four sessions:
+  - `walk-chatbot`, `lejepa-walk` and `lejepa-walk-first` through `fixture_sessions.sh`: the same pushes
+    `record_responses.sh` records the shared fixtures from, so the off-TV results apply;
+  - `walk-long`: 300 samples over three epochs, validation 0.25 above training, and loss quality reports. The
+    validation report's eight pairs are a long input, `<script>` and `<b>` text, accents, and five more to scroll.
+
+  The server's own idle `0-default` is listed too.
+- **`status`** prints the address the TV reaches it at (this machine's source address on the route to `ROKU_IP`) and
+  the sessions.
+- **`end`** posts the session's `end`. **`stop`** kills the pid in the pid file, but only if it is a live
+  `metrics_api_server`, with a `SIGKILL` after 5 s.
+- **Exit codes:** 0 done; 1 failed, or not running for `status`; 2 a usage error or no binary.
+- **Tested** against a real server: the sessions and their recorded values, 200 history records, the pairs, `end`
+  turning into 404, `stop`, a restart, and one server per port.
+
+**`ecp_walk.py`** walks the app over ECP and records what you saw:
+- **ECP:** `Ecp` sends `GET /query/device-info`, `GET /query/active-app`, `POST /launch/dev` and
+  `POST /keypress/<key>` (0.6 s apart).
+  - A 403 stops the walk, naming "Control by mobile apps".
+  - An unreachable TV also stops it.
+- **The picker:** `picker_rows()` mirrors `sessionRows()`'s order. `picker_keys()` presses Up once per row (the list
+  doesn't wrap), then Down to the session, then Select. Every pick opens the picker with Rewind first, which does
+  nothing when it's already open.
+- **The steps**, in order (`--list`):
+  - `probe`: the device, its OS and its ECP mode;
+  - `launch`: checks `dev` is in front;
+  - `settings`: you set the test server's address;
+  - `picker`;
+  - `chatbot`: prints the expected card text;
+  - `focus`, `refresh`;
+  - `sample-quality`, `session-totals` (on `walk-long`);
+  - `chart-samples`, `chart-epochs`;
+  - `lejepa`, `lejepa-first`: print their expected card text;
+  - `offline`, `recovery`, `evicted`: run `test_server.sh stop`, `start` and `end walk-long`;
+  - `leave`: checks `dev` is no longer in front.
+
+  The `probe`, `launch` and `leave` steps check for themselves. After each other step the walk says what to look for and
+  asks pass, fail or skip, with a note. `--unattended` records those steps as not checked, and closes Settings itself.
+- **Safety:** the three server steps run only when `--server` is on loopback (`test_server.sh`'s). Against any
+  other server they are skipped, so the walk never stops a real one.
+- **Expected text:** `expected_screen()` runs `source/logic/` in the pinned `brs-cli` on the server's current responses:
+  `isLejepaSession()`, `cardsDisplay()`, `sampleQualityDisplay(latestSampleQuality())`, `cardLayout()`, then
+  `cardContent()` for each visible card. It prints each card's title, value, hint, sub line, stats and table rows.
+  Time-based fields move on between the fetch and the screen.
+- **Chart timing:** `--console` reads the debug console (port 8085) in the background, and `chart_timing()`
+  summarizes the `LossChart` lines.
+- **The report:** a Markdown table of every step's result and note, the counts, and the chart timing, written to
+  `--report` (default `./roku_walk_report.md`) even when the walk stops part-way.
+- **Exit codes:** 0 finished; 1 the TV was unreachable or refused, or the walk was interrupted; 2 a usage error.
+- **Tested** with stand-in ECP and metrics servers: the picker keys, refusals, answers, unattended Settings, skipped
+  server steps, the partial report, and (with `brs-cli`) the expected text against the shared fixtures.
+
 ---
 
 ## 8. Known gaps
@@ -690,11 +790,13 @@ environment already has one. `deploy.sh` sources it.
 |---|---|---|
 | Nothing since the TD-608 install has run on the Roku: the poll loop, cards, picker, Settings, chart, gauges and sample-quality views were checked in the simulator only (fonts, spacing, drawing cost) | `components/` | TD-615 |
 | The installer's failure phrases are unconfirmed on the TV | `deploy.sh` | TD-615 |
+| Whether a Roku passes a list's OK on to the scene as the simulator does is unknown; `okEchoed()` covers both | `MainScene.brs` | TD-615 (the walk's picker steps) |
+| Whether "Limited" ECP accepts key presses is unknown (it accepted the launch) | `tools/ecp_walk.py` | TD-615 |
+| A samples-mode chart sets up about 800 nodes (two series of 200 points), 300 ms in the simulator; its cost on the TV is unmeasured | `LossChart.brs` | TD-615 |
 | The chart has no smoothing or filled area (both need per-pixel drawing) | `LossChart.brs` | — (plan §6) |
 | The port is typed on the full keyboard; nothing checks that it is a number (Tizen doesn't either) | `SettingsDialog.brs` | — |
-| `chartSeries`, `clipText`, `latestSampleQuality`, `sampleQualityDisplay` aren't ported yet (pending in the shared fixtures) | `source/logic/` | TD-613, TD-614 |
 | `toFixed()` falls back to `toStr()` for values past 2^31 when scaled (e.g. the server's 3.4e38 "no best validation loss") | `format.brs` | — (Tizen shows that sentinel's 39 digits) |
-| The keep-awake also holds off the TV's power-saving switch-off, so a TV left on the app stays on until someone closes it (by design for a dashboard; there is no idle limit) | `awake.brs` | — (the install guide, TD-615, is to say so) |
+| The keep-awake also holds off the TV's power-saving switch-off, so a TV left on the app stays on until someone closes it (the owner's choice for a dashboard, December 23, 2026; there is no idle limit) | `awake.brs` | — (ROKU_INSTALL_GUIDE.md §4 says so) |
 | `deploy.sh` doesn't check that `zip` and `unzip` are installed; `set -e` stops it with the shell's own error if they aren't | `deploy.sh` | — (cosmetic) |
 
 ---
@@ -767,3 +869,12 @@ environment already has one. `deploy.sh` sources it.
   - Checked firing every 30 s in the simulator; not yet on the TV.
 - **2026-12-23 — keep-awake on the TV:** the owner confirmed the screensaver no longer starts while the app is open.
   Overnight, the TV did not power off either: the keep-awake holds off the power-saving switch-off too.
+- **2026-12-23 — TD-615's walk-through tools and a draft install guide:** `tools/test_server.sh`, `tools/ecp_walk.py`,
+  `ROKU_INSTALL_GUIDE.md`, and `fixture_sessions.sh`, which now holds the fixture sessions' pushes for both
+  `record_responses.sh` and the test server. Re-recording through it changed only timestamps and rates.
+  - Tests first: `roku_test_server_test.sh`, `test_roku_walk.py`, a folder-test check for the chart's timing line, and
+    `dashboard_test.brs`'s and `picker_test.brs`'s new cases, each failing before its code.
+  - The chart prints its redraw time for the debug console.
+  - The walk's simulator run found three problems, now fixed: the echoed OK (`okEchoed()`), the lost Down in the picker
+    (`sameRowKeys()`, rows updated in place), and Sample Quality's sub line overlapping its column heads.
+  - Nothing new has run on the TV yet.

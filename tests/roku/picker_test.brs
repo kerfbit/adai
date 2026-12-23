@@ -10,6 +10,7 @@ function testSuite() as object
         { name: "a successful refresh shows the rows, or says there are none", run: testRefreshOk },
         { name: "a failed refresh keeps the last list; with none it says the server can't be reached", run: testRefreshFails },
         { name: "the row to focus: the watched session, else the first", run: testFocusRow },
+        { name: "a refresh with the same sessions in the same order keeps the rows in place", run: testSameRowKeys },
     ]
 end function
 
@@ -69,4 +70,17 @@ sub testFocusRow(t as object)
     assertEqual(t, pickerFocusRow(rows, "chat-fixture"), 2, "the watched session")
     assertEqual(t, pickerFocusRow(rows, "gone"), 0, "else the first")
     assertEqual(t, pickerFocusRow([], ""), 0, "empty")
+end sub
+
+' TD-615: the picker refreshes every 5 s. Rebuilding the list and jumping to the focused key lost a Down pressed during
+' the refresh in the simulator walk-through (the list's focus had moved on, its reported key not yet), so a refresh
+' that lists the same sessions in the same order updates the rows in place and leaves the focus alone.
+sub testSameRowKeys(t as object)
+    a = [{ key: "x", loss: "1" }, { key: "y", loss: "2" }]
+    assertTrue(t, sameRowKeys(a, [{ key: "x", loss: "9" }, { key: "y", loss: "8" }]), "same keys, new numbers")
+    assertTrue(t, not sameRowKeys(a, [{ key: "y" }, { key: "x" }]), "reordered")
+    assertTrue(t, not sameRowKeys(a, [{ key: "x" }]), "one gone")
+    assertTrue(t, not sameRowKeys(a, [{ key: "x" }, { key: "y" }, { key: "z" }]), "one new")
+    assertTrue(t, not sameRowKeys([], []), "nothing shown yet: build the list")
+    assertTrue(t, not sameRowKeys(invalid, a), "no earlier rows")
 end sub

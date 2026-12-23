@@ -1,6 +1,6 @@
 ' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-version: 0.2.0
+' @adai-reviewed: 2026-12-23
 '
 ' SessionPicker's drawing (TD-612). The rows, the message and the focus rule come from source/logic/picker.brs, tested
 ' off the device; MainScene does the fetching.
@@ -22,6 +22,14 @@ end sub
 sub showRows()
     rows = m.top.rows
     if rows = invalid then rows = []
+    if sameRowKeys(m.shown, rows) and m.list.content <> invalid
+        ' The same sessions in the same order: new numbers in place, the focus left alone (TD-615).
+        for i = 0 to rows.count() - 1
+            m.list.content.getChild(i).rowData = rows[i]
+        end for
+        m.shown = rows
+        return
+    end if
     m.shown = rows
     root = CreateObject("roSGNode", "ContentNode")
     for each r in rows
