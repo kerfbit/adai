@@ -5,8 +5,8 @@ are in [TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md).
 
 ## Overview
 
-**Last Updated:** December 21, 2026
-**Active Items:** 83 (7 high, 19 medium, 57 low)
+**Last Updated:** December 22, 2026
+**Active Items:** 91 (7 high, 21 medium, 63 low)
 **Future Enhancements:** 16 open (19 listed: 1 withdrawn, 1 done, 1 moot)
 **Resolved Items:** 524 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
 **Deferred Decisions:** 3
@@ -17,17 +17,24 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 2026, 253 items whose fixes had landed with nothing left to do moved there, together with the dated notes in this overview about
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
-**Where things stand.** Of the 83 open items:
-- **23 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
+**Where things stand.** Of the 91 open items:
+- **24 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
-  retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); and 7 on Android
-  releases and devices, a TV, the Samsung developer account (TD-602), a deployment cutover and a walk-through against a live server.
-- **60 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+  retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); 7 on Android
+  releases and devices, a TV, the Samsung developer account (TD-602), a deployment cutover and a walk-through against a live server; and
+  TD-615 on a Roku.
+- **67 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
+
+**December 22, 2026:** Filed [TD-608](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) to [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (2 MEDIUM, 6 LOW) from the
+[Roku plan](../../proposals/roku_metrics_app_plan.md), at the owner's request: the Tizen training dashboard ported to a Roku TV in a new
+`roku-metrics-app/` folder. A Roku has no browser, so it is a BrightScript and SceneGraph rewrite with the same routes, layouts and views,
+a new key map (no colour keys) and test fixtures shared with the Tizen tests. TD-609 waits on an owner decision (two pinned npm dev
+packages for the tests), TD-615 on a Roku.
 
 **December 21, 2026:** Closed [TD-606](../archive/TECHNICAL_DEBT_RESOLVED.md#td-606-stale-tizen-signing-output-is-tracked-at-the-top-of-the-app-folder)
 (LOW): the stale Tizen signing output is removed from the repository and ignored.
@@ -302,7 +309,7 @@ verified TD-387 at the cache level and TD-389's SYCL findings; both were amended
 
 ## Recommended Execution Order
 
-Rewritten November 14, 2026 for the open items (83 since TD-591 to TD-607 were filed and TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
+Rewritten November 14, 2026 for the open items (91 since TD-608 to TD-615 and TD-591 to TD-607 were filed and TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
 appear twice, where a run and code work are split. The earlier order, a log of the training-fix, data-delivery, trainer-speed, model-features, metrics and generation runs and of the
 per-file tiers, is in the archive's [archived execution-order notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-execution-order-notes).
 Re-derive this order when items move rather than trusting it blindly.
@@ -406,7 +413,14 @@ as TD-426 and TD-467 were:
 
 ### 9. Code work: clients
 
-None open: the Tizen packaging and signing scripts' items (TD-604 to TD-607) closed December 20–21, 2026.
+The Roku dashboard ([plan](../../proposals/roku_metrics_app_plan.md), filed December 22, 2026), in this order:
+- [TD-608](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (MEDIUM): the `roku-metrics-app/` folder, an app that installs, `deploy.sh` and the password rules (the owner's Roku for the first install).
+- [TD-609](#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) (MEDIUM): the off-device tests and the fixtures shared with the Tizen tests (owner decision first: two pinned npm dev packages).
+- [TD-610](#td-610-roku-app-settings-polling-and-display-logic) (LOW): settings, polling and the display rules, then [TD-611](#td-611-roku-dashboard-screen-both-layouts-and-the-remote) (LOW): the main screen, both layouts and the key map.
+- [TD-612](#td-612-roku-session-picker-and-settings) (LOW, picker and Settings), [TD-613](#td-613-roku-loss-chart-and-gauges) (LOW, chart and gauges) and [TD-614](#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) (LOW, sample quality), in any order once TD-611 is in.
+- [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (LOW): the check on a Roku and the install guide, last.
+
+The Tizen packaging and signing scripts' items (TD-604 to TD-607) closed December 20–21, 2026.
 
 ### 10. Owner decisions, deferred features and process
 
@@ -509,6 +523,14 @@ None open: the Tizen packaging and signing scripts' items (TD-604 to TD-607) clo
   - [TD-594: A Download That Outlasts Its FTP Token Can't Be Retried](#td-594-a-download-that-outlasts-its-ftp-token-cant-be-retried)
   - [TD-597: A GPU Build Can't Train a Chatbot Without a GPU](#td-597-a-gpu-build-cant-train-a-chatbot-without-a-gpu)
   - [TD-602: Tizen Signing Keys and Keystore Passwords Are in Public Git History](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history)
+  - [TD-608: Roku Metrics App Skeleton, Packaging and Sideload Install](#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install)
+  - [TD-609: Off-Device Tests for the Roku App and Shared Dashboard Fixtures](#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures)
+  - [TD-610: Roku App Settings, Polling and Display Logic](#td-610-roku-app-settings-polling-and-display-logic)
+  - [TD-611: Roku Dashboard Screen, Both Layouts and the Remote](#td-611-roku-dashboard-screen-both-layouts-and-the-remote)
+  - [TD-612: Roku Session Picker and Settings](#td-612-roku-session-picker-and-settings)
+  - [TD-613: Roku Loss Chart and Gauges](#td-613-roku-loss-chart-and-gauges)
+  - [TD-614: Roku Sample Quality Card and Lowest-Scoring Pairs](#td-614-roku-sample-quality-card-and-lowest-scoring-pairs)
+  - [TD-615: Check the Roku App on a Roku and Write Its Install Guide](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide)
 - [Resolved Items](#resolved-items) (218 items — see [archive](../archive/TECHNICAL_DEBT_RESOLVED.md); re-derive from the Overview's own Resolved Items count above rather than trusting this number blindly — it has drifted stale before)
 - [Future Improvements](#future-improvements)
   - [Performance Optimizations](#performance-optimizations)
@@ -4929,6 +4951,264 @@ Location in code: `tizen-metrics-app/certs/` (history), `.gitignore`.
 
 Related: TD-603 (archived: the passwords taken out of tracked files), TD-606.
 
+### TD-608: Roku Metrics App Skeleton, Packaging and Sideload Install
+
+| Priority | Status | Component | Created | Effort Estimate |
+|----------|--------|-----------|---------|------------------|
+| MEDIUM | Open — planned | Roku / Metrics dashboard | December 22, 2026 | 4-6 hours |
+
+Description:
+Filed at the owner's request with the [Roku plan](../../proposals/roku_metrics_app_plan.md): the training dashboard the Samsung TV runs
+(`tizen-metrics-app/`) is wanted on a Roku TV as well, in a new `roku-metrics-app/` folder. A Roku has no browser engine, so the app is a
+BrightScript and SceneGraph rewrite (plan §2). This item lays the foundation the others build on: the folder, an app that installs and opens
+an empty screen, the install script, and the secrets rules TD-602 to TD-606 had to retrofit on the Tizen side, in place from the start.
+
+Action Items:
+
+- [ ] `roku-metrics-app/manifest` (title, version, `ui_resolutions=fhd`, `mm_icon_focus_fhd`, `splash_screen_fhd`), `source/main.brs`
+      and an empty `components/MainScene.xml`/`.brs` that shows the title and the clock; `images/` with the FHD icon (540×405) and splash
+      (1920×1080).
+- [ ] `roku_target.sh` (`ROKU_IP`, overridable from the environment, as `tv_target.sh`) and `deploy.sh`: zip into `ADAI_ROKU_STAGE_DIR`,
+      upload to `http://$ROKU_IP/plugin_install` with digest auth as `rokudev`, check the reply, launch over ECP
+      (`POST :8060/launch/dev`) unless `--no-launch` (plan §8).
+- [ ] The developer password from `ROKU_DEV_PASSWORD` or the ignored `roku-metrics-app/.roku_dev_password` (mode 600), never printed and
+      never in `curl`'s `argv` (a config on standard input instead). `.gitignore` covers it and the built zip.
+- [ ] Tests first: a shell test (`tests/scripts/roku_deploy_test.sh`, the harness and a stub `curl` on `PATH`) that `deploy.sh` packages
+      exactly the app's files, sends the password only through standard input, fails on an installer error reply, and honours
+      `--no-launch`; a Python test (as `test_tizen_app_folder.py`) that no password file or zip is tracked and both are ignored.
+- [ ] `roku-metrics-app/README.md` (what it is, developer mode, `deploy.sh`, one sideloaded app at a time).
+- [ ] Conventions (plan §9): `docs/development/reference/source/RokuMetricsApp.md`; `CLAUDE.md`'s reference-doc rule and file status
+      scope gain `roku-metrics-app/`; `scripts/check_file_status.py` learns the `.brs` globs and the `'` comment marker (with a test case).
+- [ ] Install it once on the owner's Roku (owner decision 2: the device, its address, developer mode and its password).
+
+Location in code: new `roku-metrics-app/`; `.gitignore`; `scripts/check_file_status.py`; `tests/CMakeLists.txt`.
+
+Files to Modify:
+
+- `roku-metrics-app/` (new), `.gitignore`, `scripts/check_file_status.py`, `tests/CMakeLists.txt`, `tests/scripts/` (new tests)
+- `CLAUDE.md`, `docs/development/reference/source/RokuMetricsApp.md` (new)
+
+Related: TD-609 to TD-615; TD-602 to TD-606 (archived, the Tizen side's secrets clean-up).
+
+### TD-609: Off-Device Tests for the Roku App and Shared Dashboard Fixtures
+
+| Priority | Status | Component | Created | Effort Estimate |
+|----------|--------|-----------|---------|------------------|
+| MEDIUM | Open — planned (owner decision first) | Roku / Testing | December 22, 2026 | 4-8 hours |
+
+Description:
+The Tizen dashboard's behaviour is pinned by 101 Node tests (`tests/tizen/`). The Roku app needs the same, mostly without a Roku, and the
+two apps need a way to stay in step: they show the same data by the same rules, written twice (plan §7). BrightScript can't run in Node on
+its own, so this needs an off-device interpreter, which brings npm packages the Tizen tests avoided on purpose (TD-049).
+
+Action Items:
+
+- [ ] Owner decision (plan §10, decision 1): allow `brs-engine` and `brighterscript` (`bsc`), pinned by exact version in
+      `tests/roku/package.json` with a lock file, installed by hand into an ignored `node_modules/`, for the Roku tests only
+      (recommended); or test the logic only on the device, with Rooibos.
+- [ ] `tests/roku/`: a runner that loads the real `roku-metrics-app/source/logic/*.brs` and runs BrightScript test files against them;
+      one ctest entry per file (`RokuBrsTests_<name>`), registered only when the tools are installed, as `TizenJsTests_*` need `node`.
+- [ ] A ctest entry that runs `bsc` over the whole app (syntax, undefined names, the SceneGraph XML), skipped without the tools.
+- [ ] `tests/fixtures/metrics_dashboard/`: recorded responses (a chatbot session; a LeJEPA session in its first epoch and later; sample-quality
+      reports with `null` statistics and missing splits; a session list; a 404) and, for each, what the display helpers must give.
+- [ ] Run the Tizen helpers against the same fixtures in `tests/tizen/` (no packages, as now), so a change to one app's rules fails the
+      other's tests until it follows.
+- [ ] Document the setup (`npm ci` in `tests/roku/`) in `CLAUDE.md`'s Running Tests and in RokuMetricsApp.md.
+
+Location in code: `tests/roku/` (new), `tests/fixtures/metrics_dashboard/` (new), `tests/tizen/`, `tests/CMakeLists.txt`.
+
+Files to Modify:
+
+- `tests/roku/` (new), `tests/fixtures/metrics_dashboard/` (new), `tests/tizen/*_test.js`, `tests/CMakeLists.txt`, `.gitignore`
+- `CLAUDE.md`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-049 (archived: the Tizen tests' no-npm rule), TD-608, TD-610.
+
+### TD-610: Roku App Settings, Polling and Display Logic
+
+| Priority | Status | Component | Created | Effort Estimate |
+|----------|--------|-----------|---------|------------------|
+| LOW | Open — planned | Roku / Metrics dashboard | December 22, 2026 | 8-12 hours |
+
+Description:
+Everything that decides what the Roku dashboard asks for and what it shows, ported from `tizen-metrics-app/js/app.js` (TizenMetricsApp.md
+§2–§5) into plain BrightScript in `source/logic/`, so TD-609's tests can run it off the device, plus the `Task` node that does the HTTP
+(`roUrlTransfer` can't run on SceneGraph's render thread). Plan §4's rows for settings and polling.
+
+Action Items:
+
+- [ ] Tests first, against TD-609's fixtures, then `logic/settings.brs`: `roRegistrySection` keys and defaults (`192.168.1.16`, `8081`,
+      Auto, `epochs`), `parsePollSetting()` (`0`/1000/2000/5000/10000, anything else Auto), `apiBase()`.
+- [ ] `logic/polling.brs`: `nextPollDelay()` (at least 5 s after 10 failures), `adaptPollInterval()` (`1000/sps`, 200–5000 ms, changed
+      when off by more than 10%, from 2 s), `sampleQualityDue()` (first poll, epoch change, 30 s).
+- [ ] `logic/display.brs`: `isLejepaSession()` (`current_predictor_loss >= 0` or a `lejepa-` prefix, not `my-lejepa-ish`),
+      `lejepaDisplay()`, `advancedText()`, `gateSummary()`, the colour bands (`applyRangeColor`, `applyGenQualColor`, `applyLRColor` and the
+      fixed ones) and the `—`/`DISABLED` rules, giving strings and colours, not nodes.
+- [ ] `components/MetricsTask`: one run per poll, the five requests in order with the same failure rules (#1 and #3 fail the poll, #2, #4 and
+      #5 come back `invalid`), a 5 s timeout each (`AsyncCancel()`), the HTTP status, and the generation it was started for.
+- [ ] MainScene's poll loop: one poll at a time, results of an older generation dropped, a 404 reopens the picker, the offline label and
+      retry count, the footer's delay.
+- [ ] Update RokuMetricsApp.md.
+
+Location in code: `roku-metrics-app/source/logic/`, `components/MetricsTask.*`, `components/MainScene.brs`.
+
+Files to Modify:
+
+- `roku-metrics-app/source/logic/{settings,polling,display}.brs` (new), `components/MetricsTask.{xml,brs}` (new), `components/MainScene.brs`
+- `tests/roku/`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-598, TD-599, TD-601 (archived: the Tizen rules this ports), TD-609.
+
+### TD-611: Roku Dashboard Screen, Both Layouts and the Remote
+
+| Priority | Status | Component | Created | Effort Estimate |
+|----------|--------|-----------|---------|------------------|
+| LOW | Open — planned | Roku / Metrics dashboard | December 22, 2026 | 8-12 hours |
+
+Description:
+The Roku dashboard's main screen: the header and the three columns of cards that `index.html` and `applyMetrics()` draw on Tizen, both
+layouts (chatbot and LeJEPA), and the remote, which on a Roku has no colour keys (plan §4, §5).
+
+Action Items:
+
+- [ ] `components/MetricCard`: label, value, sub-values, colour, and a short flash when the text changes (only when it changes, as
+      `setText()`).
+- [ ] MainScene's layout at 1920×1080: the header (session badge, connection dot and label, clock) and the three columns, fitting the screen
+      without a page scroll (plan §4, "Fitting the screen").
+- [ ] Both layouts from `logic/display.brs`: the `chatbot-only`/`lejepa-only` cards shown or hidden, `PREDICTOR LOSS`, the LeJEPA values,
+      `—` for the placeholder zeros.
+- [ ] The key map (plan §5, owner decision 4): Options opens Settings, Play/Pause refreshes, Rewind opens the picker, Fast-forward toggles
+      the chart mode, OK on a card opens its overlay, Back closes overlays in the Tizen order and leaves the app from the bare dashboard.
+- [ ] The focus map: each card's left/right/up/down neighbour, rebuilt when the layout changes, hidden cards skipped; tested off the device.
+- [ ] Update RokuMetricsApp.md and the README's key map.
+
+Location in code: `roku-metrics-app/components/MainScene.*`, `components/MetricCard.*`.
+
+Files to Modify:
+
+- `roku-metrics-app/components/{MainScene,MetricCard}.{xml,brs}`, `source/logic/` (the focus map)
+- `tests/roku/`, `roku-metrics-app/README.md`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-610, TD-612 to TD-614.
+
+### TD-612: Roku Session Picker and Settings
+
+| Priority | Status | Component | Created | Effort Estimate |
+|----------|--------|-----------|---------|------------------|
+| LOW | Open — planned | Roku / Metrics dashboard | December 22, 2026 | 4-6 hours |
+
+Description:
+The two overlays the Roku dashboard needs before it can show anything: the session picker (`GET /api/sessions`) and Settings (host, port,
+poll interval, chart mode), as `openPicker()`, `renderSessionList()` and the Settings overlay behave on Tizen (TizenMetricsApp.md §2).
+
+Action Items:
+
+- [ ] `components/SessionPicker`: training sessions first, `WATCHING`, `WORLD MODEL`, `TRAINING`/`IDLE`, epoch, loss (`Pred` for LeJEPA),
+      validation loss (`—` when 0); refetched every 5 s while open; a failed refresh keeps the last list; selecting stores the key and starts
+      polling. The sort and the row text in `logic/` with tests.
+- [ ] `components/SettingsDialog`: host and port through `StandardKeyboardDialog` (`KeyboardDialog` on firmware before Roku OS 10), the
+      URL preview, the interval (Auto, 1, 2, 5, 10 s) and chart-mode choices, opening on the interval chosen rather than the one in use;
+      Save stores and reconnects (or opens the picker with no session), Cancel and Back return to the picker when no session is selected.
+- [ ] Startup: with a stored session key start polling, else open the picker.
+- [ ] Update RokuMetricsApp.md.
+
+Location in code: `roku-metrics-app/components/{SessionPicker,SettingsDialog}.*`, `components/MainScene.brs`.
+
+Files to Modify:
+
+- `roku-metrics-app/components/{SessionPicker,SettingsDialog}.{xml,brs}` (new), `components/MainScene.brs`, `source/logic/`
+- `tests/roku/`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-598, TD-601 (archived), TD-611.
+
+### TD-613: Roku Loss Chart and Gauges
+
+| Priority | Status | Component | Created | Effort Estimate |
+|----------|--------|-----------|---------|------------------|
+| LOW | Open — planned | Roku / Metrics dashboard | December 22, 2026 | 8-12 hours |
+
+Description:
+SceneGraph has no canvas, so the Tizen app's `chart.js` and its canvas gauges can't be ported as they are. The chart becomes straight
+segments (rotated `Rectangle`s) and point markers, the gauges a dial and a rotated needle (plan §6).
+
+Action Items:
+
+- [ ] Tests first: `logic/chart_math.brs`: `chartSeries()`'s modes, legends and empty texts; the y range (finite values, 12% padding,
+      negatives kept), five grid lines to three decimals, at most ten x labels, each point's position, each segment's length and angle;
+      non-finite values as gaps; a lone point kept.
+- [ ] `components/LossChart`: reuses its nodes between redraws, redraws only when the series changed, shows the empty-state text.
+- [ ] `components/Gauge`: loss 0–6 (bands at 2, 4), perplexity 0–750 (50, 500), gradient norm 0–20 (1, 10); the needle eased over
+      300–800 ms with a `FloatFieldInterpolator`, an animation in progress replaced by the new one.
+- [ ] Wire both into the middle and right columns; update RokuMetricsApp.md.
+
+Location in code: `roku-metrics-app/source/logic/chart_math.brs`, `components/{LossChart,Gauge}.*`.
+
+Files to Modify:
+
+- `roku-metrics-app/source/logic/chart_math.brs` (new), `components/{LossChart,Gauge}.{xml,brs}` (new), `images/` (dial art if used)
+- `tests/roku/`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-600 (archived: the Tizen chart's lone point), TD-611, TD-615 (the drawing cost on the device).
+
+### TD-614: Roku Sample Quality Card and Lowest-Scoring Pairs
+
+| Priority | Status | Component | Created | Effort Estimate |
+|----------|--------|-----------|---------|------------------|
+| LOW | Open — planned | Roku / Metrics dashboard | December 22, 2026 | 3-5 hours |
+
+Description:
+The per-sample quality views TD-559 added to the Tizen dashboard (TizenMetricsApp.md §5), on the Roku: the Sample Quality card and the
+lowest-scoring pairs panel. A `Label` shows text as text, so the Tizen app's escaping isn't needed.
+
+Action Items:
+
+- [ ] Tests first: `logic/sample_quality.brs`: `latestSampleQuality()`, `sampleQualityDisplay()` (`LOSS · EPOCH 2`, `GENERATION · EPOCH 9`,
+      `NOT REPORTED`; mean, p10 and median on 0–100 with one decimal; `—` for `null` or a missing split; the colours), `clipText()` (160
+      characters).
+- [ ] The card (chatbot sessions only) and its fetch through TD-610's `sampleQualityDue()`, a failure or 404 keeping what is shown.
+- [ ] `components/LowestPairsPanel`: OK on the card opens it; validation pairs, else train, lowest first; the score, input and target in
+      two-line labels; Back returns to the card; `No pairs reported yet.` with none.
+- [ ] Update RokuMetricsApp.md.
+
+Location in code: `roku-metrics-app/source/logic/sample_quality.brs`, `components/LowestPairsPanel.*`, `components/MainScene.brs`.
+
+Files to Modify:
+
+- `roku-metrics-app/source/logic/sample_quality.brs` (new), `components/LowestPairsPanel.{xml,brs}` (new), `components/MainScene.brs`
+- `tests/roku/`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-559 (the Tizen side), TD-610, TD-611.
+
+### TD-615: Check the Roku App on a Roku and Write Its Install Guide
+
+| Priority | Status | Component | Created | Effort Estimate |
+|----------|--------|-----------|---------|------------------|
+| LOW | Open — planned (needs a Roku) | Roku / Metrics dashboard | December 22, 2026 | 3-5 hours |
+
+Description:
+What only a Roku can show: the drawing, focus, the keyboard dialog, timing and a real `metrics_api_server` over the LAN (plan §7, layer 4).
+Until this is done, every Roku file stays `experimental`.
+
+Action Items:
+
+- [ ] Walk the app on the owner's Roku against a real `metrics_api_server` with a chatbot session and a LeJEPA session (pushed by `curl` as
+      for TD-559's browser check): every card, both layouts, the picker, Settings, the chart in both modes, the gauges, the sample-quality
+      views, the key map, a stopped server (offline and recovery) and an evicted session (404). Script what ECP can drive
+      (`/keypress/...`, `/query/active-app`) so it can be rerun.
+- [ ] Compare a fixture's strings on the device with TD-609's off-device results (number formatting is where an interpreter can differ).
+- [ ] Measure a samples-mode chart redraw (about 400 nodes) on the device; cap the points or drop markers if it lags.
+- [ ] `roku-metrics-app/ROKU_INSTALL_GUIDE.md` from what was done (developer mode, the installer, troubleshooting); record the check in
+      RokuMetricsApp.md; set the files' status tags from what was checked.
+
+Location in code: `roku-metrics-app/`.
+
+Files to Modify:
+
+- `roku-metrics-app/ROKU_INSTALL_GUIDE.md` (new), `roku-metrics-app/README.md`, the `.brs` files' status tags
+- `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-559 (the same kind of check, on Tizen), TD-608 to TD-614.
+
 ---
 
 ## Resolved Items
@@ -5459,21 +5739,22 @@ When resolving a debt item:
 
 ### By Priority
 
-Recomputed December 21, 2026 from the 83 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
+Recomputed December 22, 2026 from the 91 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
 that list when an item moves or a new one is filed.
 
 |Priority|Count|Percentage|
 |----------|-------|------------|
 |High|7|8%|
-|Medium|19|23%|
-|Low|57|69%|
+|Medium|21|23%|
+|Low|63|69%|
 
-**Total Active Items:** 83
+**Total Active Items:** 91
 
 ### By Component
 
 |Component|Count|
 |----------------------|-------|
+|Roku / Metrics dashboard|7|
 |Tizen / Packaging|1|
 |Data / FtpDataServer|3|
 |GPU / Kernels|3|
@@ -5523,6 +5804,7 @@ that list when an item moves or a new one is filed.
 |Platform / PortableTime|1|
 |RAG / DocumentStore|1|
 |RLHF / RewardModel|1|
+|Roku / Testing|1|
 |Tizen / Metrics dashboard|1|
 |Tooling / File status standard|1|
 |Tooling / Toolchain|1|
@@ -5538,7 +5820,7 @@ that list when an item moves or a new one is filed.
 |Transformer / LLMEncoder|1|
 |World Model / SIGReg|1|
 
-**Total Estimated Effort (Active Items):** 231-398 hours as estimated (recomputed December 21, 2026; where an estimate adds
+**Total Estimated Effort (Active Items):** 273-464 hours as estimated (recomputed December 22, 2026; where an estimate adds
 retraining or other work, only its hours). Not counted, having no estimate in hours: TD-014 and
 TD-039 (none given), TD-171 and TD-563 (large: an architecture project and the retraining), TD-554 (1-2 days) and TD-573 (2-4 days,
 plus devices and a release).

@@ -456,7 +456,7 @@ already-resolved items kept as historical design-rationale footnotes, not pendin
 trusting a `grep TD-NNN` alone; its Recommended Execution Order says what to take next. Resolved items,
 with the history these rows used to carry, are in
 [TECHNICAL_DEBT_RESOLVED.md](docs/development/archive/TECHNICAL_DEBT_RESOLVED.md). Currently open items
-(83 on December 21, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
+(91 on December 22, 2026, one row each; HIGH in bold; "Left:" is the first open action item, with the
 reference doc that tracks it):
 
 | Tag | Description |
@@ -544,3 +544,11 @@ reference doc that tracks it):
 | TD-594 (MEDIUM) | A Download That Outlasts Its FTP Token Can't Be Retried. Left: Let a retry get a fresh token from the registry instead of logging in again with the expired one (and 4 more; until then raise `ftp_token_ttl_minutes`). See [DataTransport.md](docs/development/reference/source/DataTransport.md). |
 | TD-597 (MEDIUM) | A GPU Build Can't Train a Chatbot Without a GPU. Left: bind the device optimizer only when `GPUManager::is_available()` and fall back to the host path (and 1 more). See [ChatbotTrainer.md](docs/development/reference/source/ChatbotTrainer.md). |
 | TD-602 (MEDIUM) | Tizen Signing Keys and Keystore Passwords Are in Public Git History. History purged from both remotes December 20, 2026 (old-to-new hashes in `docs/development/archive/td602-commit-map.txt`); the leaked keys never signed the app. Left: the owner runs `tizen-metrics-app/certs/rekey_live_keystores.sh` (a new password for the live keystores), and asks GitHub Support to drop PR #1's ref (and 1 more). See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
+| TD-608 (MEDIUM) | Roku Metrics App Skeleton, Packaging and Sideload Install. Planned December 22, 2026 ([plan](docs/proposals/roku_metrics_app_plan.md)): the Tizen dashboard ported to a Roku in a new `roku-metrics-app/` folder (BrightScript and SceneGraph; a Roku has no browser). Left: the manifest, an empty `MainScene`, `deploy.sh` with the developer password kept out of git and `argv`, and the conventions for the new folder (and 3 more). |
+| TD-609 (MEDIUM) | Off-Device Tests for the Roku App and Shared Dashboard Fixtures. Planned. Left: owner decision: allow two pinned npm dev packages (`brs-engine`, `brighterscript`) for the Roku tests only, or test the logic on the device only (and 5 more). |
+| TD-610 (LOW) | Roku App Settings, Polling and Display Logic. Planned. Left: port `app.js`'s settings, polling and display rules to `roku-metrics-app/source/logic/`, tests first, and the HTTP `Task` node (and 4 more). |
+| TD-611 (LOW) | Roku Dashboard Screen, Both Layouts and the Remote. Planned. Left: the cards, the header, both layouts at 1920×1080 without a page scroll, and the key map with no colour keys (and 3 more). |
+| TD-612 (LOW) | Roku Session Picker and Settings. Planned. Left: the session picker and the Settings dialog, as on Tizen (and 2 more). |
+| TD-613 (LOW) | Roku Loss Chart and Gauges. Planned. Left: the chart from rotated `Rectangle` segments and markers (SceneGraph has no canvas), and the gauges (and 3 more). |
+| TD-614 (LOW) | Roku Sample Quality Card and Lowest-Scoring Pairs. Planned. Left: TD-559's two views on the Roku, tests first (and 3 more). |
+| TD-615 (LOW) | Check the Roku App on a Roku and Write Its Install Guide. Planned; needs a Roku. Left: walk every view on the owner's Roku against a real `metrics_api_server`, scripted over ECP where possible (and 3 more). |
