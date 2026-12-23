@@ -1,28 +1,44 @@
 ' @adai-status: experimental
-' @adai-version: 0.2.0
+' @adai-version: 0.3.0
 ' @adai-reviewed: 2026-12-22
 '
-' MainScene's behaviour. TD-608: the clock. TD-610: the poll loop. The rules are in source/logic/ (settings.brs,
-' polling.brs, display.brs), tested off the device; this file wires them to a Timer and MetricsTask: one poll at a
-' time, the next scheduled when it settles, an answer for an older generation dropped, a lost session (404) sends it
-' back to choosing a session. Back isn't handled, so on the bare dashboard it leaves the app (plan §5).
+' MainScene's behaviour. TD-608: the clock. TD-610: the poll loop. TD-611: the cards, both layouts, focus and the
+' remote. The rules are in source/logic/ (settings, polling, display, dashboard), tested off the device; this file
+' wires them to nodes, timers and MetricsTask. Back on the bare dashboard isn't handled, so Roku leaves the app.
 
 sub init()
+    setFont(m.top.findNode("title"), true, 40)
+    m.badge = m.top.findNode("badge")
+    setFont(m.badge, true, 24)
+    m.dot = m.top.findNode("connectionDot")
+    m.connection = m.top.findNode("connectionLabel")
+    setFont(m.connection, false, 24)
     m.clock = m.top.findNode("clock")
+    setFont(m.clock, false, 32)
+    m.status = m.top.findNode("status")
+    setFont(m.status, false, 20)
+    m.footer = m.top.findNode("footer")
+    setFont(m.footer, false, 20)
+
     m.clockTimer = m.top.findNode("clockTimer")
     m.clockTimer.observeField("fire", "updateClock")
     updateClock()
     m.clockTimer.control = "start"
+    m.noticeTimer = m.top.findNode("noticeTimer")
+    m.noticeTimer.observeField("fire", "clearNotice")
 
-    m.badge = m.top.findNode("badge")
-    m.dot = m.top.findNode("connectionDot")
-    m.connection = m.top.findNode("connectionLabel")
-    m.status = m.top.findNode("status")
-    m.footer = m.top.findNode("footer")
-    m.lines = {}
-    for each id in ["lossLine", "epochLine", "sampleLine", "secondLine", "lrLine", "gradLine", "throughputLine"]
-        m.lines[id] = m.top.findNode(id)
+    m.cards = {}
+    group = m.top.findNode("cards")
+    for each c in dashboardCards()
+        card = CreateObject("roSGNode", "MetricCard")
+        group.appendChild(card)
+        m.cards[c.id] = card
     end for
+    m.isLejepa = invalid
+    m.focusId = ""
+    applyLayout(false)
+    showCards(cardsDisplay(invalid, invalid, false, ""))
+    m.top.setFocus(true)
 
     m.registry = CreateObject("roRegistrySection", "adai")
     m.settings = loadSettings(m.registry)
@@ -34,11 +50,61 @@ sub init()
     if m.settings.sessionKey = "" then chooseSession() else startPolling()
 end sub
 
+' A named system font at a given size: the label gets its own Font node, whose size is then set.
+sub setFont(label as object, bold as boolean, size as integer)
+    if bold then label.font = "font:MediumBoldSystemFont" else label.font = "font:MediumSystemFont"
+    label.font.size = size
+end sub
+
 sub updateClock()
     now = CreateObject("roDateTime")
     now.ToLocalTime()
     m.clock.text = clockText(now.GetHours(), now.GetMinutes(), now.GetSeconds())
 end sub
+
+' --- Cards, layout and focus --------------------------------------------------------------------------------------
+
+sub applyLayout(isLejepa as boolean)
+    if m.isLejepa = isLejepa then return
+    m.isLejepa = isLejepa
+    m.layout = cardLayout(isLejepa)
+    m.focus = focusMap(m.layout)
+    for each id in m.cards
+        place = m.layout[id]
+        card = m.cards[id]
+        card.translation = [place.x, place.y]
+        card.w = place.w
+        card.h = place.h
+        card.visible = place.visible
+    end for
+    setFocusCard(keepFocus(m.focusId, m.layout))
+end sub
+
+sub setFocusCard(id as string)
+    if m.focusId <> "" and m.cards.DoesExist(m.focusId) then m.cards[m.focusId].focused = false
+    m.focusId = id
+    m.cards[id].focused = true
+end sub
+
+sub showCards(d as object)
+    for each id in m.cards
+        if m.layout[id].visible then m.cards[id].content = cardContent(id, d)
+    end for
+    m.badge.text = d.badge.text
+    if d.badge.active then m.badge.color = levelColor("good") else m.badge.color = "0x8B949EFF"
+end sub
+
+sub notice(text as string)
+    m.status.text = text
+    m.noticeTimer.control = "stop"
+    m.noticeTimer.control = "start"
+end sub
+
+sub clearNotice()
+    m.status.text = ""
+end sub
+
+' --- Connection and polling (TD-610) ------------------------------------------------------------------------------
 
 sub setConnection(status as string, label as string)
     colors = { connected: "0x3FB950FF", connecting: "0xD29922FF", disconnected: "0xF85149FF" }
@@ -79,7 +145,7 @@ sub startPolling()
     m.pollTimer.control = "stop"
     m.pollTimer.unobserveField("fire")
     m.pollTimer.observeField("fire", "poll")
-    m.status.text = "Watching " + m.settings.sessionKey + " on " + apiBase(m.settings)
+    notice("Watching " + m.settings.sessionKey + " on " + apiBase(m.settings))
     poll()
 end sub
 
@@ -108,35 +174,50 @@ sub onPollResult(event as object)
         chooseSession()
         return
     end if
-    if out.outcome = "ok" then showSummary(result)
+    if out.outcome = "ok"
+        applyLayout(result.isLejepa)
+        showCards(cardsDisplay(result.current, result.lejepa, result.isLejepa, m.settings.sessionKey))
+    end if
     m.pollTimer.duration = out.delay / 1000
     m.pollTimer.control = "start"
     m.footer.text = pollLabel(m.poller)
 end sub
 
-' A few headline values until the cards (TD-611).
-sub showSummary(result as object)
-    d = cardsDisplay(result.current, result.lejepa, result.isLejepa, m.settings.sessionKey)
-    m.badge.text = d.badge.text
-    setLine("lossLine", d.lossLabel.text + "  " + d.loss.text, d.loss.level)
-    setLine("epochLine", "Epoch " + d.epoch.text + "    " + d.epochSub.text, "")
-    setLine("sampleLine", "Sample " + d.sample.text + "    " + d.sampleSub.text, "")
-    if result.isLejepa
-        setLine("secondLine", "SIGReg loss  " + d.sigregLoss.text + "    masking " + d.maskingRatio.text, "")
-    else
-        setLine("secondLine", "Validation loss  " + d.valLoss.text, d.valLoss.level)
-    end if
-    setLine("lrLine", "Learning rate  " + d.lr.text, d.lr.level)
-    setLine("gradLine", "Gradient norm  " + d.gradNorm.text, d.gradNorm.level)
-    setLine("throughputLine", "Throughput  " + d.throughput.text + " samples/s    ETA " + d.eta.text, "")
-end sub
-
-sub setLine(id as string, text as string, level as string)
-    label = m.lines[id]
-    label.text = text
-    label.color = levelColor(level)
-end sub
+' --- The remote (plan §5) -----------------------------------------------------------------------------------------
 
 function onKeyEvent(key as string, press as boolean) as boolean
+    if not press then return false
+    action = keyAction(key, "", m.settings.sessionKey <> "")
+    if action = "move"
+        target = m.focus[m.focusId][LCase(key)]
+        if target <> invalid then setFocusCard(target)
+        return true
+    end if
+    if action = "activate" then action = activateAction(m.focusId)
+    if action = "refresh"
+        if m.settings.sessionKey <> ""
+            m.pollTimer.control = "stop"
+            poll()
+        end if
+        return true
+    end if
+    if action = "toggleChart"
+        if m.settings.chart = "samples" then m.settings.chart = "epochs" else m.settings.chart = "samples"
+        saveSettings(m.registry, m.settings)
+        notice("Chart: " + m.settings.chart + " (the chart itself is TD-613)")
+        return true
+    end if
+    if action = "openSettings"
+        notice("Settings isn't built yet (TD-612)")
+        return true
+    end if
+    if action = "openPicker"
+        notice("The session picker isn't built yet (TD-612)")
+        return true
+    end if
+    if action = "openPairs"
+        notice("The lowest-scoring pairs aren't built yet (TD-614)")
+        return true
+    end if
     return false
 end function

@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (527 on December 22, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (528 on December 22, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,45 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-611: Roku Dashboard Screen, Both Layouts and the Remote
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 22, 2026 | Roku / Metrics dashboard | Code (LOW, created December 22, 2026) |
+
+Description:
+The Roku dashboard's main screen: the header and the three columns of cards that `index.html` and `applyMetrics()` draw on Tizen, both
+layouts (chatbot and LeJEPA), and the remote, which on a Roku has no colour keys (plan §4, §5).
+
+Action Items:
+
+- [x] `components/MetricCard`: label, value, sub-values, colour, and a short flash when the text changes (only when it changes, as
+      `setText()`). (`cardsDisplay()` in `display.brs`, TD-610, already gives every card's text and colour level; MainScene's interim
+      `showSummary()` lines go.) (Done: `MetricCard` draws `cardContent()`'s title, hint, value, sub line, bar and stat rows;
+      the value fades in over 0.5 s only when its text changes.)
+- [x] MainScene's layout at 1920×1080: the header (session badge, connection dot and label, clock) and the three columns, fitting the screen
+      without a page scroll (plan §4, "Fitting the screen"). (Done: `cardLayout()` in the new `dashboard.brs`; every card fits and none
+      overlap, tested, and checked in the simulator's screenshots.)
+- [x] Both layouts from `logic/display.brs`: the `chatbot-only`/`lejepa-only` cards shown or hidden, `PREDICTOR LOSS`, the LeJEPA values,
+      `—` for the placeholder zeros. (Done; the SIGReg and variance cards take the validation and perplexity cards' places. A second
+      deliberate difference from Tizen: the server's FLT_MAX "no best validation loss yet" is a dash.)
+- [x] The key map (plan §5, owner decision 4): Options opens Settings, Play/Pause refreshes, Rewind opens the picker, Fast-forward toggles
+      the chart mode, OK on a card opens its overlay, Back closes overlays in the Tizen order and leaves the app from the bare dashboard.
+      (Done: `keyAction()` and `activateAction()`, tested for the dashboard and every overlay. The overlays don't exist yet, so Options,
+      Rewind and OK on Session Totals or Sample Quality show a notice; opening them moved to TD-612 and TD-614.)
+- [x] The focus map: each card's left/right/up/down neighbour, rebuilt when the layout changes, hidden cards skipped; tested off the device. (Done: `focusMap()` and
+      `keepFocus()`.)
+- [x] Update RokuMetricsApp.md and the README's key map. (Done.)
+
+Location in code: `roku-metrics-app/components/MainScene.*`, `components/MetricCard.*`.
+
+Files to Modify:
+
+- `roku-metrics-app/components/{MainScene,MetricCard}.{xml,brs}`, `source/logic/` (the focus map)
+- `tests/roku/`, `roku-metrics-app/README.md`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-610, TD-612 to TD-614.
 
 ### TD-610: Roku App Settings, Polling and Display Logic
 

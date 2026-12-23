@@ -1,0 +1,139 @@
+' @adai-status: experimental
+' @adai-version: 0.1.0
+' @adai-reviewed: 2026-12-22
+'
+' MetricCard's drawing (TD-611). What to show comes from cardContent() (source/logic/dashboard.brs), tested off the
+' device; this file only places labels. Fonts are sized for the 1920x1080 (fhd) coordinate space.
+
+sub init()
+    m.border = m.top.findNode("border")
+    m.bg = m.top.findNode("bg")
+    m.title = m.top.findNode("title")
+    m.hint = m.top.findNode("hint")
+    m.value = m.top.findNode("value")
+    m.sub = m.top.findNode("sub")
+    m.barTrack = m.top.findNode("barTrack")
+    m.barFill = m.top.findNode("barFill")
+    m.stats = m.top.findNode("stats")
+    m.flash = m.top.findNode("flash")
+    m.lastValue = invalid
+    setFont(m.title, true, 22)
+    setFont(m.hint, false, 20)
+    setFont(m.sub, false, 22)
+    resize()
+end sub
+
+' A named system font at a given size: the label gets its own Font node, whose size is then set.
+sub setFont(label as object, bold as boolean, size as integer)
+    if bold then label.font = "font:MediumBoldSystemFont" else label.font = "font:MediumSystemFont"
+    label.font.size = size
+end sub
+
+sub resize()
+    w = m.top.w
+    h = m.top.h
+    m.border.width = w
+    m.border.height = h
+    m.bg.width = w - 4
+    m.bg.height = h - 4
+    m.title.width = w - 40
+    m.hint.width = w - 40
+    m.value.width = w - 40
+    m.sub.width = w - 40
+    m.barTrack.translation = [20, h - 18]
+    m.barTrack.width = w - 40
+    m.barFill.translation = [20, h - 18]
+    render()
+end sub
+
+sub showFocus()
+    if m.top.focused then m.border.color = "0x58A6FFFF" else m.border.color = "0x30363DFF"
+end sub
+
+sub render()
+    c = m.top.content
+    if c = invalid or c.title = invalid then return
+    w = m.top.w
+    m.title.text = c.title
+    m.hint.text = c.hint
+    if c.hint = "ENABLED" then m.hint.color = levelColor("good") else m.hint.color = "0x484F58FF"
+
+    y = 46
+    hasValue = type(c.value) = "roAssociativeArray"
+    m.value.visible = hasValue
+    if hasValue
+        compact = c.sub <> "" or c.bar >= 0
+        if c.big
+            setFont(m.value, true, 64)
+        else if compact
+            setFont(m.value, true, 36)
+        else
+            setFont(m.value, true, 44)
+        end if
+        m.value.text = c.value.text
+        m.value.color = levelColor(c.value.level)
+        if m.lastValue <> invalid and m.lastValue <> c.value.text then m.flash.control = "start"
+        m.lastValue = c.value.text
+        if c.big
+            y = 118
+        else if compact
+            y = 90
+        else
+            y = 98
+        end if
+    end if
+
+    m.sub.text = c.sub
+    m.sub.visible = c.sub <> ""
+    m.sub.translation = [20, y - 6]
+
+    showBar = c.bar >= 0
+    m.barTrack.visible = showBar
+    m.barFill.visible = showBar
+    if showBar
+        fill = c.bar
+        if fill > 1 then fill = 1
+        m.barFill.width = (w - 40) * fill
+    end if
+
+    ' Stats: below the value for big cards and cards with no value; in the right half beside a normal value, unless a
+    ' label is too long for half a card ("STDDEV ACROSS DIRECTIONS").
+    longest = 0
+    for each s in c.stats
+        if Len(s.label) > longest then longest = Len(s.label)
+    end for
+    beside = hasValue and not c.big and c.stats.count() > 0 and longest <= 16
+    if beside then left = Int(w / 2) else left = 20
+    if beside then top = 50 else top = y
+    rowH = 26
+    if c.stats.count() > 4 then rowH = 29
+    if not hasValue then top = 50
+    drawStats(c.stats, left, top, w - 20 - left, rowH)
+end sub
+
+' One label/value row per stat, reusing the Label nodes between redraws.
+sub drawStats(stats as object, left as integer, top as integer, width as integer, rowH as integer)
+    need = stats.count() * 2
+    while m.stats.getChildCount() < need
+        l = CreateObject("roSGNode", "Label")
+        setFont(l, false, 21)
+        m.stats.appendChild(l)
+    end while
+    for i = 0 to m.stats.getChildCount() - 1
+        m.stats.getChild(i).visible = i < need
+    end for
+    for i = 0 to stats.count() - 1
+        s = stats[i]
+        name = m.stats.getChild(i * 2)
+        val = m.stats.getChild(i * 2 + 1)
+        name.text = s.label
+        name.color = "0x8B949EFF"
+        name.translation = [left, top + i * rowH]
+        name.width = width
+        val.text = s.text
+        val.color = levelColor(s.level)
+        val.translation = [left, top + i * rowH]
+        val.width = width
+        val.horizAlign = "right"
+    end for
+end sub

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  One dashboard card (TD-611): a title, an optional hint, an optional value (coloured by its level, flashing briefly
+  when its text changes), a sub line, a progress bar, and rows of label/value stats. `content` is cardContent()'s
+  result (source/logic/dashboard.brs); MainScene sets `w`, `h` and `focused`.
+-->
+<component name="MetricCard" extends="Group">
+    <interface>
+        <field id="content" type="assocarray" onChange="render" />
+        <field id="w" type="integer" value="520" onChange="resize" />
+        <field id="h" type="integer" value="128" onChange="resize" />
+        <field id="focused" type="boolean" value="false" onChange="showFocus" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/MetricCard.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/clock.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/format.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/display.brs" />
+    <children>
+        <Rectangle id="border" color="0x30363DFF" />
+        <Rectangle id="bg" translation="[2,2]" color="0x161B22FF" />
+        <Label id="title" translation="[20,14]" color="0x8B949EFF" />
+        <Label id="hint" translation="[20,16]" horizAlign="right" color="0x484F58FF" />
+        <Label id="value" translation="[20,42]" color="0xE6EDF3FF" />
+        <Label id="sub" color="0x8B949EFF" />
+        <Rectangle id="barTrack" height="6" color="0x30363DFF" visible="false" />
+        <Rectangle id="barFill" height="6" color="0x58A6FFFF" visible="false" />
+        <Group id="stats" />
+        <Animation id="flash" duration="0.5" repeat="false">
+            <FloatFieldInterpolator key="[0.0, 1.0]" keyValue="[0.35, 1.0]" fieldToInterp="value.opacity" />
+        </Animation>
+    </children>
+</component>

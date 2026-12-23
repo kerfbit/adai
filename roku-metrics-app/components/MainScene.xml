@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-  The Roku dashboard's one scene. TD-608: the title and the clock. TD-610: polling, through MetricsTask, with the
-  connection status, the session badge, a few headline values and the poll footer. The cards, overlays, chart and
-  gauges arrive with TD-611 to TD-614; until the session picker (TD-612) it watches the stored session, else the
-  first one training.
+  The Roku dashboard's one scene. TD-608: the title and the clock. TD-610: polling through MetricsTask. TD-611: the
+  header and the three columns of cards (source/logic/dashboard.brs), both layouts, focus and the remote's key map.
+  The chart and gauges (TD-613), Settings and the session picker (TD-612) and the sample-quality views (TD-614) are
+  still to come; until the picker it watches the stored session, else the first one training.
 -->
 <component name="MainScene" extends="Scene">
     <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
@@ -12,28 +12,19 @@
     <script type="text/brightscript" uri="pkg:/source/logic/settings.brs" />
     <script type="text/brightscript" uri="pkg:/source/logic/display.brs" />
     <script type="text/brightscript" uri="pkg:/source/logic/polling.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/dashboard.brs" />
     <children>
         <Rectangle id="background" width="1920" height="1080" color="0x0D1117FF" />
-        <Label id="title" translation="[96,56]" text="ADAI TRAINING METRICS"
-               font="font:LargeBoldSystemFont" color="0xE6EDF3FF" />
-        <Label id="badge" translation="[96,128]" width="900" font="font:SmallBoldSystemFont" color="0x8B949EFF" />
-        <Rectangle id="connectionDot" translation="[1100,76]" width="18" height="18" color="0x8B949EFF" />
-        <Label id="connectionLabel" translation="[1130,64]" width="360" font="font:SmallSystemFont"
-               color="0x8B949EFF" text="Starting" />
-        <Label id="clock" translation="[1424,64]" width="400" horizAlign="right"
-               font="font:MediumSystemFont" color="0x8B949EFF" />
-        <Label id="status" translation="[96,240]" width="1728" font="font:MediumSystemFont" color="0x8B949EFF" />
-        <LayoutGroup id="summary" translation="[96,320]" itemSpacings="[18]">
-            <Label id="lossLine" font="font:LargeSystemFont" color="0xE6EDF3FF" />
-            <Label id="epochLine" font="font:MediumSystemFont" color="0xE6EDF3FF" />
-            <Label id="sampleLine" font="font:MediumSystemFont" color="0xE6EDF3FF" />
-            <Label id="secondLine" font="font:MediumSystemFont" color="0xE6EDF3FF" />
-            <Label id="lrLine" font="font:MediumSystemFont" color="0xE6EDF3FF" />
-            <Label id="gradLine" font="font:MediumSystemFont" color="0xE6EDF3FF" />
-            <Label id="throughputLine" font="font:MediumSystemFont" color="0xE6EDF3FF" />
-        </LayoutGroup>
-        <Label id="footer" translation="[96,1000]" width="1728" font="font:SmallSystemFont" color="0x484F58FF" />
+        <Label id="title" translation="[64,36]" text="ADAI TRAINING METRICS" color="0xE6EDF3FF" />
+        <Label id="badge" translation="[64,100]" width="1000" color="0x8B949EFF" />
+        <Rectangle id="connectionDot" translation="[1180,58]" width="18" height="18" color="0x8B949EFF" />
+        <Label id="connectionLabel" translation="[1210,48]" width="400" color="0x8B949EFF" text="Starting" />
+        <Label id="clock" translation="[1556,44]" width="300" horizAlign="right" color="0x8B949EFF" />
+        <Group id="cards" />
+        <Label id="status" translation="[64,1046]" width="1100" color="0x8B949EFF" />
+        <Label id="footer" translation="[1176,1046]" width="680" horizAlign="right" color="0x484F58FF" />
         <Timer id="clockTimer" repeat="true" duration="1" />
         <Timer id="pollTimer" repeat="false" duration="2" />
+        <Timer id="noticeTimer" repeat="false" duration="4" />
     </children>
 </component>

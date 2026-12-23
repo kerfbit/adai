@@ -1,12 +1,13 @@
 ' @adai-status: experimental
-' @adai-version: 0.1.0
+' @adai-version: 0.2.0
 ' @adai-reviewed: 2026-12-22
 '
 ' What the dashboard shows (TD-610): the Tizen app's display rules (tizen-metrics-app/js/app.js, TizenMetricsApp.md
 ' §4) as strings and colour levels, not nodes. isLejepaSession(), lejepaDisplay(), advancedText() and gateSummary()
 ' are held to the Tizen helpers by the shared fixtures; cardsDisplay() and the bands are applyMetrics()'s rules,
-' tested in tests/roku/display_test.brs. One deliberate difference: a dash is never coloured (Tizen colours a
-' missing activation saturation green). Pure BrightScript, no SceneGraph; uses format.brs.
+' tested in tests/roku/display_test.brs. Two deliberate differences: a dash is never coloured (Tizen colours a
+' missing activation saturation green), and the server's FLT_MAX "no best validation loss yet" is a dash (Tizen shows
+' the number). Pure BrightScript, no SceneGraph; uses format.brs.
 
 ' A LeJEPA world-model session: a predictor loss >= 0, or a key starting "lejepa-" (a LeJEPA pass reports its
 ' predictor loss only at epoch end, so it is -1 through the first epoch).
@@ -199,7 +200,11 @@ function cardsDisplay(current as dynamic, lejepaData as dynamic, lejepa as boole
 
     vl = num(c, "current_validation_loss")
     d.valLoss = cardText(fmt(vl), rangeLevel(vl, 2.5, 5.0))
-    d.bestValLoss = cardText(fmt(num(c, "best_validation_loss")))
+    ' The server reports "no best validation loss yet" as FLT_MAX (3.4e38); a long decimal form of it can overflow to
+    ' 9.2e18 when parsed. No real loss is that large, so anything from 1e15 up is the dash (Tizen shows the raw number).
+    bvl = num(c, "best_validation_loss")
+    if bvl <> invalid and bvl >= 1e15 then bvl = invalid
+    d.bestValLoss = cardText(fmt(bvl))
     d.runningValLoss = cardText(fmt(num(c, "running_validation_loss")))
 
     lj = lejepaDisplay(c, lejepaData)

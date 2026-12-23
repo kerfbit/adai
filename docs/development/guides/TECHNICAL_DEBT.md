@@ -6,9 +6,9 @@ are in [TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md).
 ## Overview
 
 **Last Updated:** December 22, 2026
-**Active Items:** 88 (7 high, 19 medium, 62 low)
+**Active Items:** 87 (7 high, 19 medium, 61 low)
 **Future Enhancements:** 16 open (19 listed: 1 withdrawn, 1 done, 1 moot)
-**Resolved Items:** 527 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
+**Resolved Items:** 528 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
 **Deferred Decisions:** 3
 
 **How items move (November 14, 2026).** An item stays here while any of its action items is open, a fix that has landed in code
@@ -17,18 +17,22 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 2026, 253 items whose fixes had landed with nothing left to do moved there, together with the dated notes in this overview about
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
-**Where things stand.** Of the 88 open items:
+**Where things stand.** Of the 87 open items:
 - **24 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
   retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); 7 on Android
   releases and devices, a TV, the Samsung developer account (TD-602), a deployment cutover and a walk-through against a live server; and
   TD-615 on a Roku.
-- **64 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+- **63 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
+
+**December 22, 2026:** Closed [TD-611](../archive/TECHNICAL_DEBT_RESOLVED.md#td-611-roku-dashboard-screen-both-layouts-and-the-remote) (LOW): the Roku dashboard shows the Tizen header and three columns of
+cards in both layouts, with focus and the key map, checked in the simulator's screenshots. Opening Settings, the picker and the
+pairs panel from their keys moved to TD-612 and TD-614.
 
 **December 22, 2026:** Closed [TD-610](../archive/TECHNICAL_DEBT_RESOLVED.md#td-610-roku-app-settings-polling-and-display-logic) (LOW): `roku-metrics-app/source/logic/` has the Tizen dashboard's
 settings, number formatting, display rules and poller, `MetricsTask` does the HTTP, and MainScene polls the chosen session. Eleven
@@ -322,7 +326,7 @@ verified TD-387 at the cache level and TD-389's SYCL findings; both were amended
 
 ## Recommended Execution Order
 
-Rewritten November 14, 2026 for the open items (88 since TD-608 to TD-615 and TD-591 to TD-607 were filed and TD-610, TD-609, TD-608, TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
+Rewritten November 14, 2026 for the open items (87 since TD-608 to TD-615 and TD-591 to TD-607 were filed and TD-611, TD-610, TD-609, TD-608, TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
 appear twice, where a run and code work are split. The earlier order, a log of the training-fix, data-delivery, trainer-speed, model-features, metrics and generation runs and of the
 per-file tiers, is in the archive's [archived execution-order notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-execution-order-notes).
 Re-derive this order when items move rather than trusting it blindly.
@@ -429,7 +433,7 @@ as TD-426 and TD-467 were:
 The Roku dashboard ([plan](../../proposals/roku_metrics_app_plan.md), filed December 22, 2026), in this order:
 - Done: [TD-608](../archive/TECHNICAL_DEBT_RESOLVED.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (the folder, an app that installs, `deploy.sh`), closed December 22, 2026.
 - Done: [TD-609](../archive/TECHNICAL_DEBT_RESOLVED.md#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) (off-device tests and the shared fixtures), closed December 22, 2026.
-- Done: [TD-610](../archive/TECHNICAL_DEBT_RESOLVED.md#td-610-roku-app-settings-polling-and-display-logic) (settings, polling, the display rules); next [TD-611](#td-611-roku-dashboard-screen-both-layouts-and-the-remote) (LOW): the main screen, both layouts and the key map.
+- Done: [TD-610](../archive/TECHNICAL_DEBT_RESOLVED.md#td-610-roku-app-settings-polling-and-display-logic) and [TD-611](../archive/TECHNICAL_DEBT_RESOLVED.md#td-611-roku-dashboard-screen-both-layouts-and-the-remote) (settings, polling, display rules; the main screen, both layouts and the key map).
 - [TD-612](#td-612-roku-session-picker-and-settings) (LOW, picker and Settings), [TD-613](#td-613-roku-loss-chart-and-gauges) (LOW, chart and gauges) and [TD-614](#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) (LOW, sample quality), in any order once TD-611 is in.
 - [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (LOW): the check on a Roku and the install guide, last.
 
@@ -536,7 +540,6 @@ The Tizen packaging and signing scripts' items (TD-604 to TD-607) closed Decembe
   - [TD-594: A Download That Outlasts Its FTP Token Can't Be Retried](#td-594-a-download-that-outlasts-its-ftp-token-cant-be-retried)
   - [TD-597: A GPU Build Can't Train a Chatbot Without a GPU](#td-597-a-gpu-build-cant-train-a-chatbot-without-a-gpu)
   - [TD-602: Tizen Signing Keys and Keystore Passwords Are in Public Git History](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history)
-  - [TD-611: Roku Dashboard Screen, Both Layouts and the Remote](#td-611-roku-dashboard-screen-both-layouts-and-the-remote)
   - [TD-612: Roku Session Picker and Settings](#td-612-roku-session-picker-and-settings)
   - [TD-613: Roku Loss Chart and Gauges](#td-613-roku-loss-chart-and-gauges)
   - [TD-614: Roku Sample Quality Card and Lowest-Scoring Pairs](#td-614-roku-sample-quality-card-and-lowest-scoring-pairs)
@@ -4961,39 +4964,6 @@ Location in code: `tizen-metrics-app/certs/` (history), `.gitignore`.
 
 Related: TD-603 (archived: the passwords taken out of tracked files), TD-606.
 
-### TD-611: Roku Dashboard Screen, Both Layouts and the Remote
-
-| Priority | Status | Component | Created | Effort Estimate |
-|----------|--------|-----------|---------|------------------|
-| LOW | Open — planned | Roku / Metrics dashboard | December 22, 2026 | 8-12 hours |
-
-Description:
-The Roku dashboard's main screen: the header and the three columns of cards that `index.html` and `applyMetrics()` draw on Tizen, both
-layouts (chatbot and LeJEPA), and the remote, which on a Roku has no colour keys (plan §4, §5).
-
-Action Items:
-
-- [ ] `components/MetricCard`: label, value, sub-values, colour, and a short flash when the text changes (only when it changes, as
-      `setText()`). (`cardsDisplay()` in `display.brs`, TD-610, already gives every card's text and colour level; MainScene's interim
-      `showSummary()` lines go.)
-- [ ] MainScene's layout at 1920×1080: the header (session badge, connection dot and label, clock) and the three columns, fitting the screen
-      without a page scroll (plan §4, "Fitting the screen").
-- [ ] Both layouts from `logic/display.brs`: the `chatbot-only`/`lejepa-only` cards shown or hidden, `PREDICTOR LOSS`, the LeJEPA values,
-      `—` for the placeholder zeros.
-- [ ] The key map (plan §5, owner decision 4): Options opens Settings, Play/Pause refreshes, Rewind opens the picker, Fast-forward toggles
-      the chart mode, OK on a card opens its overlay, Back closes overlays in the Tizen order and leaves the app from the bare dashboard.
-- [ ] The focus map: each card's left/right/up/down neighbour, rebuilt when the layout changes, hidden cards skipped; tested off the device.
-- [ ] Update RokuMetricsApp.md and the README's key map.
-
-Location in code: `roku-metrics-app/components/MainScene.*`, `components/MetricCard.*`.
-
-Files to Modify:
-
-- `roku-metrics-app/components/{MainScene,MetricCard}.{xml,brs}`, `source/logic/` (the focus map)
-- `tests/roku/`, `roku-metrics-app/README.md`, `docs/development/reference/source/RokuMetricsApp.md`
-
-Related: TD-610, TD-612 to TD-614.
-
 ### TD-612: Roku Session Picker and Settings
 
 | Priority | Status | Component | Created | Effort Estimate |
@@ -5014,6 +4984,9 @@ Action Items:
       URL preview, the interval (Auto, 1, 2, 5, 10 s) and chart-mode choices, opening on the interval chosen rather than the one in use;
       Save stores and reconnects (or opens the picker with no session), Cancel and Back return to the picker when no session is selected.
 - [ ] Startup: with a stored session key start polling, else open the picker.
+- [ ] Open the overlays from their keys: Options opens Settings, Rewind and OK on Session Totals open the picker. Today MainScene's
+      `onKeyEvent()` shows a notice for `openSettings`/`openPicker` (TD-611); pass the open overlay to `keyAction()`, which already
+      gives each overlay's keys (tested), and let the overlay's list handle `none`.
 - [ ] A lost session (404) opens the picker: today MainScene's `onPollResult()` clears the key and calls the interim `chooseSession()`
       (TD-610); replace that, and `firstTrainingSession()`, with the picker.
 - [ ] Update RokuMetricsApp.md.
@@ -5072,7 +5045,8 @@ Action Items:
       `NOT REPORTED`; mean, p10 and median on 0–100 with one decimal; `—` for `null` or a missing split; the colours), `clipText()` (160
       characters).
 - [ ] The card (chatbot sessions only) and its fetch through TD-610's `sampleQualityDue()`, a failure or 404 keeping what is shown.
-- [ ] `components/LowestPairsPanel`: OK on the card opens it; validation pairs, else train, lowest first; the score, input and target in
+- [ ] `components/LowestPairsPanel`: OK on the card opens it (MainScene shows a notice for `openPairs` today, TD-611; `keyAction()`
+      already gives the panel's keys); validation pairs, else train, lowest first; the score, input and target in
       two-line labels; Back returns to the card; `No pairs reported yet.` with none.
 - [ ] Update RokuMetricsApp.md.
 
@@ -5645,22 +5619,22 @@ When resolving a debt item:
 
 ### By Priority
 
-Recomputed December 22, 2026 from the 88 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
+Recomputed December 22, 2026 from the 87 `### TD-NNN` entries under [Active Technical Debt](#active-technical-debt). Re-derive it from
 that list when an item moves or a new one is filed.
 
 |Priority|Count|Percentage|
 |----------|-------|------------|
 |High|7|8%|
 |Medium|19|22%|
-|Low|62|70%|
+|Low|61|70%|
 
-**Total Active Items:** 88
+**Total Active Items:** 87
 
 ### By Component
 
 |Component|Count|
 |----------------------|-------|
-|Roku / Metrics dashboard|5|
+|Roku / Metrics dashboard|4|
 |Tizen / Packaging|1|
 |Data / FtpDataServer|3|
 |GPU / Kernels|3|
@@ -5725,7 +5699,7 @@ that list when an item moves or a new one is filed.
 |Transformer / LLMEncoder|1|
 |World Model / SIGReg|1|
 
-**Total Estimated Effort (Active Items):** 257-438 hours as estimated (recomputed December 22, 2026; where an estimate adds
+**Total Estimated Effort (Active Items):** 249-426 hours as estimated (recomputed December 22, 2026; where an estimate adds
 retraining or other work, only its hours). Not counted, having no estimate in hours: TD-014 and
 TD-039 (none given), TD-171 and TD-563 (large: an architecture project and the retraining), TD-554 (1-2 days) and TD-573 (2-4 days,
 plus devices and a release).

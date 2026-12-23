@@ -1669,6 +1669,7 @@ if(NODE_EXECUTABLE)
         display_test.brs
         polling_test.brs
         poll_run_test.brs
+        dashboard_test.brs
     )
         string(REPLACE "_test.brs" "" _brs_test_name "${_brs_test}")
         add_test(NAME RokuBrsTests_${_brs_test_name}
