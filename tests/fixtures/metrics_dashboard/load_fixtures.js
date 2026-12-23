@@ -61,6 +61,24 @@ function loadFixtures(dir = FIXTURE_DIR) {
     });
 }
 
+/** Every response under `dir`/responses, keyed "<dir>/<file>" without .json, references resolved. */
+function loadResponses(dir = FIXTURE_DIR) {
+    const root = path.join(dir, 'responses');
+    const out = {};
+    const walk = (sub) => {
+        for (const e of fs.readdirSync(path.join(root, sub), { withFileTypes: true })) {
+            const rel = sub ? `${sub}/${e.name}` : e.name;
+            if (e.isDirectory()) walk(rel);
+            else if (e.name.endsWith('.json')) {
+                const name = rel.slice(0, -'.json'.length);
+                out[name] = resolve({ $response: name }, dir, name);
+            }
+        }
+    };
+    if (fs.existsSync(root)) walk('');
+    return out;
+}
+
 /** JSON-style equality, as described above. Returns null when equal, else a short description of the first difference. */
 function jsonDifference(actual, expected, at = '') {
     const norm = (v) => (v === undefined || (typeof v === 'number' && !Number.isFinite(v)) ? null : v);
@@ -98,4 +116,4 @@ function jsonDifference(actual, expected, at = '') {
     return actual === expected ? null : `${at || 'value'}: ${JSON.stringify(actual)} != ${JSON.stringify(expected)}`;
 }
 
-module.exports = { FIXTURE_DIR, loadFixtures, jsonDifference };
+module.exports = { FIXTURE_DIR, loadFixtures, loadResponses, jsonDifference };

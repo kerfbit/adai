@@ -5,7 +5,7 @@
   "function": "isLejepaSession",
   "needs": []
  },
- "roku": null,
+ "roku": "isLejepaSession",
  "cases": [
   {
    "name": "a chatbot session",

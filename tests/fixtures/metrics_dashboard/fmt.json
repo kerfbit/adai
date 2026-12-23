@@ -1,0 +1,120 @@
+{
+ "helper": "fmt",
+ "description": "A number to a fixed number of decimals (4 by default), as JavaScript's toFixed; no value is the dash.",
+ "tizen": {
+  "function": "fmt",
+  "needs": []
+ },
+ "roku": "fmt",
+ "cases": [
+  {
+   "name": "four decimals by default",
+   "args": [
+    1.23456
+   ],
+   "expected": "1.2346"
+  },
+  {
+   "name": "two decimals",
+   "args": [
+    1.23456,
+    2
+   ],
+   "expected": "1.23"
+  },
+  {
+   "name": "zero",
+   "args": [
+    0,
+    2
+   ],
+   "expected": "0.00"
+  },
+  {
+   "name": "no value",
+   "args": [
+    null
+   ],
+   "expected": "—"
+  },
+  {
+   "name": "a small negative",
+   "args": [
+    -0.0021
+   ],
+   "expected": "-0.0021"
+  },
+  {
+   "name": "one decimal",
+   "args": [
+    60,
+    1
+   ],
+   "expected": "60.0"
+  },
+  {
+   "name": "a single-precision score rounds up",
+   "args": [
+    64.99999761581421,
+    1
+   ],
+   "expected": "65.0"
+  },
+  {
+   "name": "half rounds away from zero",
+   "args": [
+    2.5,
+    0
+   ],
+   "expected": "3"
+  },
+  {
+   "name": "rounds down",
+   "args": [
+    0.031,
+    2
+   ],
+   "expected": "0.03"
+  },
+  {
+   "name": "negative, padded",
+   "args": [
+    -0.5,
+    2
+   ],
+   "expected": "-0.50"
+  },
+  {
+   "name": "six decimals",
+   "args": [
+    0.00123,
+    6
+   ],
+   "expected": "0.001230"
+  },
+  {
+   "name": "no decimals",
+   "args": [
+    3,
+    0
+   ],
+   "expected": "3"
+  },
+  {
+   "name": "a negative that rounds to zero keeps its sign",
+   "args": [
+    -0.0001,
+    2
+   ],
+   "expected": "-0.00"
+  },
+  {
+   "name": "a large value",
+   "args": [
+    123456.789,
+    2
+   ],
+   "expected": "123456.79"
+  }
+ ]
+}

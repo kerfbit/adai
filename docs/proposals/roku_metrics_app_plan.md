@@ -232,7 +232,7 @@ and its password follow the same rules as the developer password, and that is it
 |---|---|---|---|
 | 1 | [TD-608](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) (done) | Folder, manifest, an empty MainScene, `deploy.sh`, `roku_target.sh`, the password handling and its folder test, README, the reference doc and the conventions (§9) | Decision 2 for the first install |
 | 2 | [TD-609](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) (done) | `tests/roku/`, the shared fixtures, the Tizen tests run against the fixtures, ctest entries | Decision 1 (made) |
-| 3 | [TD-610](../development/guides/TECHNICAL_DEBT.md#td-610-roku-app-settings-polling-and-display-logic) | `logic/*.brs` (settings, polling, display rules) and `MetricsTask`, tests first | 1, 2 |
+| 3 | [TD-610](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-610-roku-app-settings-polling-and-display-logic) (done) | `logic/*.brs` (settings, polling, display rules) and `MetricsTask`, tests first | 1, 2 |
 | 4 | [TD-611](../development/guides/TECHNICAL_DEBT.md#td-611-roku-dashboard-screen-both-layouts-and-the-remote) | MainScene's layout, the cards, both layouts, the header, the key map and focus map | 3 |
 | 5 | [TD-612](../development/guides/TECHNICAL_DEBT.md#td-612-roku-session-picker-and-settings) | The session picker and Settings | 3, 4 |
 | 6 | [TD-613](../development/guides/TECHNICAL_DEBT.md#td-613-roku-loss-chart-and-gauges) | The loss chart and the gauges | 3, 4 |

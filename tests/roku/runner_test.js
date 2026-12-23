@@ -22,7 +22,8 @@ if (!fs.existsSync(BRS_CLI)) {
 }
 
 function runSuite(file, extra = []) {
-    const r = spawnSync(process.execPath, [RUNNER, path.join(SELF, file), '--fixtures', path.join(SELF, 'fixtures'), ...extra],
+    const r = spawnSync(process.execPath, [RUNNER, path.join(SELF, file), '--fixtures', path.join(SELF, 'fixtures'),
+        '--logic', path.join(SELF, 'logic'), ...extra],
         { encoding: 'utf8', timeout: 120000 });
     return { code: r.status, out: (r.stdout || '') + (r.stderr || '') };
 }

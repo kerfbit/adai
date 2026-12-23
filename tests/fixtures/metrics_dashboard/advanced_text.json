@@ -7,7 +7,7 @@
    "fmt"
   ]
  },
- "roku": null,
+ "roku": "advancedText",
  "cases": [
   {
    "name": "a chatbot session, tiny update ratio",

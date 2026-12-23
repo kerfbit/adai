@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  The dashboard's HTTP work (TD-610), off the render thread, where roUrlTransfer has to run. Set `request` and
+  control="RUN"; `result` is set once. A request with kind "sessions" reads GET /api/sessions; any other is one
+  poll (source/logic/poll_run.brs).
+-->
+<component name="MetricsTask" extends="Task">
+    <interface>
+        <field id="request" type="assocarray" />
+        <field id="result" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/MetricsTask.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/clock.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/format.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/settings.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/display.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/polling.brs" />
+    <script type="text/brightscript" uri="pkg:/source/logic/poll_run.brs" />
+</component>

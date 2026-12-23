@@ -5,8 +5,11 @@ The training dashboard of [`tizen-metrics-app/`](../tizen-metrics-app/) for a Ro
 rewrite, not a copy. The plan is [roku_metrics_app_plan.md](../docs/proposals/roku_metrics_app_plan.md), and the
 code is traced in [RokuMetricsApp.md](../docs/development/reference/source/RokuMetricsApp.md).
 
-**Status (December 22, 2026):** the skeleton (TD-608). It installs on the Roku (checked on the owner's 55R6A5R) and
-shows its title and a clock; the dashboard itself comes with TD-610 to TD-614.
+**Status (December 22, 2026):** it installs on the Roku (TD-608, checked on the owner's 55R6A5R) and polls a
+`metrics_api_server` session the way the Tizen app does (TD-610): the connection status, the session badge, a few
+headline values with the Tizen colours, and the poll footer. Until the session picker (TD-612) it watches the stored
+session, else the first one training, on the default server `192.168.1.16:8081`. The cards, Settings, chart, gauges
+and sample-quality views come with TD-611 to TD-614. The polling has run in the simulator, not yet on the TV.
 
 ## Files
 
@@ -14,8 +17,8 @@ shows its title and a clock; the dashboard itself comes with TD-610 to TD-614.
 |---|---|
 | `manifest` | Roku's app manifest: title, version, icons, splash, `ui_resolutions=fhd` |
 | `source/main.brs` | Entry point: creates the screen and `MainScene` |
-| `source/logic/` | Pure BrightScript (no SceneGraph), for off-device tests: `clock.brs` so far |
-| `components/` | SceneGraph components: `MainScene.xml`/`.brs` so far |
+| `source/logic/` | Pure BrightScript (no SceneGraph), run by the off-device tests: the clock, number formatting, settings, display rules, the poller and one poll's requests |
+| `components/` | SceneGraph components: `MainScene` (the screen and the poll loop) and `MetricsTask` (the HTTP requests) |
 | `images/` | Channel icons (540×405, 290×218) and splash (1920×1080), drawn by `tools/make_images.py` |
 | `deploy.sh` | Packages the app and installs it on the Roku (below) |
 | `roku_target.sh` | The Roku's address, `192.168.1.35` by default |
@@ -71,5 +74,7 @@ The BrightScript console: `telnet 192.168.1.35 8085` while the app runs (compile
 - `tests/scripts/test_roku_app_folder.py` (ctest `ScriptsTests_roku_app_folder`): the manifest, the image sizes,
   the components and the scripts they load, and that the password file and zips can't be committed.
 - Off the TV (TD-609): `npm ci` in `tests/roku/` once, then ctest runs `RokuBrsTests_shared_fixtures` (`source/logic/`
-  against the fixtures shared with the Tizen app), `RokuTests_bsc` (BrighterScript's compiler over the whole app) and
-  `RokuTests_runner`. Without the packages they're skipped.
+  against the fixtures shared with the Tizen app), `RokuBrsTests_settings`, `RokuBrsTests_display`,
+  `RokuBrsTests_polling` and `RokuBrsTests_poll_run` (TD-610's rules, the last with recorded server responses),
+  `RokuTests_bsc` (BrighterScript's compiler over the whole app) and `RokuTests_runner`. Without the packages they're
+  skipped.

@@ -7,7 +7,7 @@
    "fmt"
   ]
  },
- "roku": null,
+ "roku": "gateSummary",
  "cases": [
   {
    "name": "the recorded gates",

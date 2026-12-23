@@ -5,7 +5,7 @@
   "function": "sampleQualityDue",
   "needs": []
  },
- "roku": null,
+ "roku": "sampleQualityDue",
  "cases": [
   {
    "name": "the first poll",

@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (526 on December 22, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (527 on December 22, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,49 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-610: Roku App Settings, Polling and Display Logic
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 22, 2026 | Roku / Metrics dashboard | Code (LOW, created December 22, 2026) |
+
+Description:
+Everything that decides what the Roku dashboard asks for and what it shows, ported from `tizen-metrics-app/js/app.js` (TizenMetricsApp.md
+§2–§5) into plain BrightScript in `source/logic/`, so TD-609's tests can run it off the device, plus the `Task` node that does the HTTP
+(`roUrlTransfer` can't run on SceneGraph's render thread). Plan §4's rows for settings and polling.
+
+Action Items:
+
+- [x] Tests first, against TD-609's fixtures (set each ported helper's `"roku"` field in `tests/fixtures/metrics_dashboard/`), then `logic/settings.brs`: `roRegistrySection` keys and defaults (`192.168.1.16`, `8081`,
+      Auto, `epochs`), `parsePollSetting()` (`0`/1000/2000/5000/10000, anything else Auto), `apiBase()`. (Done: `settings.brs`, tested with a
+      stand-in section. Six fixtures gained their `"roku"` helper, and four new ones (`fmt`, `fmtInt`, `fmtTime`, `fmtLR`, the new
+      `format.brs`) hold the number formatting to Tizen's, since BrightScript has no `toFixed`/`toExponential`.)
+- [x] `logic/polling.brs`: `nextPollDelay()` (at least 5 s after 10 failures), `adaptPollInterval()` (`1000/sps`, 200–5000 ms, changed
+      when off by more than 10%, from 2 s), `sampleQualityDue()` (first poll, epoch change, 30 s). (Done, plus the poller itself:
+      `newPoller()`, `beginPoll()`, `finishPoll()`, `stopPolling()`, `pollLabel()`.)
+- [x] `logic/display.brs`: `isLejepaSession()` (`current_predictor_loss >= 0` or a `lejepa-` prefix, not `my-lejepa-ish`),
+      `lejepaDisplay()`, `advancedText()`, `gateSummary()`, the colour bands (`applyRangeColor`, `applyGenQualColor`, `applyLRColor` and the
+      fixed ones) and the `—`/`DISABLED` rules, giving strings and colours, not nodes. (Done: `cardsDisplay()` gives every card's text and
+      level; one deliberate difference, a dash is never coloured.)
+- [x] `components/MetricsTask`: one run per poll, the five requests in order with the same failure rules (#1 and #3 fail the poll, #2, #4 and
+      #5 come back `invalid`), a 5 s timeout each (`AsyncCancel()`), the HTTP status, and the generation it was started for. (Done: the
+      rules in `poll_run.brs`, tested with a fake fetch serving recorded responses; the Task supplies `roUrlTransfer`.)
+- [x] MainScene's poll loop: one poll at a time, results of an older generation dropped, a 404 reopens the picker, the offline label and
+      retry count, the footer's delay. (The 404 case came from TD-609's fixture list: no pure helper takes it.) (Done, the rules tested
+      in `polling_test.brs`. With no picker yet, a lost session goes back to choosing the first training session; opening the
+      picker instead moved to TD-612. Ran in the `brs-cli` simulator against a throwaway server: the requests came in Tizen's
+      order, sample quality once.)
+- [x] Update RokuMetricsApp.md.
+
+Location in code: `roku-metrics-app/source/logic/`, `components/MetricsTask.*`, `components/MainScene.brs`.
+
+Files to Modify:
+
+- `roku-metrics-app/source/logic/{settings,polling,display}.brs` (new), `components/MetricsTask.{xml,brs}` (new), `components/MainScene.brs`
+- `tests/roku/`, `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-598, TD-599, TD-601 (archived: the Tizen rules this ports), TD-609.
 
 ### TD-609: Off-Device Tests for the Roku App and Shared Dashboard Fixtures
 

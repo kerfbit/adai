@@ -1,0 +1,62 @@
+{
+ "helper": "fmtTime",
+ "description": "Seconds as 1h 02m 05s, leading zero units dropped; no value or a negative is the dash.",
+ "tizen": {
+  "function": "fmtTime",
+  "needs": [
+   "pad2"
+  ]
+ },
+ "roku": "fmtTime",
+ "cases": [
+  {
+   "name": "seconds",
+   "args": [
+    45
+   ],
+   "expected": "45s"
+  },
+  {
+   "name": "minutes",
+   "args": [
+    125
+   ],
+   "expected": "02m 05s"
+  },
+  {
+   "name": "hours",
+   "args": [
+    3725
+   ],
+   "expected": "1h 02m 05s"
+  },
+  {
+   "name": "no value",
+   "args": [
+    null
+   ],
+   "expected": "—"
+  },
+  {
+   "name": "negative",
+   "args": [
+    -5
+   ],
+   "expected": "—"
+  },
+  {
+   "name": "rounds to a minute",
+   "args": [
+    59.6
+   ],
+   "expected": "01m 00s"
+  },
+  {
+   "name": "zero",
+   "args": [
+    0
+   ],
+   "expected": "0s"
+  }
+ ]
+}

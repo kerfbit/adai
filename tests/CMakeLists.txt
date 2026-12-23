@@ -1665,6 +1665,10 @@ if(NODE_EXECUTABLE)
     set_tests_properties(RokuTests_runner RokuTests_bsc PROPERTIES SKIP_RETURN_CODE 77)
     foreach(_brs_test IN ITEMS
         shared_fixtures_test.brs
+        settings_test.brs
+        display_test.brs
+        polling_test.brs
+        poll_run_test.brs
     )
         string(REPLACE "_test.brs" "" _brs_test_name "${_brs_test}")
         add_test(NAME RokuBrsTests_${_brs_test_name}

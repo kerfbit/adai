@@ -7,7 +7,7 @@
    "fmt"
   ]
  },
- "roku": null,
+ "roku": "lejepaDisplay",
  "cases": [
   {
    "name": "after two epochs, with the advanced bundle",

@@ -1,0 +1,60 @@
+{
+ "helper": "fmtInt",
+ "description": "A whole number with thousands separators (rounded half up); no value is the dash.",
+ "tizen": {
+  "function": "fmtInt",
+  "needs": []
+ },
+ "roku": "fmtInt",
+ "cases": [
+  {
+   "name": "rounds and separates",
+   "args": [
+    1234567.6
+   ],
+   "expected": "1,234,568"
+  },
+  {
+   "name": "zero",
+   "args": [
+    0
+   ],
+   "expected": "0"
+  },
+  {
+   "name": "no value",
+   "args": [
+    null
+   ],
+   "expected": "—"
+  },
+  {
+   "name": "under a thousand",
+   "args": [
+    999
+   ],
+   "expected": "999"
+  },
+  {
+   "name": "a thousand",
+   "args": [
+    1000
+   ],
+   "expected": "1,000"
+  },
+  {
+   "name": "negative half rounds up",
+   "args": [
+    -1234.5
+   ],
+   "expected": "-1,234"
+  },
+  {
+   "name": "half rounds up",
+   "args": [
+    2.5
+   ],
+   "expected": "3"
+  }
+ ]
+}

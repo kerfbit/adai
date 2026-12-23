@@ -1,0 +1,67 @@
+{
+ "helper": "fmtLR",
+ "description": "A learning rate: up to seven decimals without trailing zeros, scientific notation below 1e-4.",
+ "tizen": {
+  "function": "fmtLR",
+  "needs": []
+ },
+ "roku": "fmtLR",
+ "cases": [
+  {
+   "name": "plain",
+   "args": [
+    0.0003
+   ],
+   "expected": "0.0003"
+  },
+  {
+   "name": "a round value",
+   "args": [
+    0.001
+   ],
+   "expected": "0.001"
+  },
+  {
+   "name": "tiny",
+   "args": [
+    5e-05
+   ],
+   "expected": "5.000e-5"
+  },
+  {
+   "name": "zero",
+   "args": [
+    0
+   ],
+   "expected": "0.000e+0"
+  },
+  {
+   "name": "no value",
+   "args": [
+    null
+   ],
+   "expected": "—"
+  },
+  {
+   "name": "larger",
+   "args": [
+    0.01
+   ],
+   "expected": "0.01"
+  },
+  {
+   "name": "one",
+   "args": [
+    1
+   ],
+   "expected": "1"
+  },
+  {
+   "name": "exactly 1e-4",
+   "args": [
+    0.0001
+   ],
+   "expected": "0.0001"
+  }
+ ]
+}

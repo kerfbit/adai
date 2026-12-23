@@ -1,6 +1,24 @@
 {
-  "helper": "clockText",
-  "tizen": null,
-  "roku": "clockText",
-  "cases": [ { "name": "pads", "args": [7, 5, 3], "expected": "07:05:03" } ]
+ "helper": "clockText",
+ "tizen": null,
+ "roku": "clockText",
+ "cases": [
+  {
+   "name": "pads",
+   "args": [
+    7,
+    5,
+    3
+   ],
+   "expected": "07:05:03"
+  },
+  {
+   "name": "called with fewer arguments",
+   "args": [
+    9,
+    8
+   ],
+   "expected": "09:08"
+  }
+ ]
 }

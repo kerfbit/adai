@@ -14,6 +14,9 @@ sub testFixtures(t as object)
     c = byHelper["clockText"].cases[0]
     assertEqual(t, callFixtureHelper("clockText", c.args), c.expected, "dispatch to the logic file's clockText")
     assertEqual(t, byHelper["echoResponse"].cases[0].args[0], { epoch: 3, loss: 1.5 }, "a $response reference is inlined")
+    assertEqual(t, callFixtureHelper("clockText", byHelper["clockText"].cases[1].args), "09:08", "a case with fewer arguments calls the helper with fewer")
+    assertEqual(t, fixtureResponse("demo/current"), { epoch: 3, loss: 1.5 }, "fixtureResponse() gives a recorded response by name")
+    assertEqual(t, fixtureResponse("no/such"), invalid, "an unknown response is invalid")
     assertEqual(t, byHelper["echoResponse"].cases[0].args[1], 1.5, "a $field picks part of a response")
     assertEqual(t, byHelper["echoResponse"].roku, invalid, "a fixture with no Roku helper yet")
 end sub

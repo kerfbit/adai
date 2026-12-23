@@ -5,7 +5,7 @@
   "function": "parsePollSetting",
   "needs": []
  },
- "roku": null,
+ "roku": "parsePollSetting",
  "cases": [
   {
    "name": "2 s",
