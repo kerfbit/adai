@@ -1,5 +1,5 @@
-' @adai-status: beta        (capped by TD-619: no self-checking test drives it)
-' @adai-version: 0.3.1
+' @adai-status: stable
+' @adai-version: 1.0.0
 ' @adai-reviewed: 2026-12-23
 '
 ' MetricCard's drawing (TD-611). What to show comes from cardContent() (source/logic/dashboard.brs), tested off the

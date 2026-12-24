@@ -45,7 +45,7 @@ A Roku remote has no colour keys, so the Tizen app's Blue, Green and Yellow move
 | `deploy.sh` | Packages the app and installs it on the Roku (below) |
 | `roku_target.sh` | The Roku's address, `192.168.1.35` by default |
 | `tools/test_server.sh` | A throwaway `metrics_api_server` with test sessions, for checking the app on the TV (TD-615) |
-| `tools/ecp_walk.py` | Walks the app on the TV over ECP and records what you saw (TD-615; [ROKU_INSTALL_GUIDE.md](ROKU_INSTALL_GUIDE.md) §5) |
+| `tools/ecp_walk.py` | Walks the app on the TV over ECP and checks what its screen shows, asking only what text can't show (TD-615, TD-619; [ROKU_INSTALL_GUIDE.md](ROKU_INSTALL_GUIDE.md) §5) |
 | `ROKU_INSTALL_GUIDE.md` | Installing, pointing it at a server, the walk-through and troubleshooting |
 
 Only `manifest`, `source/`, `components/` and `images/` go into the package.

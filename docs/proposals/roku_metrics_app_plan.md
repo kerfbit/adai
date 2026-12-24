@@ -1,7 +1,7 @@
 # Roku TV Metrics Dashboard (`roku-metrics-app/`)
 
 **Status:** Implemented. Proposed December 22, 2026; TD-608 to TD-614 done the same day, and TD-615, the check on the owner's
-Roku, on December 23, 2026: every step of the walk passed there, the install guide is final and the files are `beta`.
+Roku, on December 23, 2026: every step of the walk passed there, the install guide is final, and since TD-619 (the same day, a walk that checks the screen itself) every file is `stable`.
 Implementation was tracked as TD-608 to TD-615, now in
 [TECHNICAL_DEBT_RESOLVED.md](../development/archive/TECHNICAL_DEBT_RESOLVED.md).
 **Source app:** [`tizen-metrics-app/`](../../tizen-metrics-app/), traced in

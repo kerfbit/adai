@@ -1686,6 +1686,12 @@ if(NODE_EXECUTABLE)
                  COMMAND ${NODE_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tests/roku/run_brs_tests.js"
                          "${CMAKE_SOURCE_DIR}/tests/roku/${_brs_test}")
         set_tests_properties(RokuBrsTests_${_brs_test_name} PROPERTIES SKIP_RETURN_CODE 77)
+        # TD-619: the same suite as on a Roku, where brs-cli differs (Int() takes a Float; a JSON fraction is a
+        # Double), found on the owner's TV.
+        add_test(NAME RokuBrsTests_${_brs_test_name}_tv
+                 COMMAND ${NODE_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tests/roku/run_brs_tests.js"
+                         "${CMAKE_SOURCE_DIR}/tests/roku/${_brs_test}" --tv)
+        set_tests_properties(RokuBrsTests_${_brs_test_name}_tv PROPERTIES SKIP_RETURN_CODE 77)
     endforeach()
 endif()
 

@@ -23,8 +23,11 @@
 #   walk-big           a diverging chatbot run whose numbers pass 2^31 at the dashboard's decimals (TD-616): a loss
 #                      of 250000.5, a gradient norm of 1234567.875 and two billion samples (the server keeps counts in
 #                      32 bits, so a count can't pass 2^31)
+#   walk-precise       a chatbot run for the walk's precision step (TD-619): the server keeps metrics as 32-bit floats
+#                      and sends six decimals, and this loss (2.34565), validation loss (1.23455) and gradient norm
+#                      (0.98765) arrive as text ending in 50, which a double and a 32-bit float round differently at four
 #
-# The server also lists its own idle "0-default" session (the legacy routes'), so the picker shows six rows. Every
+# The server also lists its own idle "0-default" session (the legacy routes'), so the picker shows seven rows. Every
 # sample goes into its history (--persist-samples 1; a trainer's default keeps every 100th), so walk-long's history
 # has 300 records. metrics_api_server listens on every interface, so the TV can reach it across the LAN. Settings:
 #   METRICS_API_SERVER     the binary (default: the first built under build/debug, build/portable, build/release)
@@ -104,6 +107,14 @@ push_big() {  # push_big KEY — TD-616: values a 32-bit integer can't round at 
     post $K metrics/sample '{"sample": 1, "loss": 250000.5, "gradient_norm": 1234567.875, "learning_rate": 0.0001}'
 }
 
+push_precise() {  # push_precise KEY — TD-619: values whose six-decimal text a double and a 32-bit float round apart
+    local K="$1"
+    post $K start '{"session_id": 6, "total_epochs": 2, "total_samples": 20, "label": "walk: precision"}'
+    post $K epoch/start '{"epoch": 1, "total_samples": 10}'
+    post $K metrics/sample '{"sample": 1, "loss": 2.34565, "gradient_norm": 0.98765, "learning_rate": 0.0001}'
+    post $K metrics/validation '{"validation_loss": 1.23455, "validation_accuracy": 0.1, "validation_perplexity": 0.0}'
+}
+
 push_long() {  # push_long KEY — 3 epochs of 100 samples, a loss falling from about 4 with a little noise
     local K="$1" e s loss val
     post $K start '{"session_id": 4, "total_epochs": 3, "total_samples": 300, "label": "walk: long chatbot"}'
@@ -161,6 +172,7 @@ start_server() {
     push_lejepa_first_fixture lejepa-walk-first
     push_long walk-long
     push_big walk-big
+    push_precise walk-precise
 }
 
 print_status() {

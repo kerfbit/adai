@@ -10,3 +10,18 @@ function pad2(n as integer) as string
     if Len(s) < 2 then s = "0" + s
     return s
 end function
+
+' TD-619: Int() as the logic calls it, for the --tv self-test.
+function demoInt(x as dynamic) as dynamic
+    return Int(x)
+end function
+
+' The value times 10^4, floored exactly in doubles (not through Int()), as text.
+function toFixedProbe(x as dynamic) as string
+    v = x * 10000#
+    f = 0#
+    while f + 1# <= v
+        f = f + 1#
+    end while
+    return f.toStr()
+end function

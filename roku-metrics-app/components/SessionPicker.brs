@@ -1,5 +1,5 @@
-' @adai-status: beta        (capped by TD-619: no self-checking test drives it)
-' @adai-version: 0.2.0
+' @adai-status: stable
+' @adai-version: 1.0.0
 ' @adai-reviewed: 2026-12-23
 '
 ' SessionPicker's drawing (TD-612). The rows, the message and the focus rule come from source/logic/picker.brs, tested

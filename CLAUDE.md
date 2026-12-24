@@ -69,7 +69,9 @@ Roku dashboard tests (TD-609) run `roku-metrics-app/`'s BrightScript off the TV.
 allowed for these tests only, pinned in `tests/roku/package.json`: `brs-node` (its `brs-cli` interpreter) and
 `brighterscript` (`bsc`). Install them once with `npm ci` in `tests/roku/`; without them `RokuTests_runner`,
 `RokuTests_bsc` and `RokuBrsTests_*` report as skipped. A suite is a `tests/roku/*_test.brs` file defining
-`testSuite()` (see `tests/roku/harness.brs`), run with `node tests/roku/run_brs_tests.js <file>`. The Tizen and Roku
+`testSuite()` (see `tests/roku/harness.brs`), run with `node tests/roku/run_brs_tests.js <file>`, and again with `--tv`
+(`RokuBrsTests_*_tv`, TD-619), which imitates where a Roku differs from `brs-cli`: its `Int()` takes a Float, so a
+Double passes through a 32-bit float first. The Tizen and Roku
 dashboards share `tests/fixtures/metrics_dashboard/` (recorded server responses and expected display values; its
 README explains the format): set a fixture's `"roku"` field when its helper is ported.
 
@@ -553,4 +555,4 @@ reference doc that tracks it):
 | TD-597 (MEDIUM) | A GPU Build Can't Train a Chatbot Without a GPU. Left: bind the device optimizer only when `GPUManager::is_available()` and fall back to the host path (and 1 more). See [ChatbotTrainer.md](docs/development/reference/source/ChatbotTrainer.md). |
 | TD-602 (MEDIUM) | Tizen Signing Keys and Keystore Passwords Are in Public Git History. History purged from both remotes December 20, 2026 (old-to-new hashes in `docs/development/archive/td602-commit-map.txt`); the leaked keys never signed the app. Left: the owner runs `tizen-metrics-app/certs/rekey_live_keystores.sh` (a new password for the live keystores), and asks GitHub Support to drop PR #1's ref (and 1 more). See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
 | TD-618 (LOW) | Tizen Settings Accepts a Port That Isn't a Number. Left: tests first (TD-617's port cases, shared with the Roku), then a `validPort()` check in `app.js`'s Settings. See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |
-| TD-619 (LOW) | Roku Components Have No Self-Checking Test. Left: tests first, then have `ecp_walk.py` read the screen (`query/sgnodes/all`) and check each step itself, plus a precision step; then `main.brs` and the components to `stable`. See [RokuMetricsApp.md](docs/development/reference/source/RokuMetricsApp.md). |
+| TD-620 (LOW) | Tizen Dashboard Rounds the Server's Six-Decimal Text, Not the Stored Value (the owner's decision: the Roku app is correct, the Tizen app matches it). Left: tests first (shared `fmt.json` cases for server text ending in 50), then round server values through `Math.fround()` in `app.js`. See [TizenMetricsApp.md](docs/development/reference/source/TizenMetricsApp.md). |

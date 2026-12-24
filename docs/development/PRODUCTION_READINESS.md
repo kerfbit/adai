@@ -11,12 +11,12 @@ See [file-status-standard.md](guides/file-status-standard.md) for what these sta
 | Component | Stable | Beta | Experimental | Deprecated | Legacy | Untagged | Total |
 |---|---|---|---|---|---|---|---|
 | android | 0 | 78 | 31 | 0 | 0 | 0 | 109 |
-| roku-metrics-app | 13 | 11 | 0 | 0 | 0 | 0 | 24 |
+| roku-metrics-app | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
 | scripts | 9 | 27 | 14 | 0 | 0 | 0 | 50 |
 | src | 100 | 100 | 9 | 0 | 0 | 0 | 209 |
 | tizen-metrics-app | 2 | 1 | 0 | 0 | 0 | 0 | 3 |
 
-**124/395 files (31%) are tagged `stable`.**
+**135/395 files (34%) are tagged `stable`.**
 
 ## Untagged files
 
@@ -135,17 +135,6 @@ None — every in-scope file carries a tag.
 | `android/opsdashboard/src/sharedTest/java/com/adai/ops/testutil/FakeRegistryApiService.kt` | beta | 0.3.0 | 2026-09-20 | TD-048 |
 | `android/opsdashboard/src/sharedTest/java/com/adai/ops/testutil/FakeSettingsRepository.kt` | beta | 0.1.0 | 2026-09-13 | TD-048 |
 | `android/opsdashboard/src/sharedTest/java/com/adai/ops/testutil/FakeTrainerApiService.kt` | beta | 0.1.0 | 2026-09-13 | TD-048 |
-| `roku-metrics-app/components/Gauge.brs` | beta | 0.1.0 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/components/LossChart.brs` | beta | 0.2.0 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/components/LowestPairsPanel.brs` | beta | 0.1.0 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/components/MainScene.brs` | beta | 0.7.1 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/components/MetricCard.brs` | beta | 0.3.1 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/components/MetricsTask.brs` | beta | 0.1.0 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/components/PairRow.brs` | beta | 0.1.0 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/components/SessionPicker.brs` | beta | 0.2.0 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/components/SessionRow.brs` | beta | 0.2.0 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/components/SettingsDialog.brs` | beta | 0.2.0 | 2026-12-23 | TD-619 |
-| `roku-metrics-app/source/main.brs` | beta | 0.2.0 | 2026-12-23 | TD-619 |
 | `scripts/audit_vocab_merges.py` | experimental | 0.2.0 | 2026-11-04 | — |
 | `scripts/batch_api_client.py` | beta | 0.7.1 | 2026-11-10 | — |
 | `scripts/build_windows.sh` | beta | 0.8.2 | 2026-11-10 | — |

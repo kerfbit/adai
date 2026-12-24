@@ -63,6 +63,21 @@ test('fixtures are inlined and their Roku helpers are callable from BrightScript
     assert.match(r.out, /^ok 1 - fixtures are loaded and dispatchable$/m);
 });
 
+test('--tv runs the logic as a Roku does: Int() takes a Float (TD-619)', () => {
+    const r = runSuite('tv_test.brs', ['--tv']);
+    assert.equal(r.code, 0, r.out);
+    assert.match(r.out, /^ok 1 - Int\(\) takes a Float$/m);
+    assert.match(r.out, /^ok 2 - a number with a fraction is a Float$/m);
+    assert.match(r.out, /as on a Roku/);
+});
+
+test('without --tv the Int() test fails: brs-cli differs from a Roku there', () => {
+    const r = runSuite('tv_test.brs');
+    assert.equal(r.code, 1, r.out);
+    assert.match(r.out, /^not ok 1 - /m);
+    assert.match(r.out, /^ok 2 - /m);
+});
+
 test('a missing test file is a usage error, not a pass', () => {
     const r = runSuite('no_such_test.brs');
     assert.equal(r.code, 2, r.out);

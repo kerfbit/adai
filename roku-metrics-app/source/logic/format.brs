@@ -1,5 +1,5 @@
 ' @adai-status: stable
-' @adai-version: 1.0.0
+' @adai-version: 1.0.1
 ' @adai-reviewed: 2026-12-23
 '
 ' Number and time formatting for the dashboard (TD-610), matching the Tizen app's fmt(), fmtInt(), fmtTime() and
@@ -11,6 +11,12 @@
 ' size below 1e21 keeps its decimals. From 1e21 JavaScript itself switches to exponent form; toFixed() then returns
 ' BrightScript's toStr() (a value the dashboard shows as a dash or never meets, e.g. the server's 3.4e38 "no best
 ' validation loss yet", which display.brs already turns into a dash).
+'
+' TD-619, seen on the owner's TV: a Roku's Int() takes a Float, so a Double passes through a 32-bit float first. That
+' holds every whole number below 2^24 but can round a fraction up to the next one, and above 2^24 it loses the last
+' digits (250000.5 showed as 250000.4992). brs-cli's Int() is exact, so the off-TV suites also run with a Roku's
+' (run_brs_tests.js --tv). Here Int() is used only below 2^23, then corrected by exact comparisons (floorSmall()), and
+' larger values are split into millions.
 
 function dash() as string
     return Chr(8212)
@@ -21,43 +27,58 @@ function isNum(v as dynamic) as boolean
     return k = "Integer" or k = "roInt" or k = "roInteger" or k = "Float" or k = "roFloat" or k = "Double" or k = "roDouble" or k = "LongInteger" or k = "roLongInteger"
 end function
 
-' The largest whole number not above x, as a double, for any size (TD-616: Int() stops at 2^31 - 1).
+' The largest whole number not above x, for |x| < 2^23. A Roku's Int() rounds x to a 32-bit float first, which is
+' within a quarter of x there, so Int() is at most one off; the loops correct it exactly (TD-619).
+function floorSmall(x as double) as double
+    f = Int(x) * 1#
+    while f > x
+        f = f - 1#
+    end while
+    while f + 1# <= x
+        f = f + 1#
+    end while
+    return f
+end function
+
+' The largest whole number not above x, as a double, for any size (TD-616: Int() stops at 2^31 - 1; TD-619: and on
+' a Roku it takes a Float).
 function floorNum(v as dynamic) as double
     x = v * 1#
-    if x >= -2147483648# and x < 2147483647# then return Int(x) * 1#
+    if x > -8388608# and x < 8388608# then return floorSmall(x)
     if x < 0
         f = -floorNum(-x)
         if f <> x then f = f - 1#
         return f
     end if
-    h = floorNum(x / 1000000000#)
-    r = x - h * 1000000000#
+    h = floorNum(x / 1000000#)
+    r = x - h * 1000000#
     while r < 0
         h = h - 1#
-        r = r + 1000000000#
+        r = r + 1000000#
     end while
-    while r >= 1000000000#
+    while r >= 1000000#
         h = h + 1#
-        r = r - 1000000000#
+        r = r - 1000000#
     end while
-    return h * 1000000000# + Int(r)
+    return h * 1000000# + floorSmall(r)
 end function
 
-' The digits of a whole number n >= 0 given as a double, nine at a time past 2^31 (TD-616).
+' The digits of a whole number n >= 0 given as a double, six at a time from a million (TD-616, TD-619: a whole
+' number below a million is exact in a 32-bit float, so Int() gives it on a Roku too).
 function wholeDigits(n as double) as string
-    if n < 2147483647# then return Int(n).toStr()
-    h = floorNum(n / 1000000000#)
-    r = n - h * 1000000000#
+    if n < 1000000# then return Int(n).toStr()
+    h = floorNum(n / 1000000#)
+    r = n - h * 1000000#
     while r < 0
         h = h - 1#
-        r = r + 1000000000#
+        r = r + 1000000#
     end while
-    while r >= 1000000000#
+    while r >= 1000000#
         h = h + 1#
-        r = r - 1000000000#
+        r = r - 1000000#
     end while
     lo = Int(r).toStr()
-    while Len(lo) < 9
+    while Len(lo) < 6
         lo = "0" + lo
     end while
     return wholeDigits(h) + lo

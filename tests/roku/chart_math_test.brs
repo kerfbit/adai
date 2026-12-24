@@ -15,6 +15,8 @@ function testSuite() as object
         { name: "a lone point gets its marker and no line", run: testLonePoint },
         { name: "nothing finite: the empty state with the series' text", run: testEmpty },
         { name: "the signature changes only when what is drawn changes", run: testSignature },
+        { name: "round4 keeps four decimals at any size (TD-619)", run: testRound4 },
+        { name: "x labels too long for their spacing slant at 45 degrees, with room below", run: testSlantedLabels },
     ]
 end function
 
@@ -103,4 +105,43 @@ sub testSignature(t as object)
     assertTrue(t, a <> c, "a changed value")
     assertTrue(t, a <> d, "changed labels")
     assertEqual(t, chartSignature(invalid), "", "no series")
+end sub
+
+' TD-619: round4() rounded through Int(), which stops at 2^31 - 1 and, on a Roku, takes a Float (the owner's TV).
+' The harness compares numbers to about seven significant digits, so compare the text.
+sub testRound4(t as object)
+    assertEqual(t, toFixed(round4(0.123456#), 4), "0.1235", "a small value")
+    assertEqual(t, toFixed(round4(1677.7217#), 4), "1677.7217", "past 2^24 when scaled")
+    assertEqual(t, toFixed(round4(250000.12345#), 4), "250000.1235", "past 2^31 when scaled")
+    assertEqual(t, toFixed(round4(-250000.12345#), 4), "-250000.1235", "a negative past 2^31")
+end sub
+
+' The samples view's x labels ("E5:2711840" once a run passes a million samples) overlapped when drawn flat. A label
+' is taken as 10 px a character (MediumSystemFont at 18) plus 10; when the longest won't fit between two neighbouring
+' labels (with 6 px to spare), every label slants 45 degrees, and the plot gives up the height they need below the axis:
+' 8 + (width + 22) * sin 45 + 4, at most 40% of the chart.
+sub testSlantedLabels(t as object)
+    flat = chartGeometry([3, 2, 1], [], invalid, "", 600, 300)
+    assertEqual(t, flat.xLabelSlant, false, "E1, E2, E3 fit flat")
+    assertEqual(t, flat.plot.height, 232, "the usual 48 px below")
+
+    labels = []
+    vals = []
+    for i = 1 to 10
+        labels.push("E5:27118" + (10 + i).toStr())
+        vals.push(1 + i / 10#)
+    end for
+    g = chartGeometry(vals, [], labels, "", 600, 300)
+    assertEqual(t, g.xLabelSlant, true, "ten millions-sized labels 56 px apart")
+    assertEqual(t, g.xLabelWidth, 110, "ten characters")
+    assertEqual(t, g.plot.height, 175, "105 px below for the slanted labels")
+    assertEqual(t, g.grid[5].y, 195, "the bottom grid line moves up with the plot")
+    assertEqual(t, g.series[0].points[0].y, 178.0645161, "so do the points: 195 - (0.108 / 1.116) * 175")
+    assertEqual(t, [g.xLabels[0].x, g.xLabels[9].x], [64, 570], "under their points as before")
+
+    few = chartGeometry([3, 2, 1], [], ["E1:2711840", "E2:2711840", "E3:2711840"], "", 600, 300)
+    assertEqual(t, few.xLabelSlant, false, "three long labels 253 px apart fit flat")
+
+    tall = chartGeometry(vals, [], labels, "", 600, 200)
+    assertEqual(t, tall.plot.height, 100, "never more than 40% of the chart below")
 end sub

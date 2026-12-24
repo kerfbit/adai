@@ -1,5 +1,5 @@
-' @adai-status: beta        (capped by TD-619: no self-checking test drives it)
-' @adai-version: 0.2.0
+' @adai-status: stable
+' @adai-version: 1.0.0
 ' @adai-reviewed: 2026-12-23
 '
 ' LossChart's drawing (TD-613). What to draw and where is source/logic/chart_math.brs's, tested off the device; this
@@ -95,13 +95,25 @@ function draw(s as object) as integer
         l.horizAlign = "right"
         l.translation = [-16, g.grid[i].y - 11]
     end for
+    ' Flat and centred under their points, or, when chartGeometry() says they're too long for that, slanted 45 degrees,
+    ' each hanging down to the left from its point. A Label turns about its top-left corner unless scaleRotateCenter
+    ' says otherwise, and brs-cli ignores scaleRotateCenter, so the corner is placed where the turned label's right end
+    ' lands under the point (0.7071 = sin 45 = cos 45), 6 px left and below to centre the text's line on it.
     xlab = pool("xLabels", g.xLabels.count(), "Label")
+    lw = g.xLabelWidth
     for i = 0 to g.xLabels.count() - 1
         l = xlab.getChild(i)
         l.text = g.xLabels[i].text
-        l.width = 90
-        l.horizAlign = "center"
-        l.translation = [g.xLabels[i].x - 45, p.top + p.height + 8]
+        l.width = lw
+        if g.xLabelSlant
+            l.horizAlign = "right"
+            l.translation = [g.xLabels[i].x - lw * 0.7071 - 6, p.top + p.height + 6 + lw * 0.7071]
+            l.rotation = 0.7853982
+        else
+            l.horizAlign = "center"
+            l.translation = [g.xLabels[i].x - lw / 2, p.top + p.height + 8]
+            l.rotation = 0
+        end if
     end for
     ya = m.top.findNode("yAxis")
     ya.visible = true

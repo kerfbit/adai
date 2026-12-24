@@ -1,5 +1,5 @@
-' @adai-status: beta        (capped by TD-619: no self-checking test drives it)
-' @adai-version: 0.2.0
+' @adai-status: stable
+' @adai-version: 1.0.0
 ' @adai-reviewed: 2026-12-23
 '
 ' SettingsDialog's drawing and keys (TD-612). The rules (rows, choices, the URL preview) are in

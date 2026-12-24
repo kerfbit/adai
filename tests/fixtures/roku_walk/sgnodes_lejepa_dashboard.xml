@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<sgnodes>
+	<timestamp>1798079972565</timestamp>
+	<channel-id>dev</channel-id>
+	<channel-title>ADAI Training Metrics</channel-title>
+	<channel-version>0.1.0</channel-version>
+	<All_Nodes node-count="566">
+		<Default focused="false" focusable="false" children="0" visible="true" opacity="100" name="" index="0" thread="render" />
+		<MainScene children="0" extends="Scene" focused="true" focusable="true" rcid="0" bounds="{0, 0, 1920, 1080}" _sn="1" osref="4" bscref="0">
+			<Poster rcid="0" inheritParentTransform="false" inheritParentOpacity="false" bounds="{0, 0, 1920, 1080}" uri="/RokuOS/Artwork/SceneGraph/GenevaTheme/Base/FHD/background.png" loadStatus="3" _sn="2" osref="2" bscref="0" _psn="1" />
+			<Rectangle name="background" rcid="0" bounds="{0, 0, 1920, 1080}" color="#0d1117ff" _sn="3" osref="1" bscref="0" _psn="1" />
+			<RenderableNode name="keys" focused="true" focusable="true" rcid="0" _sn="4" osref="1" bscref="1" _psn="1" />
+			<Label name="title" rcid="0" translation="{64, 36}" bounds="{64, 36, 472, 41}" text="ADAI TRAINING METRICS" color="#e6edf3ff" _sn="5" osref="1" bscref="0" _psn="1" />
+			<Label name="badge" rcid="0" translation="{64, 100}" bounds="{64, 100, 1000, 26}" text="lejepa-bodacious-badger  ACTIVE" color="#3fb950ff" _sn="6" osref="1" bscref="1" _psn="1" />
+			<Rectangle name="connectionDot" rcid="0" translation="{1180, 58}" bounds="{1180, 58, 18, 18}" color="#3fb950ff" _sn="7" osref="1" bscref="1" _psn="1" />
+			<Label name="connectionLabel" rcid="0" translation="{1210, 48}" bounds="{1210, 48, 400, 26}" text="Connected" color="#8b949eff" _sn="8" osref="1" bscref="1" _psn="1" />
+			<Label name="clock" rcid="0" translation="{1556, 44}" bounds="{1556, 44, 300, 34}" text="18:39:32" color="#8b949eff" _sn="9" osref="1" bscref="1" _psn="1" />
+			<RenderableNode children="16" name="cards" rcid="0" bounds="{64, 168, 1792, 868}" _sn="10" osref="1" bscref="0" _psn="1">
+				<MetricCard children="10" extends="Group" rcid="0" translation="{64, 168}" bounds="{64, 168, 520, 128}" _sn="11" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 128}" color="#58a6ffff" _sn="12" osref="1" bscref="1" _psn="11" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 124}" color="#161b22ff" _sn="13" osref="1" bscref="1" _psn="11" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="EPOCH PROGRESS" color="#8b949eff" _sn="14" osref="1" bscref="1" _psn="11" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="" color="#484f58ff" _sn="15" osref="1" bscref="1" _psn="11" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 480, 38}" text="5 / 20" color="#e6edf3ff" _sn="16" osref="1" bscref="1" _psn="11" />
+					<Label name="sub" rcid="0" translation="{20, 84}" bounds="{20, 84, 480, 24}" text="23%  complete" color="#8b949eff" _sn="17" osref="1" bscref="1" _psn="11" />
+					<Rectangle name="barTrack" rcid="0" translation="{20, 110}" bounds="{20, 110, 480, 6}" color="#30363dff" _sn="18" osref="1" bscref="1" _psn="11" />
+					<Rectangle name="barFill" rcid="0" translation="{20, 110}" bounds="{20, 110, 111.00748, 6}" color="#58a6ffff" _sn="19" osref="1" bscref="1" _psn="11" />
+					<RenderableNode name="stats" rcid="0" _sn="20" osref="1" bscref="1" _psn="11" />
+					<Animation children="1" name="flash" rcid="0" _sn="21" osref="1" bscref="1" _psn="11">
+						<FloatFieldInterpolator rcid="0" _sn="22" osref="1" bscref="0" _psn="21" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" translation="{64, 312}" bounds="{64, 312, 520, 128}" _sn="23" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 128}" color="#30363dff" _sn="24" osref="1" bscref="1" _psn="23" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 124}" color="#161b22ff" _sn="25" osref="1" bscref="1" _psn="23" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="SAMPLE PROGRESS" color="#8b949eff" _sn="26" osref="1" bscref="1" _psn="23" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="" color="#484f58ff" _sn="27" osref="1" bscref="1" _psn="23" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 480, 38}" text="2,700,992 / 4,319,436" color="#e6edf3ff" _sn="28" osref="1" bscref="1" _psn="23" />
+					<Label name="sub" rcid="0" translation="{20, 84}" bounds="{20, 84, 480, 24}" text="63% — total: 19,979,126" color="#8b949eff" _sn="29" osref="1" bscref="1" _psn="23" />
+					<Rectangle name="barTrack" rcid="0" translation="{20, 110}" bounds="{20, 110, 480, 6}" color="#30363dff" _sn="30" osref="1" bscref="1" _psn="23" />
+					<Rectangle name="barFill" rcid="0" translation="{20, 110}" bounds="{20, 110, 300.1494, 6}" color="#58a6ffff" _sn="31" osref="1" bscref="1" _psn="23" />
+					<RenderableNode name="stats" rcid="0" _sn="32" osref="1" bscref="1" _psn="23" />
+					<Animation children="1" name="flash" rcid="0" _sn="33" osref="1" bscref="1" _psn="23">
+						<FloatFieldInterpolator rcid="0" _sn="34" osref="1" bscref="0" _psn="33" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" translation="{64, 456}" bounds="{64, 456, 520, 112}" _sn="35" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 112}" color="#30363dff" _sn="36" osref="1" bscref="1" _psn="35" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 108}" color="#161b22ff" _sn="37" osref="1" bscref="1" _psn="35" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="TIME REMAINING" color="#8b949eff" _sn="38" osref="1" bscref="1" _psn="35" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="" color="#484f58ff" _sn="39" osref="1" bscref="1" _psn="35" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 480, 38}" text="2161h 58m 02s" color="#e6edf3ff" _sn="40" osref="1" bscref="1" _psn="35" />
+					<Label name="sub" rcid="0" translation="{20, 84}" bounds="{20, 84, 480, 24}" text="Elapsed: 650h 25m 17s" color="#8b949eff" _sn="41" osref="1" bscref="1" _psn="35" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 94}" color="#30363dff" _sn="42" osref="1" bscref="1" _psn="35" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 94}" color="#58a6ffff" _sn="43" osref="1" bscref="1" _psn="35" />
+					<RenderableNode name="stats" rcid="0" _sn="44" osref="1" bscref="1" _psn="35" />
+					<Animation children="1" name="flash" rcid="0" _sn="45" osref="1" bscref="1" _psn="35">
+						<FloatFieldInterpolator rcid="0" _sn="46" osref="1" bscref="0" _psn="45" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" translation="{64, 584}" bounds="{64, 584, 520, 112}" _sn="47" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 112}" color="#30363dff" _sn="48" osref="1" bscref="1" _psn="47" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 108}" color="#161b22ff" _sn="49" osref="1" bscref="1" _psn="47" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="THROUGHPUT" color="#8b949eff" _sn="50" osref="1" bscref="1" _psn="47" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="" color="#484f58ff" _sn="51" osref="1" bscref="1" _psn="47" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 480, 38}" text="8.533" color="#e6edf3ff" _sn="52" osref="1" bscref="1" _psn="47" />
+					<Label name="sub" rcid="0" translation="{20, 84}" bounds="{20, 84, 480, 24}" text="samples / second" color="#8b949eff" _sn="53" osref="1" bscref="1" _psn="47" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 94}" color="#30363dff" _sn="54" osref="1" bscref="1" _psn="47" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 94}" color="#58a6ffff" _sn="55" osref="1" bscref="1" _psn="47" />
+					<RenderableNode name="stats" rcid="0" _sn="56" osref="1" bscref="1" _psn="47" />
+					<Animation children="1" name="flash" rcid="0" _sn="57" osref="1" bscref="1" _psn="47">
+						<FloatFieldInterpolator rcid="0" _sn="58" osref="1" bscref="0" _psn="57" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" translation="{64, 712}" bounds="{64, 712, 520, 324}" _sn="59" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 324}" color="#30363dff" _sn="60" osref="1" bscref="1" _psn="59" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 320}" color="#161b22ff" _sn="61" osref="1" bscref="1" _psn="59" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="ADVANCED DIAGNOSTICS" color="#8b949eff" _sn="62" osref="1" bscref="1" _psn="59" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="" color="#484f58ff" _sn="63" osref="1" bscref="1" _psn="59" />
+					<Label name="value" rcid="0" visible="false" translation="{20, 42}" text="" color="#e6edf3ff" _sn="64" osref="1" bscref="1" _psn="59" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 40}" text="" color="#8b949eff" _sn="65" osref="1" bscref="1" _psn="59" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 306}" color="#30363dff" _sn="66" osref="1" bscref="1" _psn="59" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 306}" color="#58a6ffff" _sn="67" osref="1" bscref="1" _psn="59" />
+					<RenderableNode children="18" name="stats" rcid="0" bounds="{20, 50, 480, 255}" _sn="68" osref="1" bscref="1" _psn="59">
+						<Label rcid="0" translation="{20, 50}" bounds="{20, 50, 480, 23}" text="Gradient Variance" color="#8b949eff" _sn="69" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 50}" bounds="{20, 50, 480, 23}" text="—" color="#e6edf3ff" _sn="70" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 79}" bounds="{20, 79, 480, 23}" text="Compute Ratio" color="#8b949eff" _sn="71" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 79}" bounds="{20, 79, 480, 23}" text="98.5%" color="#e6edf3ff" _sn="72" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 108}" bounds="{20, 108, 480, 23}" text="Weight Update" color="#8b949eff" _sn="73" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 108}" bounds="{20, 108, 480, 23}" text="—" color="#e6edf3ff" _sn="74" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 137}" bounds="{20, 137, 480, 23}" text="Act. Saturation" color="#8b949eff" _sn="75" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 137}" bounds="{20, 137, 480, 23}" text="0.7%" color="#3fb950ff" _sn="76" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 166}" bounds="{20, 166, 480, 23}" text="Attn Entropy" color="#8b949eff" _sn="77" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 166}" bounds="{20, 166, 480, 23}" text="0.5000" color="#3fb950ff" _sn="78" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 195}" bounds="{20, 195, 480, 23}" text="Gates (world/mem)" color="#8b949eff" _sn="79" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 195}" bounds="{20, 195, 480, 23}" text="—" color="#e6edf3ff" _sn="80" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 224}" bounds="{20, 224, 480, 23}" text="Padding Eff." color="#8b949eff" _sn="81" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 224}" bounds="{20, 224, 480, 23}" text="—" color="#e6edf3ff" _sn="82" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 253}" bounds="{20, 253, 480, 23}" text="Grad Clip" color="#8b949eff" _sn="83" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 253}" bounds="{20, 253, 480, 23}" text="—" color="#e6edf3ff" _sn="84" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 282}" bounds="{20, 282, 480, 23}" text="Clip Spikes" color="#8b949eff" _sn="85" osref="1" bscref="0" _psn="68" />
+						<Label rcid="0" translation="{20, 282}" bounds="{20, 282, 480, 23}" text="0" color="#3fb950ff" _sn="86" osref="1" bscref="0" _psn="68" />
+					</RenderableNode>
+					<Animation children="1" name="flash" rcid="0" _sn="87" osref="1" bscref="1" _psn="59">
+						<FloatFieldInterpolator rcid="0" _sn="88" osref="1" bscref="0" _psn="87" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="11" extends="Group" rcid="0" translation="{616, 168}" bounds="{616, 168, 688, 240}" _sn="89" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 688, 240}" color="#30363dff" _sn="90" osref="1" bscref="1" _psn="89" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 684, 236}" color="#161b22ff" _sn="91" osref="1" bscref="1" _psn="89" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 648, 24}" text="PREDICTOR LOSS" color="#8b949eff" _sn="92" osref="1" bscref="1" _psn="89" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 648, 21}" text="" color="#484f58ff" _sn="93" osref="1" bscref="1" _psn="89" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 648, 66}" text="0.0001" color="#e6edf3ff" _sn="94" osref="1" bscref="1" _psn="89" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 112}" text="" color="#8b949eff" _sn="95" osref="1" bscref="1" _psn="89" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 222}" color="#30363dff" _sn="96" osref="1" bscref="1" _psn="89" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 222}" color="#58a6ffff" _sn="97" osref="1" bscref="1" _psn="89" />
+					<RenderableNode children="4" name="stats" rcid="0" bounds="{20, 118, 400, 49}" _sn="98" osref="1" bscref="1" _psn="89">
+						<Label rcid="0" translation="{20, 118}" bounds="{20, 118, 400, 23}" text="RUNNING AVG" color="#8b949eff" _sn="99" osref="1" bscref="0" _psn="98" />
+						<Label rcid="0" translation="{20, 118}" bounds="{20, 118, 400, 23}" text="0.0017" color="#e6edf3ff" _sn="100" osref="1" bscref="0" _psn="98" />
+						<Label rcid="0" translation="{20, 144}" bounds="{20, 144, 400, 23}" text="BEST EPOCH" color="#8b949eff" _sn="101" osref="1" bscref="0" _psn="98" />
+						<Label rcid="0" translation="{20, 144}" bounds="{20, 144, 400, 23}" text="0" color="#e6edf3ff" _sn="102" osref="1" bscref="0" _psn="98" />
+					</RenderableNode>
+					<Animation children="1" name="flash" rcid="0" _sn="103" osref="1" bscref="1" _psn="89">
+						<FloatFieldInterpolator rcid="0" _sn="104" osref="1" bscref="0" _psn="103" />
+					</Animation>
+					<Gauge children="5" extends="Group" rcid="0" translation="{440, 46}" bounds="{436, 51.997498, 244, 102.8705}" _sn="105" osref="1" bscref="1" _psn="89">
+						<RenderableNode children="48" name="bands" rcid="0" bounds="{36.00214, 18.83742, 164.02844, 83.16096}" _sn="106" osref="1" bscref="0" _psn="105">
+							<Rectangle rcid="0" translation="{40, 96.868}" rotation="1.5380722" scaleRotateCenter="{0, 4}" bounds="{36.00214, 94.63621, 8.195435, 6.3626633}" color="#3fb950b0" _sn="107" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{40.167, 91.766594}" rotation="1.4726212" scaleRotateCenter="{0, 4}" bounds="{36.18626, 89.29975, 8.559792, 6.858917}" color="#3fb950b0" _sn="108" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{40.6673, 86.687}" rotation="1.4071711" scaleRotateCenter="{0, 4}" bounds="{36.72073, 84.012764, 8.887493, 7.325821}" color="#3fb950b0" _sn="109" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{41.4987, 81.65099}" rotation="1.3417227" scaleRotateCenter="{0, 4}" bounds="{37.60319, 78.797966, 9.177128, 7.7613297}" color="#3fb950b0" _sn="110" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{42.6578, 76.6801}" rotation="1.2762711" scaleRotateCenter="{0, 4}" bounds="{38.83004, 73.677635, 9.427475, 8.163605}" color="#3fb950b0" _sn="111" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{44.1394, 71.79569}" rotation="1.2108217" scaleRotateCenter="{0, 4}" bounds="{40.39578, 68.673744, 9.637447, 8.530945}" color="#3fb950b0" _sn="112" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{45.9374, 67.0187}" rotation="1.145373" scaleRotateCenter="{0, 4}" bounds="{42.293945, 63.807808, 9.806141, 8.861717}" color="#3fb950b0" _sn="113" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{48.0439, 62.369495}" rotation="1.0799224" scaleRotateCenter="{0, 4}" bounds="{44.516216, 59.10049, 9.932865, 9.154583}" color="#3fb950b0" _sn="114" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{50.45, 57.867996}" rotation="1.0144719" scaleRotateCenter="{0, 4}" bounds="{47.053192, 54.572052, 10.017033, 9.408218}" color="#3fb950b0" _sn="115" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{53.1454, 53.533497}" rotation="0.9490229" scaleRotateCenter="{0, 4}" bounds="{49.894012, 50.24182, 10.058323, 9.621586}" color="#3fb950b0" _sn="116" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{56.1184, 49.384598}" rotation="0.8835732" scaleRotateCenter="{0, 4}" bounds="{53.02636, 46.12844, 10.056526, 9.793732}" color="#3fb950b0" _sn="117" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{59.3565, 45.438995}" rotation="0.81812304" scaleRotateCenter="{0, 4}" bounds="{56.437042, 42.249405, 10.011688, 9.923962}" color="#3fb950b0" _sn="118" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{62.8457, 41.713696}" rotation="0.75267327" scaleRotateCenter="{0, 4}" bounds="{60.11133, 38.621464, 9.923965, 10.011688}" color="#3fb950b0" _sn="119" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{66.571, 38.224495}" rotation="0.68722314" scaleRotateCenter="{0, 4}" bounds="{64.033424, 35.260014, 9.793732, 10.056526}" color="#3fb950b0" _sn="120" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{70.5166, 34.986397}" rotation="0.6217734" scaleRotateCenter="{0, 4}" bounds="{68.18669, 32.17946, 9.621582, 10.058323}" color="#3fb950b0" _sn="121" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{74.6655, 32.013397}" rotation="0.5563245" scaleRotateCenter="{0, 4}" bounds="{72.55322, 29.39317, 9.408218, 10.017033}" color="#3fb950b0" _sn="122" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{79, 29.317997}" rotation="0.49087387" scaleRotateCenter="{0, 4}" bounds="{77.11441, 26.912817, 9.154587, 9.932863}" color="#d29922b0" _sn="123" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{83.5015, 26.911896}" rotation="0.4254241" scaleRotateCenter="{0, 4}" bounds="{81.85068, 24.749205, 8.861725, 9.806147}" color="#d29922b0" _sn="124" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{88.1507, 24.805397}" rotation="0.3599737" scaleRotateCenter="{0, 4}" bounds="{86.74171, 22.911581, 8.53093, 9.637442}" color="#d29922b0" _sn="125" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{92.9277, 23.007397}" rotation="0.2945248" scaleRotateCenter="{0, 4}" bounds="{91.766556, 21.407684, 8.163612, 9.427473}" color="#d29922b0" _sn="126" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{97.8121, 21.525797}" rotation="0.22907396" scaleRotateCenter="{0, 4}" bounds="{96.9038, 20.244179, 7.761322, 9.177128}" color="#d29922b0" _sn="127" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{102.783, 20.366695}" rotation="0.16362546" scaleRotateCenter="{0, 4}" bounds="{102.13141, 19.425774, 7.3258133, 8.887493}" color="#d29922b0" _sn="128" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{107.819, 19.535295}" rotation="0.09817493" scaleRotateCenter="{0, 4}" bounds="{107.42693, 18.956242, 6.858925, 8.559792}" color="#d29922b0" _sn="129" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{112.8986, 19.034996}" rotation="0.032724112" scaleRotateCenter="{0, 4}" bounds="{112.76772, 18.83742, 6.3626556, 8.1954365}" color="#d29922b0" _sn="130" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{118, 18.867996}" rotation="-0.032724112" scaleRotateCenter="{0, 4}" bounds="{117.869125, 18.870138, 6.3626556, 8.1954365}" color="#d29922b0" _sn="131" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{123.1014, 19.034996}" rotation="-0.09817623" scaleRotateCenter="{0, 4}" bounds="{122.70933, 19.054258, 6.85894, 8.559801}" color="#d29922b0" _sn="132" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{128.181, 19.535295}" rotation="-0.16362399" scaleRotateCenter="{0, 4}" bounds="{127.52942, 19.588722, 7.3258057, 8.8874855}" color="#d29922b0" _sn="133" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{133.217, 20.366695}" rotation="-0.22907399" scaleRotateCenter="{0, 4}" bounds="{132.3087, 20.471188, 7.761322, 9.177128}" color="#d29922b0" _sn="134" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{138.1879, 21.525797}" rotation="-0.2945248" scaleRotateCenter="{0, 4}" bounds="{137.02676, 21.698036, 8.16362, 9.427473}" color="#d29922b0" _sn="135" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{143.0723, 23.007397}" rotation="-0.35997495" scaleRotateCenter="{0, 4}" bounds="{141.66328, 23.263775, 8.530945, 9.637447}" color="#d29922b0" _sn="136" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{147.8493, 24.805397}" rotation="-0.42542273" scaleRotateCenter="{0, 4}" bounds="{146.19847, 25.16194, 8.861725, 9.806143}" color="#d29922b0" _sn="137" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{152.4985, 26.911896}" rotation="-0.49087358" scaleRotateCenter="{0, 4}" bounds="{150.61292, 27.38421, 9.154587, 9.932859}" color="#d29922b0" _sn="138" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{157, 29.317997}" rotation="-0.5563242" scaleRotateCenter="{0, 4}" bounds="{154.88773, 29.921188, 9.408234, 10.017044}" color="#f85149b0" _sn="139" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{161.3345, 32.013397}" rotation="-0.6217743" scaleRotateCenter="{0, 4}" bounds="{159.0046, 32.762012, 9.621582, 10.058323}" color="#f85149b0" _sn="140" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{165.4834, 34.986397}" rotation="-0.6872227" scaleRotateCenter="{0, 4}" bounds="{162.94583, 35.894352, 9.793732, 10.05653}" color="#f85149b0" _sn="141" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{169.429, 38.224495}" rotation="-0.75267375" scaleRotateCenter="{0, 4}" bounds="{166.69464, 39.30504, 9.92395, 10.011681}" color="#f85149b0" _sn="142" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{173.1543, 41.713696}" rotation="-0.81812257" scaleRotateCenter="{0, 4}" bounds="{170.23483, 42.979324, 10.011688, 9.923958}" color="#f85149b0" _sn="143" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{176.6435, 45.438995}" rotation="-0.8835736" scaleRotateCenter="{0, 4}" bounds="{173.55145, 46.901424, 10.056534, 9.7937355}" color="#f85149b0" _sn="144" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{179.8816, 49.384598}" rotation="-0.949022" scaleRotateCenter="{0, 4}" bounds="{176.63022, 51.054684, 10.058334, 9.621586}" color="#f85149b0" _sn="145" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{182.8546, 53.533497}" rotation="-1.0144731" scaleRotateCenter="{0, 4}" bounds="{179.45778, 55.421227, 10.017044, 9.408226}" color="#f85149b0" _sn="146" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{185.55, 57.867996}" rotation="-1.0799214" scaleRotateCenter="{0, 4}" bounds="{182.02232, 59.982407, 9.932861, 9.154587}" color="#f85149b0" _sn="147" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{187.9561, 62.369495}" rotation="-1.1453737" scaleRotateCenter="{0, 4}" bounds="{184.31265, 64.718666, 9.806137, 8.861717}" color="#f85149b0" _sn="148" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{190.0626, 67.0187}" rotation="-1.2108216" scaleRotateCenter="{0, 4}" bounds="{186.31898, 69.609695, 9.637451, 8.530945}" color="#f85149b0" _sn="149" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{191.8606, 71.79569}" rotation="-1.2762716" scaleRotateCenter="{0, 4}" bounds="{188.03284, 74.63455, 9.427475, 8.163612}" color="#f85149b0" _sn="150" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{193.3422, 76.6801}" rotation="-1.3417224" scaleRotateCenter="{0, 4}" bounds="{189.44669, 79.7718, 9.177124, 7.761322}" color="#f85149b0" _sn="151" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{194.5013, 81.65099}" rotation="-1.4071709" scaleRotateCenter="{0, 4}" bounds="{190.55473, 84.999405, 8.887497, 7.3258133}" color="#f85149b0" _sn="152" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{195.3327, 86.687}" rotation="-1.4726214" scaleRotateCenter="{0, 4}" bounds="{191.35197, 90.29493, 8.559784, 6.858925}" color="#f85149b0" _sn="153" osref="1" bscref="0" _psn="106" />
+							<Rectangle rcid="0" translation="{195.833, 91.766594}" rotation="-1.5380722" scaleRotateCenter="{0, 4}" bounds="{191.83514, 95.63572, 8.195435, 6.3626556}" color="#f85149b0" _sn="154" osref="1" bscref="0" _psn="106" />
+						</RenderableNode>
+						<RenderableNode children="4" name="ticks" rcid="0" bounds="{-4, 5.997496, 244, 102.8705}" _sn="155" osref="1" bscref="0" _psn="105">
+							<Label rcid="0" translation="{-4, 90.868}" bounds="{-4, 90.868, 48, 18}" text="0" color="#8b949eff" _sn="156" osref="1" bscref="0" _psn="155" />
+							<Label rcid="0" translation="{45, 5.997496}" bounds="{45, 5.997496, 48, 18}" text="2" color="#8b949eff" _sn="157" osref="1" bscref="0" _psn="155" />
+							<Label rcid="0" translation="{143, 5.997496}" bounds="{143, 5.997496, 48, 18}" text="4" color="#8b949eff" _sn="158" osref="1" bscref="0" _psn="155" />
+							<Label rcid="0" translation="{192, 90.868}" bounds="{192, 90.868, 48, 18}" text="6" color="#8b949eff" _sn="159" osref="1" bscref="0" _psn="155" />
+						</RenderableNode>
+						<Rectangle name="needle" rcid="0" translation="{118, 98.868}" rotation="3.1415377" scaleRotateCenter="{0, 2}" bounds="{45.999893, 98.86404, 72.00022, 4.0039597}" color="#e6edf3ff" _sn="160" osref="1" bscref="1" _psn="105" />
+						<Rectangle name="hub" rcid="0" translation="{112, 94.868}" bounds="{112, 94.868, 12, 12}" color="#e6edf3ff" _sn="161" osref="1" bscref="1" _psn="105" />
+						<Animation children="1" name="sweep" rcid="0" _sn="162" osref="1" bscref="1" _psn="105">
+							<FloatFieldInterpolator name="sweepValue" rcid="0" _sn="163" osref="1" bscref="1" _psn="162" />
+						</Animation>
+					</Gauge>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" visible="false" translation="{616, 424}" _sn="164" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 688, 176}" color="#30363dff" _sn="165" osref="1" bscref="1" _psn="164" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 684, 172}" color="#161b22ff" _sn="166" osref="1" bscref="1" _psn="164" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 648, 24}" text="VALIDATION LOSS" color="#8b949eff" _sn="167" osref="1" bscref="1" _psn="164" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 648, 21}" text="" color="#484f58ff" _sn="168" osref="1" bscref="1" _psn="164" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 648, 66}" text="214749.5008" color="#f85149ff" _sn="169" osref="1" bscref="1" _psn="164" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 112}" text="" color="#8b949eff" _sn="170" osref="1" bscref="1" _psn="164" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 158}" color="#30363dff" _sn="171" osref="1" bscref="1" _psn="164" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 158}" color="#58a6ffff" _sn="172" osref="1" bscref="1" _psn="164" />
+					<RenderableNode children="4" name="stats" rcid="0" bounds="{20, 118, 648, 49}" _sn="173" osref="1" bscref="1" _psn="164">
+						<Label rcid="0" translation="{20, 118}" bounds="{20, 118, 648, 23}" text="BEST VAL LOSS" color="#8b949eff" _sn="174" osref="1" bscref="0" _psn="173" />
+						<Label rcid="0" translation="{20, 118}" bounds="{20, 118, 648, 23}" text="—" color="#e6edf3ff" _sn="175" osref="1" bscref="0" _psn="173" />
+						<Label rcid="0" translation="{20, 144}" bounds="{20, 144, 648, 23}" text="RUNNING AVG" color="#8b949eff" _sn="176" osref="1" bscref="0" _psn="173" />
+						<Label rcid="0" translation="{20, 144}" bounds="{20, 144, 648, 23}" text="—" color="#e6edf3ff" _sn="177" osref="1" bscref="0" _psn="173" />
+					</RenderableNode>
+					<Animation children="1" name="flash" rcid="0" _sn="178" osref="1" bscref="1" _psn="164">
+						<FloatFieldInterpolator rcid="0" _sn="179" osref="1" bscref="0" _psn="178" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" translation="{616, 424}" bounds="{616, 424, 688, 176}" _sn="180" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 688, 176}" color="#30363dff" _sn="181" osref="1" bscref="1" _psn="180" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 684, 172}" color="#161b22ff" _sn="182" osref="1" bscref="1" _psn="180" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 648, 24}" text="SIGREG LOSS" color="#8b949eff" _sn="183" osref="1" bscref="1" _psn="180" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 648, 21}" text="" color="#484f58ff" _sn="184" osref="1" bscref="1" _psn="180" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 648, 66}" text="0.0082" color="#e6edf3ff" _sn="185" osref="1" bscref="1" _psn="180" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 112}" text="" color="#8b949eff" _sn="186" osref="1" bscref="1" _psn="180" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 158}" color="#30363dff" _sn="187" osref="1" bscref="1" _psn="180" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 158}" color="#58a6ffff" _sn="188" osref="1" bscref="1" _psn="180" />
+					<RenderableNode children="4" name="stats" rcid="0" bounds="{20, 118, 648, 49}" _sn="189" osref="1" bscref="1" _psn="180">
+						<Label rcid="0" translation="{20, 118}" bounds="{20, 118, 648, 23}" text="PRED/TARGET COS" color="#8b949eff" _sn="190" osref="1" bscref="0" _psn="189" />
+						<Label rcid="0" translation="{20, 118}" bounds="{20, 118, 648, 23}" text="0.9966" color="#e6edf3ff" _sn="191" osref="1" bscref="0" _psn="189" />
+						<Label rcid="0" translation="{20, 144}" bounds="{20, 144, 648, 23}" text="MASKING RATIO" color="#8b949eff" _sn="192" osref="1" bscref="0" _psn="189" />
+						<Label rcid="0" translation="{20, 144}" bounds="{20, 144, 648, 23}" text="25.1%" color="#e6edf3ff" _sn="193" osref="1" bscref="0" _psn="189" />
+					</RenderableNode>
+					<Animation children="1" name="flash" rcid="0" _sn="194" osref="1" bscref="1" _psn="180">
+						<FloatFieldInterpolator rcid="0" _sn="195" osref="1" bscref="0" _psn="194" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" translation="{616, 616}" bounds="{616, 616, 688, 420}" _sn="196" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 688, 420}" color="#30363dff" _sn="197" osref="1" bscref="1" _psn="196" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 684, 416}" color="#161b22ff" _sn="198" osref="1" bscref="1" _psn="196" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 648, 24}" text="LOSS HISTORY" color="#8b949eff" _sn="199" osref="1" bscref="1" _psn="196" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 648, 21}" text="" color="#484f58ff" _sn="200" osref="1" bscref="1" _psn="196" />
+					<Label name="value" rcid="0" visible="false" translation="{20, 42}" text="" color="#e6edf3ff" _sn="201" osref="1" bscref="1" _psn="196" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 40}" text="" color="#8b949eff" _sn="202" osref="1" bscref="1" _psn="196" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 402}" color="#30363dff" _sn="203" osref="1" bscref="1" _psn="196" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 402}" color="#58a6ffff" _sn="204" osref="1" bscref="1" _psn="196" />
+					<RenderableNode name="stats" rcid="0" _sn="205" osref="1" bscref="1" _psn="196" />
+					<Animation children="1" name="flash" rcid="0" _sn="206" osref="1" bscref="1" _psn="196">
+						<FloatFieldInterpolator rcid="0" _sn="207" osref="1" bscref="0" _psn="206" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" translation="{1336, 168}" bounds="{1336, 168, 520, 116}" _sn="208" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 96}" color="#30363dff" _sn="209" osref="1" bscref="1" _psn="208" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 92}" color="#161b22ff" _sn="210" osref="1" bscref="1" _psn="208" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="LEARNING RATE" color="#8b949eff" _sn="211" osref="1" bscref="1" _psn="208" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="" color="#484f58ff" _sn="212" osref="1" bscref="1" _psn="208" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 480, 46}" text="0.00016" color="#3fb950ff" _sn="213" osref="1" bscref="1" _psn="208" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 92}" text="" color="#8b949eff" _sn="214" osref="1" bscref="1" _psn="208" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 78}" color="#30363dff" _sn="215" osref="1" bscref="1" _psn="208" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 78}" color="#58a6ffff" _sn="216" osref="1" bscref="1" _psn="208" />
+					<RenderableNode name="stats" rcid="0" _sn="217" osref="1" bscref="1" _psn="208" />
+					<Animation children="1" name="flash" rcid="0" _sn="218" osref="1" bscref="1" _psn="208">
+						<FloatFieldInterpolator rcid="0" _sn="219" osref="1" bscref="0" _psn="218" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="11" extends="Group" rcid="0" visible="false" translation="{1336, 280}" _sn="220" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 156}" color="#30363dff" _sn="221" osref="1" bscref="1" _psn="220" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 152}" color="#161b22ff" _sn="222" osref="1" bscref="1" _psn="220" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="PERPLEXITY" color="#8b949eff" _sn="223" osref="1" bscref="1" _psn="220" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="" color="#484f58ff" _sn="224" osref="1" bscref="1" _psn="220" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 480, 46}" text="—" color="#e6edf3ff" _sn="225" osref="1" bscref="1" _psn="220" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 92}" text="" color="#8b949eff" _sn="226" osref="1" bscref="1" _psn="220" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 138}" color="#30363dff" _sn="227" osref="1" bscref="1" _psn="220" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 138}" color="#58a6ffff" _sn="228" osref="1" bscref="1" _psn="220" />
+					<RenderableNode children="4" name="stats" rcid="0" bounds="{20, 98, 288, 49}" _sn="229" osref="1" bscref="1" _psn="220">
+						<Label rcid="0" translation="{20, 98}" bounds="{20, 98, 288, 23}" text="VAL PERPLEXITY" color="#8b949eff" _sn="230" osref="1" bscref="0" _psn="229" />
+						<Label rcid="0" translation="{20, 98}" bounds="{20, 98, 288, 23}" text="—" color="#e6edf3ff" _sn="231" osref="1" bscref="0" _psn="229" />
+						<Label rcid="0" translation="{20, 124}" bounds="{20, 124, 288, 23}" text="VAL ACCURACY" color="#8b949eff" _sn="232" osref="1" bscref="0" _psn="229" />
+						<Label rcid="0" translation="{20, 124}" bounds="{20, 124, 288, 23}" text="10.0%" color="#e6edf3ff" _sn="233" osref="1" bscref="0" _psn="229" />
+					</RenderableNode>
+					<Animation children="1" name="flash" rcid="0" _sn="234" osref="1" bscref="1" _psn="220">
+						<FloatFieldInterpolator rcid="0" _sn="235" osref="1" bscref="0" _psn="234" />
+					</Animation>
+					<Gauge children="5" extends="Group" rcid="0" translation="{328, 40}" bounds="{324, 45.998196, 188, 78.621796}" _sn="236" osref="1" bscref="1" _psn="220">
+						<RenderableNode children="48" name="bands" rcid="0" bounds="{36.00214, 22.589466, 108.0284, 55.160824}" _sn="237" osref="1" bscref="0" _psn="236">
+							<Rectangle rcid="0" translation="{40, 72.619995}" rotation="1.5380721" scaleRotateCenter="{0, 4}" bounds="{36.00214, 72.2195, 8.135487, 4.531372}" color="#3fb950b0" _sn="238" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{40.1071, 69.34979}" rotation="1.4726206" scaleRotateCenter="{0, 4}" bounds="{36.12636, 68.70639, 8.380199, 5.035469}" color="#3fb950b0" _sn="239" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{40.4278, 66.0937}" rotation="1.4071722" scaleRotateCenter="{0, 4}" bounds="{36.481224, 65.227264, 8.58902, 5.518013}" color="#3fb950b0" _sn="240" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{40.9607, 62.865494}" rotation="1.341722" scaleRotateCenter="{0, 4}" bounds="{37.065193, 61.796875, 8.761066, 5.9769287}" color="#d29922b0" _sn="241" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{41.7037, 59.678993}" rotation="1.2762719" scaleRotateCenter="{0, 4}" bounds="{37.87594, 58.429897, 8.895592, 6.4102364}" color="#d29922b0" _sn="242" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{42.6535, 56.547997}" rotation="1.2108213" scaleRotateCenter="{0, 4}" bounds="{38.909878, 55.140884, 8.992031, 6.8161163}" color="#d29922b0" _sn="243" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{43.806, 53.485794}" rotation="1.1453731" scaleRotateCenter="{0, 4}" bounds="{40.162544, 51.943848, 9.049953, 7.192772}" color="#d29922b0" _sn="244" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{45.1564, 50.505596}" rotation="1.0799227" scaleRotateCenter="{0, 4}" bounds="{41.62871, 48.852516, 9.069138, 7.538666}" color="#d29922b0" _sn="245" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{46.6987, 47.619995}" rotation="1.0144722" scaleRotateCenter="{0, 4}" bounds="{43.30189, 45.880013, 9.049473, 7.852253}" color="#d29922b0" _sn="246" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{48.4265, 44.841496}" rotation="0.949023" scaleRotateCenter="{0, 4}" bounds="{45.17511, 43.039177, 8.991066, 8.132229}" color="#d29922b0" _sn="247" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{50.3323, 42.181896}" rotation="0.8835735" scaleRotateCenter="{0, 4}" bounds="{47.240253, 40.3421, 8.894154, 8.377369}" color="#d29922b0" _sn="248" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{52.408, 39.652695}" rotation="0.8181224" scaleRotateCenter="{0, 4}" bounds="{49.48855, 37.80041, 8.759155, 8.586655}" color="#d29922b0" _sn="249" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{54.6447, 37.264694}" rotation="0.7526739" scaleRotateCenter="{0, 4}" bounds="{51.910328, 35.42499, 8.586655, 8.759159}" color="#d29922b0" _sn="250" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{57.0327, 35.027996}" rotation="0.68722284" scaleRotateCenter="{0, 4}" bounds="{54.49513, 33.225887, 8.377369, 8.89415}" color="#d29922b0" _sn="251" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{59.5619, 32.952293}" rotation="0.62177336" scaleRotateCenter="{0, 4}" bounds="{57.23199, 31.212612, 8.132229, 8.991066}" color="#d29922b0" _sn="252" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{62.2215, 31.046495}" rotation="0.55632406" scaleRotateCenter="{0, 4}" bounds="{60.109226, 29.39383, 7.852253, 9.049473}" color="#d29922b0" _sn="253" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{65, 29.318695}" rotation="0.49087363" scaleRotateCenter="{0, 4}" bounds="{63.114414, 27.777245, 7.538662, 9.069138}" color="#d29922b0" _sn="254" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{67.8856, 27.776396}" rotation="0.42542383" scaleRotateCenter="{0, 4}" bounds="{66.23477, 26.369896, 7.1927795, 9.049957}" color="#d29922b0" _sn="255" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{70.8658, 26.425995}" rotation="0.35997328" scaleRotateCenter="{0, 4}" bounds="{69.4568, 25.177593, 6.816101, 8.992027}" color="#d29922b0" _sn="256" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{73.928, 25.273495}" rotation="0.29452512" scaleRotateCenter="{0, 4}" bounds="{72.76686, 24.205662, 6.41024, 8.895592}" color="#d29922b0" _sn="257" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{77.059, 24.323694}" rotation="0.22907354" scaleRotateCenter="{0, 4}" bounds="{76.150696, 23.45814, 5.9769135, 8.761061}" color="#d29922b0" _sn="258" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{80.2455, 23.580694}" rotation="0.16362551" scaleRotateCenter="{0, 4}" bounds="{79.59391, 22.938242, 5.5180206, 8.5890255}" color="#d29922b0" _sn="259" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{83.4737, 23.047794}" rotation="0.09817549" scaleRotateCenter="{0, 4}" bounds="{83.08163, 22.64833, 5.0354767, 8.380201}" color="#d29922b0" _sn="260" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{86.7298, 22.727095}" rotation="0.03272432" scaleRotateCenter="{0, 4}" bounds="{86.59892, 22.589466, 4.531372, 8.135487}" color="#d29922b0" _sn="261" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{90, 22.619995}" rotation="-0.03272432" scaleRotateCenter="{0, 4}" bounds="{89.869125, 22.622137, 4.531372, 8.1354885}" color="#d29922b0" _sn="262" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{93.2702, 22.727095}" rotation="-0.09817532" scaleRotateCenter="{0, 4}" bounds="{92.87813, 22.746357, 5.0354843, 8.380199}" color="#d29922b0" _sn="263" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{96.5263, 23.047794}" rotation="-0.16362552" scaleRotateCenter="{0, 4}" bounds="{95.87472, 23.101221, 5.5180206, 8.589024}" color="#d29922b0" _sn="264" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{99.7545, 23.580694}" rotation="-0.22907354" scaleRotateCenter="{0, 4}" bounds="{98.8462, 23.685184, 5.976921, 8.761063}" color="#d29922b0" _sn="265" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{102.941, 24.323694}" rotation="-0.29452503" scaleRotateCenter="{0, 4}" bounds="{101.77986, 24.495934, 6.41024, 8.895592}" color="#d29922b0" _sn="266" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{106.072, 25.273495}" rotation="-0.35997456" scaleRotateCenter="{0, 4}" bounds="{104.663, 25.529871, 6.816101, 8.992025}" color="#d29922b0" _sn="267" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{109.1342, 26.425995}" rotation="-0.42542252" scaleRotateCenter="{0, 4}" bounds="{107.48338, 26.782537, 7.192772, 9.049955}" color="#d29922b0" _sn="268" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{112.1144, 27.776396}" rotation="-0.49087372" scaleRotateCenter="{0, 4}" bounds="{110.22882, 28.24871, 7.538658, 9.069134}" color="#d29922b0" _sn="269" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{115, 29.318695}" rotation="-0.5563245" scaleRotateCenter="{0, 4}" bounds="{112.887726, 29.921888, 7.8522644, 9.049479}" color="#f85149b0" _sn="270" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{117.7785, 31.046495}" rotation="-0.62177306" scaleRotateCenter="{0, 4}" bounds="{115.44859, 31.795105, 8.132225, 8.991066}" color="#f85149b0" _sn="271" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{120.4381, 32.952293}" rotation="-0.68722373" scaleRotateCenter="{0, 4}" bounds="{117.90053, 33.860252, 8.37738, 8.89415}" color="#f85149b0" _sn="272" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{122.9673, 35.027996}" rotation="-0.7526731" scaleRotateCenter="{0, 4}" bounds="{120.23293, 36.10854, 8.586647, 8.759159}" color="#f85149b0" _sn="273" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{125.3553, 37.264694}" rotation="-0.8181232" scaleRotateCenter="{0, 4}" bounds="{122.43585, 38.530327, 8.759155, 8.586651}" color="#f85149b0" _sn="274" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{127.592, 39.652695}" rotation="-0.8835726" scaleRotateCenter="{0, 4}" bounds="{124.49997, 41.11512, 8.89415, 8.377377}" color="#f85149b0" _sn="275" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{129.6677, 42.181896}" rotation="-0.94902325" scaleRotateCenter="{0, 4}" bounds="{126.416306, 43.851986, 8.991058, 8.132225}" color="#f85149b0" _sn="276" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{131.5735, 44.841496}" rotation="-1.0144725" scaleRotateCenter="{0, 4}" bounds="{128.1767, 46.729225, 9.049469, 7.852257}" color="#f85149b0" _sn="277" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{133.3013, 47.619995}" rotation="-1.0799216" scaleRotateCenter="{0, 4}" bounds="{129.7736, 49.734406, 9.069138, 7.538666}" color="#f85149b0" _sn="278" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{134.8436, 50.505596}" rotation="-1.1453738" scaleRotateCenter="{0, 4}" bounds="{131.20015, 52.854774, 9.049957, 7.192772}" color="#f85149b0" _sn="279" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{136.194, 53.485794}" rotation="-1.2108221" scaleRotateCenter="{0, 4}" bounds="{132.45038, 56.076794, 8.99202, 6.8161087}" color="#f85149b0" _sn="280" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{137.3465, 56.547997}" rotation="-1.2762712" scaleRotateCenter="{0, 4}" bounds="{133.51874, 59.386856, 8.895584, 6.41024}" color="#f85149b0" _sn="281" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{138.2963, 59.678993}" rotation="-1.3417228" scaleRotateCenter="{0, 4}" bounds="{134.40079, 62.77069, 8.761063, 5.9769135}" color="#f85149b0" _sn="282" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{139.0393, 62.865494}" rotation="-1.4071709" scaleRotateCenter="{0, 4}" bounds="{135.09274, 66.213905, 8.58902, 5.5180206}" color="#f85149b0" _sn="283" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{139.5722, 66.0937}" rotation="-1.4726208" scaleRotateCenter="{0, 4}" bounds="{135.59148, 69.70162, 8.380188, 5.0354843}" color="#f85149b0" _sn="284" osref="1" bscref="0" _psn="237" />
+							<Rectangle rcid="0" translation="{139.8929, 69.34979}" rotation="-1.538072" scaleRotateCenter="{0, 4}" bounds="{135.89505, 73.21892, 8.135483, 4.531372}" color="#f85149b0" _sn="285" osref="1" bscref="0" _psn="237" />
+						</RenderableNode>
+						<RenderableNode children="4" name="ticks" rcid="0" bounds="{-4, 5.998195, 188, 78.6218}" _sn="286" osref="1" bscref="0" _psn="236">
+							<Label rcid="0" translation="{-4, 66.619995}" bounds="{-4, 66.619995, 48, 18}" text="" color="#8b949eff" _sn="287" osref="1" bscref="0" _psn="286" />
+							<Label rcid="0" translation="{-2.4703, 52.066196}" bounds="{-2.4703, 52.066196, 48, 17.999996}" text="50" color="#8b949eff" _sn="288" osref="1" bscref="0" _psn="286" />
+							<Label rcid="0" translation="{101, 5.998195}" bounds="{101, 5.998195, 48, 18}" text="500" color="#8b949eff" _sn="289" osref="1" bscref="0" _psn="286" />
+							<Label rcid="0" translation="{136, 66.619995}" bounds="{136, 66.619995, 48, 18}" text="750" color="#8b949eff" _sn="290" osref="1" bscref="0" _psn="286" />
+						</RenderableNode>
+						<Rectangle name="needle" rcid="0" translation="{90, 74.619995}" rotation="3.1415927" scaleRotateCenter="{0, 2}" bounds="{46, 74.619995, 44, 4.0000076}" color="#e6edf3ff" _sn="291" osref="1" bscref="1" _psn="236" />
+						<Rectangle name="hub" rcid="0" translation="{84, 70.619995}" bounds="{84, 70.619995, 12, 12}" color="#e6edf3ff" _sn="292" osref="1" bscref="1" _psn="236" />
+						<Animation children="1" name="sweep" rcid="0" _sn="293" osref="1" bscref="1" _psn="236">
+							<FloatFieldInterpolator name="sweepValue" rcid="0" _sn="294" osref="1" bscref="1" _psn="293" />
+						</Animation>
+					</Gauge>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" translation="{1336, 280}" bounds="{1336, 280, 520, 156}" _sn="295" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 156}" color="#30363dff" _sn="296" osref="1" bscref="1" _psn="295" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 152}" color="#161b22ff" _sn="297" osref="1" bscref="1" _psn="295" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="SIGREG PROJECTION VARIANCE" color="#8b949eff" _sn="298" osref="1" bscref="1" _psn="295" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="" color="#484f58ff" _sn="299" osref="1" bscref="1" _psn="295" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 480, 46}" text="0.9869" color="#e6edf3ff" _sn="300" osref="1" bscref="1" _psn="295" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 92}" text="" color="#8b949eff" _sn="301" osref="1" bscref="1" _psn="295" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 138}" color="#30363dff" _sn="302" osref="1" bscref="1" _psn="295" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 138}" color="#58a6ffff" _sn="303" osref="1" bscref="1" _psn="295" />
+					<RenderableNode children="2" name="stats" rcid="0" bounds="{20, 98, 480, 23}" _sn="304" osref="1" bscref="1" _psn="295">
+						<Label rcid="0" translation="{20, 98}" bounds="{20, 98, 480, 23}" text="STDDEV ACROSS DIRECTIONS" color="#8b949eff" _sn="305" osref="1" bscref="0" _psn="304" />
+						<Label rcid="0" translation="{20, 98}" bounds="{20, 98, 480, 23}" text="0.3434" color="#e6edf3ff" _sn="306" osref="1" bscref="0" _psn="304" />
+					</RenderableNode>
+					<Animation children="1" name="flash" rcid="0" _sn="307" osref="1" bscref="1" _psn="295">
+						<FloatFieldInterpolator rcid="0" _sn="308" osref="1" bscref="0" _psn="307" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="11" extends="Group" rcid="0" translation="{1336, 452}" bounds="{1336, 452, 520, 116}" _sn="309" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 112}" color="#30363dff" _sn="310" osref="1" bscref="1" _psn="309" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 108}" color="#161b22ff" _sn="311" osref="1" bscref="1" _psn="309" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="GRADIENT NORM" color="#8b949eff" _sn="312" osref="1" bscref="1" _psn="309" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="" color="#484f58ff" _sn="313" osref="1" bscref="1" _psn="309" />
+					<Label name="value" rcid="0" translation="{20, 42}" bounds="{20, 42, 480, 46}" text="0.2231" color="#3fb950ff" _sn="314" osref="1" bscref="1" _psn="309" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 92}" text="" color="#8b949eff" _sn="315" osref="1" bscref="1" _psn="309" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 94}" color="#30363dff" _sn="316" osref="1" bscref="1" _psn="309" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 94}" color="#58a6ffff" _sn="317" osref="1" bscref="1" _psn="309" />
+					<RenderableNode name="stats" rcid="0" _sn="318" osref="1" bscref="1" _psn="309" />
+					<Animation children="1" name="flash" rcid="0" _sn="319" osref="1" bscref="1" _psn="309">
+						<FloatFieldInterpolator rcid="0" _sn="320" osref="1" bscref="0" _psn="319" />
+					</Animation>
+					<Gauge children="5" extends="Group" rcid="0" translation="{340, 13}" bounds="{336, 10.423996, 176, 82}" _sn="321" osref="1" bscref="1" _psn="309">
+						<RenderableNode children="48" name="bands" rcid="0" bounds="{36.00214, 23.393412, 96.02844, 49.160965}" _sn="322" osref="1" bscref="0" _psn="321">
+							<Rectangle rcid="0" translation="{40, 67.423996}" rotation="1.5380713" scaleRotateCenter="{0, 4}" bounds="{36.00214, 67.41592, 8.1226425, 4.138962}" color="#3fb950b0" _sn="323" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{40.0942, 64.546295}" rotation="1.4726213" scaleRotateCenter="{0, 4}" bounds="{36.11346, 64.29363, 8.341713, 4.6447372}" color="#3fb950b0" _sn="324" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{40.3764, 61.680897}" rotation="1.4071722" scaleRotateCenter="{0, 4}" bounds="{36.429825, 61.201843, 8.525063, 5.1306305}" color="#d29922b0" _sn="325" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{40.8454, 58.839996}" rotation="1.3417221" scaleRotateCenter="{0, 4}" bounds="{36.949894, 58.153748, 8.671909, 5.594555}" color="#d29922b0" _sn="326" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{41.4993, 56.035995}" rotation="1.2762725" scaleRotateCenter="{0, 4}" bounds="{37.671535, 55.162624, 8.781616, 6.0345078}" color="#d29922b0" _sn="327" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{42.3351, 53.280697}" rotation="1.2108217" scaleRotateCenter="{0, 4}" bounds="{38.591476, 52.24105, 8.853725, 6.4486504}" color="#d29922b0" _sn="328" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{43.3493, 50.585896}" rotation="1.1453723" scaleRotateCenter="{0, 4}" bounds="{39.705845, 49.401573, 8.887913, 6.835148}" color="#d29922b0" _sn="329" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{44.5376, 47.963295}" rotation="1.0799226" scaleRotateCenter="{0, 4}" bounds="{41.00992, 46.656487, 8.884052, 7.1923943}" color="#d29922b0" _sn="330" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{45.8949, 45.423996}" rotation="1.0144719" scaleRotateCenter="{0, 4}" bounds="{42.498093, 44.017433, 8.842136, 7.518837}" color="#d29922b0" _sn="331" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{47.4153, 42.978897}" rotation="0.94902337" scaleRotateCenter="{0, 4}" bounds="{44.16391, 41.495724, 8.762367, 7.81308}" color="#d29922b0" _sn="332" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{49.0925, 40.638496}" rotation="0.8835733" scaleRotateCenter="{0, 4}" bounds="{46.000458, 39.102203, 8.645069, 8.073868}" color="#d29922b0" _sn="333" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{50.919, 38.412796}" rotation="0.8181223" scaleRotateCenter="{0, 4}" bounds="{47.999546, 36.847076, 8.490757, 8.300091}" color="#d29922b0" _sn="334" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{52.8873, 36.311295}" rotation="0.75267404" scaleRotateCenter="{0, 4}" bounds="{50.152927, 34.73999, 8.300091, 8.490761}" color="#d29922b0" _sn="335" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{54.9888, 34.342995}" rotation="0.687223" scaleRotateCenter="{0, 4}" bounds="{52.45123, 32.78997, 8.073864, 8.645069}" color="#d29922b0" _sn="336" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{57.2145, 32.516495}" rotation="0.621773" scaleRotateCenter="{0, 4}" bounds="{54.88459, 31.005512, 7.81308, 8.762371}" color="#d29922b0" _sn="337" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{59.5549, 30.839296}" rotation="0.5563245" scaleRotateCenter="{0, 4}" bounds="{57.442627, 29.393965, 7.518837, 8.842138}" color="#d29922b0" _sn="338" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{62, 29.318895}" rotation="0.4908738" scaleRotateCenter="{0, 4}" bounds="{60.114414, 27.962526, 7.1923943, 8.884054}" color="#d29922b0" _sn="339" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{64.5393, 27.961596}" rotation="0.42542356" scaleRotateCenter="{0, 4}" bounds="{62.888474, 26.717136, 6.835144, 8.887917}" color="#d29922b0" _sn="340" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{67.1619, 26.773296}" rotation="0.35997373" scaleRotateCenter="{0, 4}" bounds="{65.75291, 25.663198, 6.448639, 8.853724}" color="#d29922b0" _sn="341" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{69.8567, 25.759096}" rotation="0.2945247" scaleRotateCenter="{0, 4}" bounds="{68.69556, 24.805239, 6.0345154, 8.781618}" color="#d29922b0" _sn="342" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{72.612, 24.923296}" rotation="0.22907454" scaleRotateCenter="{0, 4}" bounds="{71.7037, 24.146896, 5.594551, 8.6719055}" color="#d29922b0" _sn="343" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{75.416, 24.269396}" rotation="0.16362445" scaleRotateCenter="{0, 4}" bounds="{74.76442, 23.690907, 5.130623, 8.525063}" color="#d29922b0" _sn="344" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{78.2568, 23.800396}" rotation="0.098174855" scaleRotateCenter="{0, 4}" bounds="{77.86473, 23.43942, 4.6447372, 8.341713}" color="#d29922b0" _sn="345" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{81.1223, 23.518196}" rotation="0.032725062" scaleRotateCenter="{0, 4}" bounds="{80.991425, 23.393412, 4.138954, 8.1226425}" color="#d29922b0" _sn="346" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{84, 23.423996}" rotation="-0.032725066" scaleRotateCenter="{0, 4}" bounds="{83.86912, 23.426138, 4.138962, 8.122644}" color="#f85149b0" _sn="347" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{86.8777, 23.518196}" rotation="-0.098174684" scaleRotateCenter="{0, 4}" bounds="{86.485634, 23.537457, 4.6447372, 8.341713}" color="#f85149b0" _sn="348" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{89.7432, 23.800396}" rotation="-0.16362439" scaleRotateCenter="{0, 4}" bounds="{89.09162, 23.853823, 5.130623, 8.525061}" color="#f85149b0" _sn="349" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{92.584, 24.269396}" rotation="-0.22907454" scaleRotateCenter="{0, 4}" bounds="{91.67569, 24.373888, 5.594551, 8.671907}" color="#f85149b0" _sn="350" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{95.388, 24.923296}" rotation="-0.2945247" scaleRotateCenter="{0, 4}" bounds="{94.22686, 25.095535, 6.0345154, 8.781616}" color="#f85149b0" _sn="351" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{98.1433, 25.759096}" rotation="-0.35997397" scaleRotateCenter="{0, 4}" bounds="{96.7343, 26.015472, 6.448639, 8.853722}" color="#f85149b0" _sn="352" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{100.8381, 26.773296}" rotation="-0.42542356" scaleRotateCenter="{0, 4}" bounds="{99.18727, 27.12984, 6.835144, 8.887917}" color="#f85149b0" _sn="353" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{103.4607, 27.961596}" rotation="-0.49087447" scaleRotateCenter="{0, 4}" bounds="{101.57511, 28.433912, 7.192398, 8.88405}" color="#f85149b0" _sn="354" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{106, 29.318895}" rotation="-0.55632305" scaleRotateCenter="{0, 4}" bounds="{103.887726, 29.922083, 7.518837, 8.842142}" color="#f85149b0" _sn="355" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{108.4451, 30.839296}" rotation="-0.6217738" scaleRotateCenter="{0, 4}" bounds="{106.11519, 31.587908, 7.81308, 8.762365}" color="#f85149b0" _sn="356" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{110.7855, 32.516495}" rotation="-0.6872236" scaleRotateCenter="{0, 4}" bounds="{108.247925, 33.424454, 8.073868, 8.645073}" color="#f85149b0" _sn="357" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{113.0112, 34.342995}" rotation="-0.7526735" scaleRotateCenter="{0, 4}" bounds="{110.276825, 35.42354, 8.300087, 8.490757}" color="#f85149b0" _sn="358" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{115.1127, 36.311295}" rotation="-0.8181228" scaleRotateCenter="{0, 4}" bounds="{112.193245, 37.576923, 8.490761, 8.300087}" color="#f85149b0" _sn="359" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{117.081, 38.412796}" rotation="-0.8835727" scaleRotateCenter="{0, 4}" bounds="{113.98896, 39.87522, 8.645073, 8.073868}" color="#f85149b0" _sn="360" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{118.9075, 40.638496}" rotation="-0.9490226" scaleRotateCenter="{0, 4}" bounds="{115.65612, 42.308586, 8.762367, 7.81308}" color="#f85149b0" _sn="361" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{120.5847, 42.978897}" rotation="-1.014473" scaleRotateCenter="{0, 4}" bounds="{117.1879, 44.866627, 8.84214, 7.518833}" color="#f85149b0" _sn="362" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{122.1051, 45.423996}" rotation="-1.0799218" scaleRotateCenter="{0, 4}" bounds="{118.57742, 47.538406, 8.884048, 7.192398}" color="#f85149b0" _sn="363" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{123.4624, 47.963295}" rotation="-1.1453727" scaleRotateCenter="{0, 4}" bounds="{119.81895, 50.31247, 8.887917, 6.835148}" color="#f85149b0" _sn="364" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{124.6507, 50.585896}" rotation="-1.2108228" scaleRotateCenter="{0, 4}" bounds="{120.90708, 53.1769, 8.853722, 6.448639}" color="#f85149b0" _sn="365" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{125.6649, 53.280697}" rotation="-1.2762716" scaleRotateCenter="{0, 4}" bounds="{121.837135, 56.119556, 8.781624, 6.034519}" color="#f85149b0" _sn="366" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{126.5007, 56.035995}" rotation="-1.3417218" scaleRotateCenter="{0, 4}" bounds="{122.605194, 59.12769, 8.6719055, 5.594555}" color="#f85149b0" _sn="367" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{127.1546, 58.839996}" rotation="-1.407172" scaleRotateCenter="{0, 4}" bounds="{123.20803, 62.188416, 8.525063, 5.130623}" color="#f85149b0" _sn="368" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{127.6236, 61.680798}" rotation="-1.4726214" scaleRotateCenter="{0, 4}" bounds="{123.64286, 65.288734, 8.341713, 4.6447372}" color="#f85149b0" _sn="369" osref="1" bscref="0" _psn="322" />
+							<Rectangle rcid="0" translation="{127.9058, 64.546295}" rotation="-1.5380713" scaleRotateCenter="{0, 4}" bounds="{123.907936, 68.41542, 8.1226425, 4.138954}" color="#f85149b0" _sn="370" osref="1" bscref="0" _psn="322" />
+						</RenderableNode>
+						<RenderableNode children="4" name="ticks" rcid="0" bounds="{-4, -2.576004, 176, 82}" _sn="371" osref="1" bscref="0" _psn="321">
+							<Label rcid="0" translation="{-4, 61.423996}" bounds="{-4, 61.423996, 48, 18}" text="" color="#8b949eff" _sn="372" osref="1" bscref="0" _psn="371" />
+							<Label rcid="0" translation="{-3.2121, 51.412197}" bounds="{-3.2121, 51.412197, 48, 18.000004}" text="1" color="#8b949eff" _sn="373" osref="1" bscref="0" _psn="371" />
+							<Label rcid="0" translation="{60, -2.576004}" bounds="{60, -2.576004, 48, 18}" text="10" color="#8b949eff" _sn="374" osref="1" bscref="0" _psn="371" />
+							<Label rcid="0" translation="{124, 61.423996}" bounds="{124, 61.423996, 48, 18}" text="20" color="#8b949eff" _sn="375" osref="1" bscref="0" _psn="371" />
+						</RenderableNode>
+						<Rectangle name="needle" rcid="0" translation="{84, 69.423996}" rotation="3.1065502" scaleRotateCenter="{0, 2}" bounds="{45.953262, 68.09389, 38.116814, 5.3288803}" color="#e6edf3ff" _sn="376" osref="1" bscref="1" _psn="321" />
+						<Rectangle name="hub" rcid="0" translation="{78, 65.423996}" bounds="{78, 65.423996, 12, 12}" color="#e6edf3ff" _sn="377" osref="1" bscref="1" _psn="321" />
+						<Animation children="1" name="sweep" rcid="0" _sn="378" osref="1" bscref="1" _psn="321">
+							<FloatFieldInterpolator name="sweepValue" rcid="0" _sn="379" osref="1" bscref="1" _psn="378" />
+						</Animation>
+					</Gauge>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" translation="{1336, 580}" bounds="{1336, 580, 520, 150}" _sn="380" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 150}" color="#30363dff" _sn="381" osref="1" bscref="1" _psn="380" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 146}" color="#161b22ff" _sn="382" osref="1" bscref="1" _psn="380" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="SESSION TOTALS" color="#8b949eff" _sn="383" osref="1" bscref="1" _psn="380" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="OK ▸ Switch" color="#484f58ff" _sn="384" osref="1" bscref="1" _psn="380" />
+					<Label name="value" rcid="0" visible="false" translation="{20, 42}" text="" color="#e6edf3ff" _sn="385" osref="1" bscref="1" _psn="380" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 40}" text="" color="#8b949eff" _sn="386" osref="1" bscref="1" _psn="380" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 132}" color="#30363dff" _sn="387" osref="1" bscref="1" _psn="380" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 132}" color="#58a6ffff" _sn="388" osref="1" bscref="1" _psn="380" />
+					<RenderableNode children="8" name="stats" rcid="0" bounds="{20, 50, 480, 95}" _sn="389" osref="1" bscref="1" _psn="380">
+						<Label rcid="0" translation="{20, 50}" bounds="{20, 50, 480, 23}" text="Total Samples" color="#8b949eff" _sn="390" osref="1" bscref="0" _psn="389" />
+						<Label rcid="0" translation="{20, 50}" bounds="{20, 50, 480, 23}" text="19,979,126" color="#e6edf3ff" _sn="391" osref="1" bscref="0" _psn="389" />
+						<Label rcid="0" translation="{20, 74}" bounds="{20, 74, 480, 23}" text="Session ID" color="#8b949eff" _sn="392" osref="1" bscref="0" _psn="389" />
+						<Label rcid="0" translation="{20, 74}" bounds="{20, 74, 480, 23}" text="1" color="#e6edf3ff" _sn="393" osref="1" bscref="0" _psn="389" />
+						<Label rcid="0" translation="{20, 98}" bounds="{20, 98, 480, 23}" text="Total Time" color="#8b949eff" _sn="394" osref="1" bscref="0" _psn="389" />
+						<Label rcid="0" translation="{20, 98}" bounds="{20, 98, 480, 23}" text="650h 25m 17s" color="#e6edf3ff" _sn="395" osref="1" bscref="0" _psn="389" />
+						<Label rcid="0" translation="{20, 122}" bounds="{20, 122, 480, 23}" text="Best Epoch" color="#8b949eff" _sn="396" osref="1" bscref="0" _psn="389" />
+						<Label rcid="0" translation="{20, 122}" bounds="{20, 122, 480, 23}" text="0" color="#e6edf3ff" _sn="397" osref="1" bscref="0" _psn="389" />
+					</RenderableNode>
+					<Animation children="1" name="flash" rcid="0" _sn="398" osref="1" bscref="1" _psn="380">
+						<FloatFieldInterpolator rcid="0" _sn="399" osref="1" bscref="0" _psn="398" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="10" extends="Group" rcid="0" visible="false" translation="{1336, 746}" _sn="400" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 150}" color="#30363dff" _sn="401" osref="1" bscref="1" _psn="400" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 146}" color="#161b22ff" _sn="402" osref="1" bscref="1" _psn="400" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="GENERATION QUALITY" color="#8b949eff" _sn="403" osref="1" bscref="1" _psn="400" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="DISABLED" color="#484f58ff" _sn="404" osref="1" bscref="1" _psn="400" />
+					<Label name="value" rcid="0" visible="false" translation="{20, 42}" text="" color="#e6edf3ff" _sn="405" osref="1" bscref="1" _psn="400" />
+					<Label name="sub" rcid="0" visible="false" translation="{20, 40}" text="" color="#8b949eff" _sn="406" osref="1" bscref="1" _psn="400" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 132}" color="#30363dff" _sn="407" osref="1" bscref="1" _psn="400" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 132}" color="#58a6ffff" _sn="408" osref="1" bscref="1" _psn="400" />
+					<RenderableNode children="8" name="stats" rcid="0" bounds="{20, 50, 480, 95}" _sn="409" osref="1" bscref="1" _psn="400">
+						<Label rcid="0" translation="{20, 50}" bounds="{20, 50, 480, 23}" text="BLEU-4" color="#8b949eff" _sn="410" osref="1" bscref="0" _psn="409" />
+						<Label rcid="0" translation="{20, 50}" bounds="{20, 50, 480, 23}" text="—" color="#e6edf3ff" _sn="411" osref="1" bscref="0" _psn="409" />
+						<Label rcid="0" translation="{20, 74}" bounds="{20, 74, 480, 23}" text="ROUGE-1" color="#8b949eff" _sn="412" osref="1" bscref="0" _psn="409" />
+						<Label rcid="0" translation="{20, 74}" bounds="{20, 74, 480, 23}" text="—" color="#e6edf3ff" _sn="413" osref="1" bscref="0" _psn="409" />
+						<Label rcid="0" translation="{20, 98}" bounds="{20, 98, 480, 23}" text="ROUGE-2" color="#8b949eff" _sn="414" osref="1" bscref="0" _psn="409" />
+						<Label rcid="0" translation="{20, 98}" bounds="{20, 98, 480, 23}" text="—" color="#e6edf3ff" _sn="415" osref="1" bscref="0" _psn="409" />
+						<Label rcid="0" translation="{20, 122}" bounds="{20, 122, 480, 23}" text="ROUGE-L" color="#8b949eff" _sn="416" osref="1" bscref="0" _psn="409" />
+						<Label rcid="0" translation="{20, 122}" bounds="{20, 122, 480, 23}" text="—" color="#e6edf3ff" _sn="417" osref="1" bscref="0" _psn="409" />
+					</RenderableNode>
+					<Animation children="1" name="flash" rcid="0" _sn="418" osref="1" bscref="1" _psn="400">
+						<FloatFieldInterpolator rcid="0" _sn="419" osref="1" bscref="0" _psn="418" />
+					</Animation>
+				</MetricCard>
+				<MetricCard children="11" extends="Group" rcid="0" visible="false" translation="{1336, 746}" _sn="420" osref="1" bscref="1" _psn="10">
+					<Rectangle name="border" rcid="0" bounds="{0, 0, 520, 124}" color="#30363dff" _sn="421" osref="1" bscref="1" _psn="420" />
+					<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 516, 120}" color="#161b22ff" _sn="422" osref="1" bscref="1" _psn="420" />
+					<Label name="title" rcid="0" translation="{20, 14}" bounds="{20, 14, 480, 24}" text="SAMPLE QUALITY" color="#8b949eff" _sn="423" osref="1" bscref="1" _psn="420" />
+					<Label name="hint" rcid="0" translation="{20, 16}" bounds="{20, 16, 480, 21}" text="OK ▸ Lowest pairs" color="#484f58ff" _sn="424" osref="1" bscref="1" _psn="420" />
+					<Label name="value" rcid="0" visible="false" translation="{20, 42}" text="" color="#e6edf3ff" _sn="425" osref="1" bscref="1" _psn="420" />
+					<Label name="sub" rcid="0" translation="{20, 40}" bounds="{20, 40, 220, 20}" text="NOT REPORTED" color="#8b949eff" _sn="426" osref="1" bscref="1" _psn="420" />
+					<Rectangle name="barTrack" rcid="0" visible="false" translation="{20, 106}" color="#30363dff" _sn="427" osref="1" bscref="1" _psn="420" />
+					<Rectangle name="barFill" rcid="0" visible="false" translation="{20, 106}" color="#58a6ffff" _sn="428" osref="1" bscref="1" _psn="420" />
+					<RenderableNode name="stats" rcid="0" _sn="429" osref="1" bscref="1" _psn="420" />
+					<Animation children="1" name="flash" rcid="0" _sn="430" osref="1" bscref="1" _psn="420">
+						<FloatFieldInterpolator rcid="0" _sn="431" osref="1" bscref="0" _psn="430" />
+					</Animation>
+					<RenderableNode children="11" name="table" rcid="0" bounds="{20, 46, 480, 71}" _sn="432" osref="1" bscref="0" _psn="420">
+						<Label rcid="0" translation="{210, 46}" bounds="{210, 46, 90, 18}" text="MEAN" color="#8b949eff" _sn="433" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{310, 46}" bounds="{310, 46, 90, 18}" text="P10" color="#8b949eff" _sn="434" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{410, 46}" bounds="{410, 46, 90, 18}" text="MEDIAN" color="#8b949eff" _sn="435" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{20, 72}" bounds="{20, 72, 120, 21}" text="Train" color="#8b949eff" _sn="436" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{210, 72}" bounds="{210, 72, 90, 21}" text="—" color="#e6edf3ff" _sn="437" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{310, 72}" bounds="{310, 72, 90, 21}" text="—" color="#e6edf3ff" _sn="438" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{410, 72}" bounds="{410, 72, 90, 21}" text="—" color="#e6edf3ff" _sn="439" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{20, 96}" bounds="{20, 96, 120, 21}" text="Val" color="#8b949eff" _sn="440" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{210, 96}" bounds="{210, 96, 90, 21}" text="—" color="#e6edf3ff" _sn="441" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{310, 96}" bounds="{310, 96, 90, 21}" text="—" color="#e6edf3ff" _sn="442" osref="1" bscref="0" _psn="432" />
+						<Label rcid="0" translation="{410, 96}" bounds="{410, 96, 90, 21}" text="—" color="#e6edf3ff" _sn="443" osref="1" bscref="0" _psn="432" />
+					</RenderableNode>
+				</MetricCard>
+			</RenderableNode>
+			<LossChart children="12" extends="Group" name="chart" rcid="0" translation="{632, 672}" bounds="{616, 636, 687, 364}" _sn="444" osref="1" bscref="1" _psn="1">
+				<RenderableNode children="6" name="grid" rcid="0" bounds="{64, 20, 562, 281}" _sn="445" osref="1" bscref="0" _psn="444">
+					<Rectangle rcid="0" translation="{64, 20}" bounds="{64, 20, 562, 1}" color="#ffffff10" _sn="446" osref="1" bscref="0" _psn="445" />
+					<Rectangle rcid="0" translation="{64, 76}" bounds="{64, 76, 562, 1}" color="#ffffff10" _sn="447" osref="1" bscref="0" _psn="445" />
+					<Rectangle rcid="0" translation="{64, 132}" bounds="{64, 132, 562, 1}" color="#ffffff10" _sn="448" osref="1" bscref="0" _psn="445" />
+					<Rectangle rcid="0" translation="{64, 188}" bounds="{64, 188, 562, 1}" color="#ffffff10" _sn="449" osref="1" bscref="0" _psn="445" />
+					<Rectangle rcid="0" translation="{64, 244}" bounds="{64, 244, 562, 1}" color="#ffffff10" _sn="450" osref="1" bscref="0" _psn="445" />
+					<Rectangle rcid="0" translation="{64, 300}" bounds="{64, 300, 562, 1}" color="#ffffff10" _sn="451" osref="1" bscref="0" _psn="445" />
+				</RenderableNode>
+				<RenderableNode children="6" name="yLabels" rcid="0" bounds="{-16, 9, 72, 300}" _sn="452" osref="1" bscref="0" _psn="444">
+					<Label rcid="0" translation="{-16, 9}" bounds="{-16, 9, 72, 20}" text="0.060" color="#8b949eff" _sn="453" osref="1" bscref="0" _psn="452" />
+					<Label rcid="0" translation="{-16, 65}" bounds="{-16, 65, 72, 20}" text="0.047" color="#8b949eff" _sn="454" osref="1" bscref="0" _psn="452" />
+					<Label rcid="0" translation="{-16, 121}" bounds="{-16, 121, 72, 20}" text="0.035" color="#8b949eff" _sn="455" osref="1" bscref="0" _psn="452" />
+					<Label rcid="0" translation="{-16, 177}" bounds="{-16, 177, 72, 20}" text="0.023" color="#8b949eff" _sn="456" osref="1" bscref="0" _psn="452" />
+					<Label rcid="0" translation="{-16, 233}" bounds="{-16, 233, 72, 20}" text="0.011" color="#8b949eff" _sn="457" osref="1" bscref="0" _psn="452" />
+					<Label rcid="0" translation="{-16, 289}" bounds="{-16, 289, 72, 20}" text="-0.001" color="#8b949eff" _sn="458" osref="1" bscref="0" _psn="452" />
+				</RenderableNode>
+				<RenderableNode children="4" name="xLabels" rcid="0" bounds="{19, 308, 652, 20}" _sn="459" osref="1" bscref="0" _psn="444">
+					<Label rcid="0" translation="{19, 308}" bounds="{19, 308, 90, 20}" text="E1" color="#8b949eff" _sn="460" osref="1" bscref="0" _psn="459" />
+					<Label rcid="0" translation="{206.3333, 308}" bounds="{206.3333, 308, 90.000015, 20}" text="E2" color="#8b949eff" _sn="461" osref="1" bscref="0" _psn="459" />
+					<Label rcid="0" translation="{393.6667, 308}" bounds="{393.6667, 308, 90, 20}" text="E3" color="#8b949eff" _sn="462" osref="1" bscref="0" _psn="459" />
+					<Label rcid="0" translation="{581, 308}" bounds="{581, 308, 90, 20}" text="E4" color="#8b949eff" _sn="463" osref="1" bscref="0" _psn="459" />
+				</RenderableNode>
+				<Rectangle name="yAxis" rcid="0" translation="{63, 20}" bounds="{63, 20, 2, 280}" color="#ffffff26" _sn="464" osref="1" bscref="0" _psn="444" />
+				<Rectangle name="xAxis" rcid="0" translation="{64, 299}" bounds="{64, 299, 562, 2}" color="#ffffff26" _sn="465" osref="1" bscref="0" _psn="444" />
+				<RenderableNode children="3" name="lines0" rcid="0" bounds="{63.20236, 144.34785, 563.82635, 130.07436}" _sn="466" osref="1" bscref="0" _psn="444">
+					<Rectangle rcid="0" translation="{64, 144.1182}" rotation="-0.56067747" scaleRotateCenter="{0, 1.5}" bounds="{63.20236, 144.34785, 189.77547, 120.69783}" color="#58a6ffff" _sn="467" osref="1" bscref="0" _psn="466" />
+					<Rectangle rcid="0" translation="{251.3333, 261.7436}" rotation="-0.03225268" scaleRotateCenter="{0, 1.5}" bounds="{251.28493, 261.7444, 188.42961, 9.074799}" color="#58a6ffff" _sn="468" osref="1" bscref="0" _psn="466" />
+					<Rectangle rcid="0" translation="{438.6667, 267.7877}" rotation="-0.01929743" scaleRotateCenter="{0, 1.5}" bounds="{438.63773, 267.78796, 188.39096, 6.634247}" color="#58a6ffff" _sn="469" osref="1" bscref="0" _psn="466" />
+				</RenderableNode>
+				<RenderableNode children="3" name="lines1" rcid="0" bounds="{62.92845, 46.047146, 564.11475, 211.25565}" _sn="470" osref="1" bscref="0" _psn="444">
+					<Rectangle rcid="0" translation="{64, 45.5968}" rotation="-0.79572123" scaleRotateCenter="{0, 1.5}" bounds="{62.92845, 46.047146, 190.17616, 194.05516}" color="#3fb950ff" _sn="471" osref="1" bscref="0" _psn="470" />
+					<Rectangle rcid="0" translation="{251.3333, 236.8383}" rotation="-0.06385416" scaleRotateCenter="{0, 1.5}" bounds="{251.23758, 236.84135, 188.5228, 15.0359955}" color="#3fb950ff" _sn="472" osref="1" bscref="0" _psn="470" />
+					<Rectangle rcid="0" translation="{438.6667, 248.8166}" rotation="-0.029125396" scaleRotateCenter="{0, 1.5}" bounds="{438.623, 248.81725, 188.42023, 8.48555}" color="#3fb950ff" _sn="473" osref="1" bscref="0" _psn="470" />
+				</RenderableNode>
+				<RenderableNode children="4" name="dots0" rcid="0" bounds="{60, 141.6182, 570, 135.285}" _sn="474" osref="1" bscref="0" _psn="444">
+					<Rectangle rcid="0" translation="{60, 141.6182}" bounds="{60, 141.6182, 8, 8}" color="#58a6ffff" _sn="475" osref="1" bscref="0" _psn="474" />
+					<Rectangle rcid="0" translation="{247.3333, 259.2436}" bounds="{247.3333, 259.2436, 8, 8}" color="#58a6ffff" _sn="476" osref="1" bscref="0" _psn="474" />
+					<Rectangle rcid="0" translation="{434.6667, 265.2877}" bounds="{434.6667, 265.2877, 8, 8}" color="#58a6ffff" _sn="477" osref="1" bscref="0" _psn="474" />
+					<Rectangle rcid="0" translation="{622, 268.9032}" bounds="{622, 268.9032, 8, 8}" color="#58a6ffff" _sn="478" osref="1" bscref="0" _psn="474" />
+				</RenderableNode>
+				<RenderableNode children="4" name="dots1" rcid="0" bounds="{60, 43.0968, 570, 216.67749}" _sn="479" osref="1" bscref="0" _psn="444">
+					<Rectangle rcid="0" translation="{60, 43.0968}" bounds="{60, 43.0968, 8, 8}" color="#3fb950ff" _sn="480" osref="1" bscref="0" _psn="479" />
+					<Rectangle rcid="0" translation="{247.3333, 234.3383}" bounds="{247.3333, 234.3383, 8, 8}" color="#3fb950ff" _sn="481" osref="1" bscref="0" _psn="479" />
+					<Rectangle rcid="0" translation="{434.6667, 246.3166}" bounds="{434.6667, 246.3166, 8, 8}" color="#3fb950ff" _sn="482" osref="1" bscref="0" _psn="479" />
+					<Rectangle rcid="0" translation="{622, 251.7743}" bounds="{622, 251.7743, 8, 7.9999847}" color="#3fb950ff" _sn="483" osref="1" bscref="0" _psn="479" />
+				</RenderableNode>
+				<Label name="legendTrain" rcid="0" translation="{216, -36}" bounds="{216, -36, 200, 21}" text="● Predictor" color="#58a6ffff" _sn="484" osref="1" bscref="0" _psn="444" />
+				<Label name="legendVal" rcid="0" translation="{426, -36}" bounds="{426, -36, 200, 21}" text="● SIGReg" color="#3fb950ff" _sn="485" osref="1" bscref="0" _psn="444" />
+				<Label name="empty" rcid="0" visible="false" text="" color="#ffffff40" _sn="486" osref="1" bscref="0" _psn="444" />
+			</LossChart>
+			<Label name="status" rcid="0" translation="{64, 1046}" bounds="{64, 1046, 1100, 21}" text="" color="#8b949eff" _sn="487" osref="1" bscref="1" _psn="1" />
+			<Label name="footer" rcid="0" translation="{1176, 1046}" bounds="{1176, 1046, 680, 21}" text="Polling: 0.20s  (5.00 polls/s, auto)" color="#484f58ff" _sn="488" osref="1" bscref="1" _psn="1" />
+			<SessionPicker children="8" extends="Group" name="picker" rcid="0" visible="false" _sn="489" osref="1" bscref="1" _psn="1">
+				<Rectangle name="dim" rcid="0" bounds="{0, 0, 1920, 1080}" color="#000000c8" _sn="490" osref="1" bscref="0" _psn="489" />
+				<Rectangle name="panelBorder" rcid="0" translation="{358, 118}" bounds="{358, 118, 1204, 844}" color="#30363dff" _sn="491" osref="1" bscref="0" _psn="489" />
+				<Rectangle name="panel" rcid="0" translation="{360, 120}" bounds="{360, 120, 1200, 840}" color="#161b22ff" _sn="492" osref="1" bscref="0" _psn="489" />
+				<Label name="title" rcid="0" translation="{400, 150}" bounds="{400, 150, 290, 38}" text="SELECT SESSION" color="#e6edf3ff" _sn="493" osref="1" bscref="0" _psn="489" />
+				<Label name="subtitle" rcid="0" translation="{400, 204}" bounds="{400, 204, 1120, 26}" text="Sessions on http://192.0.2.16:8081" color="#8b949eff" _sn="494" osref="1" bscref="1" _psn="489" />
+				<Label name="message" rcid="0" visible="false" translation="{400, 300}" text="" color="#8b949eff" _sn="495" osref="1" bscref="1" _psn="489" />
+				<MarkupList name="list" focusable="true" rcid="0" translation="{400, 260}" bounds="{364, 251, 1192, 234}" children="3" count="2" focusItem="0" _sn="496" osref="1" bscref="2" _psn="489">
+					<ContentNode children="2" rcid="0" _sn="550" osref="1" bscref="0" _psn="496">
+						<ContentMetaData />
+						<ContentNode rcid="0" _sn="551" osref="2" bscref="1" _psn="550">
+							<ContentMetaData />
+						</ContentNode>
+						<ContentNode rcid="0" _sn="552" osref="2" bscref="1" _psn="550">
+							<ContentMetaData />
+						</ContentNode>
+					</ContentNode>
+					<SessionRow children="5" extends="Group" focusable="true" rcid="0" isChecked="false" _sn="553" osref="1" bscref="0" _psn="496">
+						<Rectangle name="border" rcid="0" bounds="{0, 0, 1120, 96}" color="#58a6ffff" _sn="554" osref="1" bscref="1" _psn="553" />
+						<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 1116, 92}" color="#1c2330ff" _sn="555" osref="1" bscref="1" _psn="553" />
+						<Label name="key" rcid="0" translation="{24, 12}" bounds="{24, 12, 620, 30}" text="lejepa-bodacious-badger" color="#e6edf3ff" _sn="556" osref="1" bscref="1" _psn="553" />
+						<Label name="badges" rcid="0" translation="{620, 16}" bounds="{620, 16, 476, 21}" text="WORLD MODEL   TRAINING" color="#3fb950ff" _sn="557" osref="1" bscref="1" _psn="553" />
+						<Label name="stats" rcid="0" translation="{24, 54}" bounds="{24, 54, 1072, 24}" text="Epoch 5 / 20      Pred 0.0010      Val —" color="#8b949eff" _sn="558" osref="1" bscref="1" _psn="553" />
+					</SessionRow>
+					<SessionRow children="5" extends="Group" focusable="true" rcid="0" isChecked="false" _sn="559" osref="1" bscref="0" _psn="496">
+						<Rectangle name="border" rcid="0" bounds="{0, 0, 1120, 96}" color="#30363dff" _sn="560" osref="1" bscref="1" _psn="559" />
+						<Rectangle name="bg" rcid="0" translation="{2, 2}" bounds="{2, 2, 1116, 92}" color="#0d1117ff" _sn="561" osref="1" bscref="1" _psn="559" />
+						<Label name="key" rcid="0" translation="{24, 12}" bounds="{24, 12, 620, 30}" text="0-default" color="#e6edf3ff" _sn="562" osref="1" bscref="1" _psn="559" />
+						<Label name="badges" rcid="0" translation="{620, 16}" bounds="{620, 16, 476, 21}" text="IDLE" color="#8b949eff" _sn="563" osref="1" bscref="1" _psn="559" />
+						<Label name="stats" rcid="0" translation="{24, 54}" bounds="{24, 54, 1072, 24}" text="Epoch —      Loss —      Val —" color="#8b949eff" _sn="564" osref="1" bscref="1" _psn="559" />
+					</SessionRow>
+				</MarkupList>
+				<Label name="hint" rcid="0" translation="{400, 900}" bounds="{400, 900, 1120, 21}" text="OK  watch      *  settings      Play  refresh      Back  close" color="#484f58ff" _sn="497" osref="1" bscref="0" _psn="489" />
+			</SessionPicker>
+			<SettingsDialog children="7" extends="Group" name="settingsDialog" rcid="0" visible="false" _sn="498" osref="1" bscref="1" _psn="1">
+				<Rectangle name="dim" rcid="0" bounds="{0, 0, 1920, 1080}" color="#000000c8" _sn="499" osref="1" bscref="0" _psn="498" />
+				<Rectangle rcid="0" translation="{508, 168}" bounds="{508, 168, 904, 704}" color="#30363dff" _sn="500" osref="1" bscref="0" _psn="498" />
+				<Rectangle rcid="0" translation="{510, 170}" bounds="{510, 170, 900, 700}" color="#161b22ff" _sn="501" osref="1" bscref="0" _psn="498" />
+				<Label name="title" rcid="0" translation="{550, 196}" bounds="{550, 196, 173, 38}" text="SETTINGS" color="#e6edf3ff" _sn="502" osref="1" bscref="0" _psn="498" />
+				<RenderableNode children="6" name="rows" rcid="0" translation="{550, 270}" bounds="{550, 270, 820, 504}" _sn="503" osref="1" bscref="1" _psn="498">
+					<RenderableNode children="4" rcid="0" bounds="{0, 0, 820, 60}" _sn="504" osref="1" bscref="0" _psn="503">
+						<Rectangle rcid="0" bounds="{0, 0, 820, 60}" color="#30363dff" _sn="505" osref="1" bscref="1" _psn="504" />
+						<Rectangle rcid="0" translation="{2, 2}" bounds="{2, 2, 816, 56}" color="#0d1117ff" _sn="506" osref="1" bscref="1" _psn="504" />
+						<Label rcid="0" translation="{20, 14}" bounds="{20, 14, 300, 26}" text="Server" color="#e6edf3ff" _sn="507" osref="1" bscref="1" _psn="504" />
+						<Label rcid="0" translation="{300, 14}" bounds="{300, 14, 500, 26}" text="192.0.2.16" color="#e6edf3ff" _sn="508" osref="1" bscref="1" _psn="504" />
+					</RenderableNode>
+					<RenderableNode children="4" rcid="0" translation="{0, 76}" bounds="{0, 76, 820, 60}" _sn="509" osref="1" bscref="0" _psn="503">
+						<Rectangle rcid="0" bounds="{0, 0, 820, 60}" color="#30363dff" _sn="510" osref="1" bscref="1" _psn="509" />
+						<Rectangle rcid="0" translation="{2, 2}" bounds="{2, 2, 816, 56}" color="#0d1117ff" _sn="511" osref="1" bscref="1" _psn="509" />
+						<Label rcid="0" translation="{20, 14}" bounds="{20, 14, 300, 26}" text="Port" color="#e6edf3ff" _sn="512" osref="1" bscref="1" _psn="509" />
+						<Label rcid="0" translation="{300, 14}" bounds="{300, 14, 500, 26}" text="8081" color="#e6edf3ff" _sn="513" osref="1" bscref="1" _psn="509" />
+					</RenderableNode>
+					<RenderableNode children="4" rcid="0" translation="{0, 196}" bounds="{0, 196, 820, 60}" _sn="514" osref="1" bscref="0" _psn="503">
+						<Rectangle rcid="0" bounds="{0, 0, 820, 60}" color="#30363dff" _sn="515" osref="1" bscref="1" _psn="514" />
+						<Rectangle rcid="0" translation="{2, 2}" bounds="{2, 2, 816, 56}" color="#0d1117ff" _sn="516" osref="1" bscref="1" _psn="514" />
+						<Label rcid="0" translation="{20, 14}" bounds="{20, 14, 300, 26}" text="Poll interval" color="#e6edf3ff" _sn="517" osref="1" bscref="1" _psn="514" />
+						<Label rcid="0" translation="{300, 14}" bounds="{300, 14, 500, 26}" text="[ Auto ]   1 s   2 s   5 s   10 s" color="#e6edf3ff" _sn="518" osref="1" bscref="1" _psn="514" />
+					</RenderableNode>
+					<RenderableNode children="4" rcid="0" translation="{0, 272}" bounds="{0, 272, 820, 60}" _sn="519" osref="1" bscref="0" _psn="503">
+						<Rectangle rcid="0" bounds="{0, 0, 820, 60}" color="#30363dff" _sn="520" osref="1" bscref="1" _psn="519" />
+						<Rectangle rcid="0" translation="{2, 2}" bounds="{2, 2, 816, 56}" color="#0d1117ff" _sn="521" osref="1" bscref="1" _psn="519" />
+						<Label rcid="0" translation="{20, 14}" bounds="{20, 14, 300, 26}" text="Chart" color="#e6edf3ff" _sn="522" osref="1" bscref="1" _psn="519" />
+						<Label rcid="0" translation="{300, 14}" bounds="{300, 14, 500, 26}" text="[ By Epoch ]   By Sample" color="#e6edf3ff" _sn="523" osref="1" bscref="1" _psn="519" />
+					</RenderableNode>
+					<RenderableNode children="4" rcid="0" translation="{0, 372}" bounds="{0, 372, 820, 60}" _sn="524" osref="1" bscref="0" _psn="503">
+						<Rectangle rcid="0" bounds="{0, 0, 820, 60}" color="#58a6ffff" _sn="525" osref="1" bscref="1" _psn="524" />
+						<Rectangle rcid="0" translation="{2, 2}" bounds="{2, 2, 816, 56}" color="#1c2330ff" _sn="526" osref="1" bscref="1" _psn="524" />
+						<Label rcid="0" translation="{20, 14}" bounds="{20, 14, 300, 26}" text="Save" color="#e6edf3ff" _sn="527" osref="1" bscref="1" _psn="524" />
+						<Label rcid="0" translation="{300, 14}" bounds="{300, 14, 500, 26}" text="" color="#e6edf3ff" _sn="528" osref="1" bscref="1" _psn="524" />
+					</RenderableNode>
+					<RenderableNode children="4" rcid="0" translation="{0, 444}" bounds="{0, 444, 820, 60}" _sn="529" osref="1" bscref="0" _psn="503">
+						<Rectangle rcid="0" bounds="{0, 0, 820, 60}" color="#30363dff" _sn="530" osref="1" bscref="1" _psn="529" />
+						<Rectangle rcid="0" translation="{2, 2}" bounds="{2, 2, 816, 56}" color="#0d1117ff" _sn="531" osref="1" bscref="1" _psn="529" />
+						<Label rcid="0" translation="{20, 14}" bounds="{20, 14, 300, 26}" text="Cancel" color="#e6edf3ff" _sn="532" osref="1" bscref="1" _psn="529" />
+						<Label rcid="0" translation="{300, 14}" bounds="{300, 14, 500, 26}" text="" color="#e6edf3ff" _sn="533" osref="1" bscref="1" _psn="529" />
+					</RenderableNode>
+				</RenderableNode>
+				<Label name="preview" rcid="0" translation="{550, 428}" bounds="{550, 428, 820, 26}" text="Address: http://192.0.2.16:8081" color="#8b949eff" _sn="534" osref="1" bscref="1" _psn="498" />
+				<Label name="hint" rcid="0" translation="{550, 826}" bounds="{550, 826, 820, 21}" text="Up/Down  move      Left/Right or OK  change      Back  cancel" color="#484f58ff" _sn="535" osref="1" bscref="0" _psn="498" />
+			</SettingsDialog>
+			<LowestPairsPanel children="8" extends="Group" name="pairs" rcid="0" visible="false" _sn="536" osref="1" bscref="1" _psn="1">
+				<Rectangle rcid="0" bounds="{0, 0, 1920, 1080}" color="#000000c8" _sn="537" osref="1" bscref="0" _psn="536" />
+				<Rectangle rcid="0" translation="{358, 118}" bounds="{358, 118, 1204, 844}" color="#30363dff" _sn="538" osref="1" bscref="0" _psn="536" />
+				<Rectangle rcid="0" translation="{360, 120}" bounds="{360, 120, 1200, 840}" color="#161b22ff" _sn="539" osref="1" bscref="0" _psn="536" />
+				<Label name="title" rcid="0" translation="{400, 150}" bounds="{400, 150, 424, 38}" text="LOWEST-SCORING PAIRS" color="#e6edf3ff" _sn="540" osref="1" bscref="0" _psn="536" />
+				<Label name="subtitle" rcid="0" translation="{400, 204}" bounds="{400, 204, 1120, 26}" text="" color="#8b949eff" _sn="541" osref="1" bscref="0" _psn="536" />
+				<Label name="message" rcid="0" translation="{400, 300}" bounds="{400, 300, 1120, 28}" text="" color="#8b949eff" _sn="542" osref="1" bscref="0" _psn="536" />
+				<MarkupList name="list" focusable="true" rcid="0" translation="{400, 260}" children="1" count="0" focusItem="-1" _sn="543" osref="1" bscref="2" _psn="536" />
+				<Label name="hint" rcid="0" translation="{400, 900}" bounds="{400, 900, 1120, 21}" text="Up/Down  scroll      Back  close      *  settings      Rewind  sessions" color="#484f58ff" _sn="544" osref="1" bscref="0" _psn="536" />
+			</LowestPairsPanel>
+			<Timer name="clockTimer" rcid="0" _sn="545" osref="1" bscref="1" _psn="1" />
+			<Timer name="pollTimer" rcid="0" _sn="546" osref="1" bscref="1" _psn="1" />
+			<Timer name="noticeTimer" rcid="0" _sn="547" osref="1" bscref="1" _psn="1" />
+			<Timer name="pickerTimer" rcid="0" _sn="548" osref="1" bscref="1" _psn="1" />
+			<Node rcid="0" _sn="549" osref="1" bscref="28" _psn="1" />
+			<MetricsTask extends="Task" rcid="0" _sn="565" osref="0" bscref="3" _psn="1" />
+		</MainScene>
+	</All_Nodes>
+	<status>OK</status>
+</sgnodes>

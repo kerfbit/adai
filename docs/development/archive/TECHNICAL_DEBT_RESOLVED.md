@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (534 on December 23, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (535 on December 23, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,99 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-619: Roku Components Have No Self-Checking Test
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 23, 2026 | Roku / Metrics dashboard | Code and three walks on the owner's Roku (LOW, created December 23, 2026) |
+
+Description:
+The Roku app's `main.brs` and its 10 components (`MainScene`, `MetricCard`, `LossChart`, `SettingsDialog`, `Gauge`,
+`SessionPicker`, `SessionRow`, `MetricsTask`, `PairRow`, `LowestPairsPanel`; about 1,190 lines) stay `beta` because no test
+drives them and checks the result. The folder tests check their structure and `bsc` their code; only `tools/ecp_walk.py` runs
+them, on the TV, and there the owner reads each step's expected text off the screen and answers pass or fail. The 13
+`source/logic/` files went `stable` on December 23, 2026 because the off-device suites and shared fixtures exercise them.
+
+Two questions only the TV can answer remain open (RokuMetricsApp.md §8):
+- In `brs-cli`, `ParseJson` gives a 32-bit float for a number with a fraction, so about seven significant digits.
+  TD-616's `big-numbers` step used values a 32-bit float holds exactly, so it doesn't show what a Roku's `ParseJson` does.
+  (December 23, 2026, writing the step: `metrics_api_server` keeps metrics as 32-bit floats and sends them with six
+  decimals, so both apps get the same text, and a loss of 12345.6789 shows as 12345.6787 on both, not only on the Roku as
+  first written here. They can differ only in the last digit, for text ending in 50: 2.345650 is 2.3457 as a double and
+  2.3456 as a float.)
+- Whether a Roku passes a list's OK on to the scene, as the simulator does. `okEchoed()` (`MainScene.brs`) handles both, and
+  the picker steps passed on the owner's TV with it, but which one happens isn't known.
+
+ECP's `query/sgnodes/all` (read-only, answered in developer mode) returns the scene's node tree with each node's text. With
+it, the walk can read the screen itself and compare it with each step's expected text.
+
+Action Items:
+
+- [x] Tests first, in `tests/scripts/test_roku_walk.py`: recorded `query/sgnodes/all` answers (taken from the owner's TV, with
+      the device's identifiers removed) for a passing and a failing step, parsed and checked against the step's expected text.
+      (December 23, 2026: one dump, recorded read-only with the app on a LeJEPA dashboard, in `tests/fixtures/roku_walk/`
+      with the server's address replaced; the tests change copies of it for the failing cases and the overlays. 37 new
+      tests, 64 in all, failing before the code.)
+- [x] `ecp_walk.py`: give each step machine-checkable expectations (a node's id or the card's title, and its text), read
+      `query/sgnodes/all` after the step's keys, and mark the step passed or failed, with the node text that differed in the
+      report. Keep the steps that need eyes (the chart's look, colours) as asked questions, named as such in the report.
+      (December 23, 2026: `parse_screen()`, `expected_view()` (the cards, `focusMap()` and `pairsView()` from `brs-cli`),
+      `compare_cards()`, `check_focus()`. Every step but `settings` and `bad-port`, where the owner types, checks the screen
+      or ECP; five then ask what only eyes see. The report has a How column.)
+- [x] A `precision` step and a `walk-precise` session in `tools/test_server.sh` (a loss of 12345.6789, a learning rate and
+      a gradient norm with eight or more significant digits), checking the cards' text against the Tizen app's.
+      (December 23, 2026: with values whose six-decimal text ends in 50 instead (2.34565, 1.23455, 0.98765), since the
+      server's floats leave nothing else to tell apart; the step expects JavaScript's `toFixed` of the server's response.)
+- [x] Run it on the TV. If a Roku's `ParseJson` loses the digits too, file the fix (parsing the numbers from the response
+      text, or the server sending them as strings) as its own item before going on.
+      (December 23, 2026: 13 passed, 7 failed. The precision step passed, which I read as a Roku's `ParseJson` giving a
+      Double; the second run showed it gives a Float and the pass was TD-616's `Int()` rounding up. The big-numbers step found a Roku's `Int()` taking a Float: 250000.5 showed as 250000.4992, 1234567.875 as
+      1234567.8752, though the TD-616 step had passed by eye. Fixed here (`format.brs` and `chart_math.brs` 1.0.1), tests
+      first in a new `run_brs_tests.js --tv` mode that imitates both differences from `brs-cli`, with four fixture cases
+      past 2^24 (a loss of 4321.9873 would have shown as 4321.9872). The other failures were the walk's own, also fixed:
+      Settings still open when the picker step began, a pick that didn't land, the expected view read as floats, and
+      recovery watching a session the restarted server pushes last.)
+- [x] Settle `okEchoed()`: the walk records whether the TV echoed the picker's OK, and RokuMetricsApp.md §8 says which.
+      (December 23, 2026: `MainScene.brs` prints a line when it swallows one, and `--console` counts them in the report.
+      On the TV the list passed the OK on after 8 of 9 picks, so a Roku does echo it and `okEchoed()` is needed.)
+- [x] Rerun the whole walk on the TV with the fixes deployed, every step passing.
+      (December 23, 2026, second run: 17 passed, 3 failed. big-numbers passed on the TV. chart-samples and recovery
+      failed on the walk's own rules, now fixed. precision failed on a real difference: a Roku's `ParseJson` gives a
+      Float, so for server text ending in 50 the Roku shows a last digit one lower than the Tizen app. The owner's
+      decision: the Roku is correct; the step now expects the stored float's digits, and the Tizen fix is TD-620.
+      Third run: all 20 steps passed.)
+- [x] Optional: move the remaining display and key decisions in `MainScene.brs` and `MetricCard.brs` into `source/logic/`,
+      tests first, so less is left that only the TV can check.
+      (Not done: the walk now checks these components on the TV, and the owner promoted them as they are.)
+- [x] With the walk passing and checking itself: `main.brs` and the components to `stable` 1.0.0, in the same commit;
+      update RokuMetricsApp.md (header, §8, history) and `PRODUCTION_READINESS.md`.
+      (December 23, 2026, by the owner's choice, after the third run.)
+
+Resolution (December 23, 2026):
+- `ecp_walk.py` reads the TV's screen (`query/sgnodes/all`) and checks each step against the app's own logic run off
+  the TV; only the two Settings steps, where the owner types, and what text can't show are asked. The third run on the
+  owner's 55R6A5R passed all 20 steps.
+- The walk found a Roku's `Int()` taking a Float: 250000.5 showed as 250000.4992. Fixed in `format.brs` and
+  `chart_math.brs`, tests first in `run_brs_tests.js --tv`, which runs every suite as a Roku does.
+- It settled both questions: a Roku's `ParseJson` gives a Float (the Roku shows the stored value's digits, and the
+  Tizen app, one higher for server text ending in 50, is TD-620), and a Roku passes a list's OK on to the scene.
+- `main.brs` and the 10 components are `stable` 1.0.0, so every Roku `.brs` file is. The slanted x labels (added the
+  same day) have been seen only in the simulator; the TV's walks drew flat ones.
+
+Location in code: `roku-metrics-app/components/`, `roku-metrics-app/source/main.brs`, `roku-metrics-app/tools/ecp_walk.py`,
+`roku-metrics-app/tools/test_server.sh`.
+
+Files to Modify:
+
+- `roku-metrics-app/tools/ecp_walk.py`, `roku-metrics-app/tools/test_server.sh`, `tests/scripts/test_roku_walk.py`,
+  `tests/scripts/roku_test_server_test.sh`, the components' status tags
+- `docs/development/reference/source/RokuMetricsApp.md`, `roku-metrics-app/ROKU_INSTALL_GUIDE.md` (the walk)
+
+Related: TD-615 (archived: the walk), TD-616 (archived: large numbers), TD-618 (the Tizen app), TD-573 (the same `stable` bar
+for the Android apps).
+
+---
 
 ### TD-617: Roku Settings Accepts a Port That Isn't a Number
 

@@ -1,19 +1,20 @@
 # `roku-metrics-app` — Source File Reference
 
-- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (27); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (189), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (62), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (273), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (97), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (265), [`picker.brs`](../../../../roku-metrics-app/source/logic/picker.brs) (81), [`settings_form.brs`](../../../../roku-metrics-app/source/logic/settings_form.brs) (131), [`chart_math.brs`](../../../../roku-metrics-app/source/logic/chart_math.brs) (163), [`gauge_math.brs`](../../../../roku-metrics-app/source/logic/gauge_math.brs) (71), [`sample_quality.brs`](../../../../roku-metrics-app/source/logic/sample_quality.brs) (81), [`awake.brs`](../../../../roku-metrics-app/source/logic/awake.brs) (24); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (41), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (358), [`LowestPairsPanel.xml`](../../../../roku-metrics-app/components/LowestPairsPanel.xml) (23), [`LowestPairsPanel.brs`](../../../../roku-metrics-app/components/LowestPairsPanel.brs) (31), [`PairRow.xml`](../../../../roku-metrics-app/components/PairRow.xml) (24), [`PairRow.brs`](../../../../roku-metrics-app/components/PairRow.brs) (34), [`LossChart.xml`](../../../../roku-metrics-app/components/LossChart.xml) (31), [`LossChart.brs`](../../../../roku-metrics-app/components/LossChart.brs) (139), [`Gauge.xml`](../../../../roku-metrics-app/components/Gauge.xml) (29), [`Gauge.brs`](../../../../roku-metrics-app/components/Gauge.brs) (79), [`SessionPicker.xml`](../../../../roku-metrics-app/components/SessionPicker.xml) (33), [`SessionPicker.brs`](../../../../roku-metrics-app/components/SessionPicker.brs) (61), [`SessionRow.xml`](../../../../roku-metrics-app/components/SessionRow.xml) (22), [`SessionRow.brs`](../../../../roku-metrics-app/components/SessionRow.brs) (53), [`SettingsDialog.xml`](../../../../roku-metrics-app/components/SettingsDialog.xml) (26), [`SettingsDialog.brs`](../../../../roku-metrics-app/components/SettingsDialog.brs) (131), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (233), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82); checking on the TV (TD-615): [`tools/test_server.sh`](../../../../roku-metrics-app/tools/test_server.sh) (204), [`tools/ecp_walk.py`](../../../../roku-metrics-app/tools/ecp_walk.py) (739), and the shared [`tests/fixtures/metrics_dashboard/fixture_sessions.sh`](../../../../tests/fixtures/metrics_dashboard/fixture_sessions.sh)
+- **Files:** [`roku-metrics-app/manifest`](../../../../roku-metrics-app/manifest) (11 lines), [`source/main.brs`](../../../../roku-metrics-app/source/main.brs) (27); `source/logic/` (pure BrightScript): [`clock.brs`](../../../../roku-metrics-app/source/logic/clock.brs) (17), [`format.brs`](../../../../roku-metrics-app/source/logic/format.brs) (210), [`settings.brs`](../../../../roku-metrics-app/source/logic/settings.brs) (62), [`display.brs`](../../../../roku-metrics-app/source/logic/display.brs) (273), [`polling.brs`](../../../../roku-metrics-app/source/logic/polling.brs) (97), [`poll_run.brs`](../../../../roku-metrics-app/source/logic/poll_run.brs) (70), [`dashboard.brs`](../../../../roku-metrics-app/source/logic/dashboard.brs) (265), [`picker.brs`](../../../../roku-metrics-app/source/logic/picker.brs) (81), [`settings_form.brs`](../../../../roku-metrics-app/source/logic/settings_form.brs) (131), [`chart_math.brs`](../../../../roku-metrics-app/source/logic/chart_math.brs) (183), [`gauge_math.brs`](../../../../roku-metrics-app/source/logic/gauge_math.brs) (71), [`sample_quality.brs`](../../../../roku-metrics-app/source/logic/sample_quality.brs) (81), [`awake.brs`](../../../../roku-metrics-app/source/logic/awake.brs) (24); `components/`: [`MainScene.xml`](../../../../roku-metrics-app/components/MainScene.xml) (41), [`MainScene.brs`](../../../../roku-metrics-app/components/MainScene.brs) (362), [`LowestPairsPanel.xml`](../../../../roku-metrics-app/components/LowestPairsPanel.xml) (23), [`LowestPairsPanel.brs`](../../../../roku-metrics-app/components/LowestPairsPanel.brs) (31), [`PairRow.xml`](../../../../roku-metrics-app/components/PairRow.xml) (24), [`PairRow.brs`](../../../../roku-metrics-app/components/PairRow.brs) (34), [`LossChart.xml`](../../../../roku-metrics-app/components/LossChart.xml) (31), [`LossChart.brs`](../../../../roku-metrics-app/components/LossChart.brs) (151), [`Gauge.xml`](../../../../roku-metrics-app/components/Gauge.xml) (29), [`Gauge.brs`](../../../../roku-metrics-app/components/Gauge.brs) (79), [`SessionPicker.xml`](../../../../roku-metrics-app/components/SessionPicker.xml) (33), [`SessionPicker.brs`](../../../../roku-metrics-app/components/SessionPicker.brs) (61), [`SessionRow.xml`](../../../../roku-metrics-app/components/SessionRow.xml) (22), [`SessionRow.brs`](../../../../roku-metrics-app/components/SessionRow.brs) (53), [`SettingsDialog.xml`](../../../../roku-metrics-app/components/SettingsDialog.xml) (26), [`SettingsDialog.brs`](../../../../roku-metrics-app/components/SettingsDialog.brs) (131), [`MetricCard.xml`](../../../../roku-metrics-app/components/MetricCard.xml) (32), [`MetricCard.brs`](../../../../roku-metrics-app/components/MetricCard.brs) (233), [`MetricsTask.xml`](../../../../roku-metrics-app/components/MetricsTask.xml) (19), [`MetricsTask.brs`](../../../../roku-metrics-app/components/MetricsTask.brs) (42); [`images/`](../../../../roku-metrics-app/images/) (three PNGs); packaging and install: [`deploy.sh`](../../../../roku-metrics-app/deploy.sh) (102), [`roku_target.sh`](../../../../roku-metrics-app/roku_target.sh) (3); [`tools/make_images.py`](../../../../roku-metrics-app/tools/make_images.py) (82); checking on the TV (TD-615, TD-619): [`tools/test_server.sh`](../../../../roku-metrics-app/tools/test_server.sh) (216), [`tools/ecp_walk.py`](../../../../roku-metrics-app/tools/ecp_walk.py) (1310), the shared [`tests/fixtures/metrics_dashboard/fixture_sessions.sh`](../../../../tests/fixtures/metrics_dashboard/fixture_sessions.sh), and a screen recorded on the TV in [`tests/fixtures/roku_walk/`](../../../../tests/fixtures/roku_walk/)
 - **Built into:** nothing in CMake. It is a Roku SceneGraph app: a zip of `manifest`, `source/`, `components/` and `images/`, installed in developer mode by `deploy.sh` (§7)
-- **Status tags:** the 13 `source/logic/` files `stable` 1.0.0 (December 23, 2026, after TD-616 and TD-617; every one exercised by its own suite or the shared fixtures, and checked on the TV in TD-615's walk). The other `.brs` files `beta` (since TD-615's check, `experimental` before): `main.brs` and the components, which no automated test drives (§8): `MainScene.brs` 0.7.1, `MetricCard.brs` 0.3.1, `SettingsDialog.brs` 0.2.0, `LossChart.brs`, `SessionPicker.brs` and `SessionRow.brs` 0.2.0, the rest 0.1.0 (in the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`)
-- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (16 tests: the manifest, image sizes, components and the scripts they load, the keep-awake loop, the chart's console timing line, the focus guards, and git hygiene); [`tests/scripts/roku_test_server_test.sh`](../../../../tests/scripts/roku_test_server_test.sh) → ctest `ScriptsTests_roku_test_server_test` (15 cases, 45 checks against a real `metrics_api_server`; skipped when none is built); [`tests/scripts/test_roku_walk.py`](../../../../tests/scripts/test_roku_walk.py) → ctest `ScriptsTests_roku_walk` (27 tests against stand-in ECP and metrics servers; the expected-screen tests need `brs-cli`); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (16: all fifteen helpers in the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run, none pending), `RokuBrsTests_settings` (7), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (10), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (14), `RokuBrsTests_picker` (6), `RokuBrsTests_settings_form` (8), `RokuBrsTests_chart_math` (8), `RokuBrsTests_gauge` (6), `RokuBrsTests_sample_quality` (4), `RokuBrsTests_awake` (3); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (9) tests the runner. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
+- **Status tags:** every `.brs` file `stable`. The 13 `source/logic/` files 1.0.0 (December 23, 2026, after TD-616 and TD-617; each exercised by its own suite or the shared fixtures, in `brs-cli` and as on a Roku), except `format.brs` 1.0.1 (TD-619's fix for a Roku's `Int()`) and `chart_math.brs` 1.1.0 (that fix, then slanted x labels). `main.brs` and the 10 components 1.0.0 since TD-619 closed the same day: the walk checks them on the TV from its screen, and its third run passed every step (`beta` from TD-615's check, `experimental` before). In the file status standard's scope since TD-608: `roku-metrics-app/source/**/*.brs`, `components/*.brs`
+- **Tests:** [`tests/scripts/roku_deploy_test.sh`](../../../../tests/scripts/roku_deploy_test.sh) → ctest `ScriptsTests_roku_deploy_test` (15 cases, 48 checks: `deploy.sh` and `roku_target.sh` against a stub `curl`); [`tests/scripts/test_roku_app_folder.py`](../../../../tests/scripts/test_roku_app_folder.py) → ctest `ScriptsTests_roku_app_folder` (17 tests: the manifest, image sizes, components and the scripts they load, the keep-awake loop, the chart's console timing line and the echoed-OK line, the focus guards, and git hygiene); [`tests/scripts/roku_test_server_test.sh`](../../../../tests/scripts/roku_test_server_test.sh) → ctest `ScriptsTests_roku_test_server_test` (16 cases, 48 checks against a real `metrics_api_server`; skipped when none is built); [`tests/scripts/test_roku_walk.py`](../../../../tests/scripts/test_roku_walk.py) → ctest `ScriptsTests_roku_walk` (72 tests against stand-in ECP and metrics servers, the screen ones on a dump recorded on the TV; the expected-screen tests need `brs-cli`); [`tests/scripts/test_check_file_status.py`](../../../../tests/scripts/test_check_file_status.py) covers the `.brs` scope. Off the device ([`tests/roku/`](../../../../tests/roku/), TD-609; ctest when `npm ci` has been run in `tests/roku/`, else skipped), each a BrightScript suite run against the real `source/logic/` with the pinned `brs-cli`: `RokuBrsTests_shared_fixtures` (16: all fifteen helpers in the [shared dashboard fixtures](../../../../tests/fixtures/metrics_dashboard/) the Tizen tests also run, none pending), `RokuBrsTests_settings` (7), `RokuBrsTests_display` (6), `RokuBrsTests_polling` (10), `RokuBrsTests_poll_run` (8), `RokuBrsTests_dashboard` (14), `RokuBrsTests_picker` (6), `RokuBrsTests_settings_form` (8), `RokuBrsTests_chart_math` (8), `RokuBrsTests_gauge` (6), `RokuBrsTests_sample_quality` (4), `RokuBrsTests_awake` (3), and each again as on a Roku (`RokuBrsTests_<suite>_tv`: `run_brs_tests.js --tv`, TD-619, below); `RokuTests_bsc` checks every file with the pinned `bsc`; `RokuTests_runner` (11) tests the runner, `--tv` included. The components are checked by `bsc` and in the simulator, with screenshots (§6), not by a test
 - **User guides:** [roku-metrics-app/README.md](../../../../roku-metrics-app/README.md), and [ROKU_INSTALL_GUIDE.md](../../../../roku-metrics-app/ROKU_INSTALL_GUIDE.md) (TD-615; a draft until the check on the TV)
 - **Plan:** [roku_metrics_app_plan.md](../../../proposals/roku_metrics_app_plan.md) (TD-608 to TD-615)
 - **Server side:** [TrainingMetricsAPI](TrainingMetricsAPI.md); the Tizen app this ports is traced in [TizenMetricsApp.md](TizenMetricsApp.md)
-- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map; TD-612: the session picker and Settings; TD-613: the loss chart and gauges; TD-614: sample quality and the pairs panel; December 23: keeping the screensaver away, then TD-615's walk-through tools and the three fixes their simulator run found, then the first walk on the TV and its two focus fixes)
+- **Last traced against the code:** 2026-12-22 (TD-608: the first files, installed on the owner's Roku; TD-609: off-device tests; TD-610: settings, polling and the display rules; TD-611: the cards, layouts, focus and key map; TD-612: the session picker and Settings; TD-613: the loss chart and gauges; TD-614: sample quality and the pairs panel; December 23: keeping the screensaver away, then TD-615's walk-through tools and the three fixes their simulator run found, then the first walk on the TV and its two focus fixes, then TD-616/617 and the rules files `stable`; TD-619: the walk reads the screen itself)
 
 > Code-traced reference. **Checked on a Roku** (December 22, 2026, TD-608): the owner ran `deploy.sh` against the 55R6A5R
 > (Roku OS 16.0.4); it installed, launched over ECP, and showed the title and clock correctly. TD-610's poll loop, TD-611's
 > screen, TD-612's picker and Settings, TD-613's chart and gauges and TD-614's sample-quality views ran in the `brs-cli` simulator against a throwaway `metrics_api_server`, with
 > screenshots (§6). On December 23, 2026 TD-615's walk-through (§7) passed every view on the TV, after the two focus fixes
-> it found (§4).
+> it found (§4). The same day TD-619's walk, which reads the TV's screen and checks it, passed all 20 steps on its third
+> run, after a Roku `Int()` fix it found (§3).
 
 ---
 
@@ -114,10 +115,21 @@ On top of them:
   best validation loss yet" never reaches it: `display.brs` shows it as a dash.
 - The digits are exact up to 2^53. Past that, a double's chunks may round, where JavaScript prints the exact decimal.
 
+**A Roku's `Int()` (TD-619).** On the owner's TV, `Int()` takes a Float: a Double passes through a 32-bit float first.
+That holds every whole number below 2^24 but can round a fraction up to the next one, and above 2^24 it drops the last
+digits. TD-616's version, exact in `brs-cli`, showed 250000.5 as 250000.4992, 214749.5 as 214749.5008 and 1234567.875 as
+1234567.8752 on the TV, and would have shown a loss of 4321.9873 as 4321.9872 and an odd count past 2^24 one too high
+(19,989,975 as 19,989,976). Now:
+- **`floorSmall(x)`**, for |x| < 2^23, takes `Int(x)` (at most one off there) and corrects it with exact comparisons;
+- **`floorNum(v)`** uses it below 2^23 and splits larger values into millions;
+- **`wholeDigits(n)`** gives `Int()` only whole numbers below a million, which a 32-bit float holds exactly, and six
+  digits at a time above.
+
 **Tested** against the Tizen functions by the shared fixtures `fmt.json`, `fmt_int.json`, `fmt_time.json` and `fmt_lr.json`,
-55 cases. The 19 TD-616 cases are values a 32-bit float holds exactly, because the runner's `ParseJson` (like the app's) gives
-a 32-bit float for a number with a fraction. With doubles in `brs-cli`, `1234567.891`, `123456789.125` (two decimals) and
-`1e20` also match JavaScript.
+59 cases, in both runner modes. The 19 TD-616 cases are values a 32-bit float holds exactly, because `ParseJson` gives a
+32-bit float for a number with a fraction, in `brs-cli` and on a Roku alike (the walk's precision step, second run).
+`--tv` runs them with a Roku's `Int()`. It failed 11 cases before the TD-619 fix, among them the four TD-619 cases (just
+past 2^24), and none without `--tv`.
 
 ### `settings.brs`
 
@@ -310,13 +322,20 @@ The loss chart's maths (TD-613):
   - Each segment is a start, a length and a rotation, counter-clockwise radians, as `-atan2(dy, dx)`. Coordinates are
     rounded to four decimals, so single-precision noise never reaches the screen. With nothing finite the result is
     `empty`, carrying the series' text, or `No epoch data yet`.
+- **Slanted x labels** (December 23, 2026, at the owner's request): the samples view's labels (`E5:2711840` once a run
+  passes a million samples) overlapped when flat. A label is taken as 10 px a character (font size 18) plus 10. When
+  the longest won't fit between two neighbouring labels with 6 px to spare, `xLabelSlant` is set, `xLabelWidth` is that
+  width, and the plot leaves `8 + (width + 22) · sin 45° + 4` px below it (at most 40% of the chart) instead of 48.
+  Epoch labels (`E1`, `E2`, …) stay flat. The Tizen app draws its labels flat and has the same overlap.
 - **Dropped from Tizen:** the Bézier smoothing and the filled areas, which need per-pixel drawing.
 - **Helpers:**
   - `atan2()`: BrightScript has only `Atn()`;
-  - `round4()`;
+  - `round4()`: through `floorNum()` since TD-619. `Int()` stopped it at 214748.3647 (a diverging run's axis) and,
+    on a Roku, cost it a digit past 2^24;
   - `chartSignature(series)`: a JSON string of what is drawn, so an unchanged poll redraws nothing.
 
-**Tested** in `chart_math_test.brs`, with coordinates worked out from the `chart.js` formulas.
+**Tested** in `chart_math_test.brs`, with coordinates worked out from the `chart.js` formulas, and `round4()` at sizes
+past 2^24 and 2^31 (TD-619), and when labels slant and how much room they take.
 
 ### `gauge_math.brs`
 
@@ -502,7 +521,7 @@ layout's cards, rebuilds the focus map and moves focus with `keepFocus()`. **`sh
 - `notice()` writes the footer's left line for 4 s.
 
 **Keys** (`onKeyEvent()`, on a press) first drop an OK that `okEchoed()` says is the echo of the OK that closed an
-overlay; the rest go through `keyAction()` with the open overlay. Keys an overlay's list takes (the
+overlay, printing `MainScene: swallowed an echoed OK` on the debug console (TD-619: the walk counts them); the rest go through `keyAction()` with the open overlay. Keys an overlay's list takes (the
 arrows, OK) never get here; Settings takes every key itself.
 - `move` follows the focus map;
 - `activate` becomes `activateAction()` of the focused card;
@@ -552,7 +571,11 @@ the first pair.
 
 A `Group` with `series`, `w` and `h`. On a new series whose `chartSignature()` changed, it redraws:
 - the grid (1 px, 6% white) and the y labels, which extend 16 px into the card's margin so `-0.090` fits;
-- the x labels and the axes;
+- the x labels and the axes. The labels sit flat and centred under their points, 90 px wide, or, with `xLabelSlant`,
+  `xLabelWidth` wide, right-aligned and turned 45° (`rotation` π/4), each hanging down to the left of its point. A
+  Label turns about its top-left corner unless `scaleRotateCenter` moves it, and `brs-cli` ignores
+  `scaleRotateCenter`, so the corner is placed where the turned label's right end lands under the point (checked in
+  `brs-cli` with a session past 2.7 million samples: ten labels, none overlapping);
 - the legend (`● Train`/`● Validation`, or `● Predictor`/`● SIGReg`) above the plot at the right;
 - each series' segments as 3 px `Rectangle`s rotated about their left middle (blue `#58A6FF`, green `#3FB950`);
 - its points as 8 px squares;
@@ -752,7 +775,7 @@ environment already has one. `deploy.sh` sources it.
    - The owner's TV reports ECP in `limited` mode and accepted `launch/dev` in it (`Launched.`, December 22, 2026).
      Limited refuses key presses with 403, though (December 23). The walk needs the setting on Permissive.
 
-### Checking on the TV (`tools/test_server.sh`, `tools/ecp_walk.py`, TD-615)
+### Checking on the TV (`tools/test_server.sh`, `tools/ecp_walk.py`, TD-615, TD-619)
 
 [ROKU_INSTALL_GUIDE.md](../../../../roku-metrics-app/ROKU_INSTALL_GUIDE.md) §5 says how to run them. Neither goes into the package.
 
@@ -764,13 +787,18 @@ environment already has one. `deploy.sh` sources it.
   staleness at a day so the sessions stay training. Every sample goes into history (`--persist-samples 1`). An ended
   session is dropped after `ADAI_ROKU_WALK_TTL` s (default 20) and sweeps run every `ADAI_ROKU_WALK_SWEEP` s
   (default 5).
-- **`start`** stops a running one first. It waits for the server to answer, then pushes five sessions:
+- **`start`** stops a running one first. It waits for the server to answer, then pushes six sessions:
   - `walk-chatbot`, `lejepa-walk` and `lejepa-walk-first` through `fixture_sessions.sh`: the same pushes
     `record_responses.sh` records the shared fixtures from, so the off-TV results apply;
   - `walk-long`: 300 samples over three epochs, validation 0.25 above training, and loss quality reports. The
     validation report's eight pairs are a long input, `<script>` and `<b>` text, accents, and five more to scroll;
   - `walk-big` (TD-616): a diverging run with a loss of 250000.5, a gradient norm of 1234567.875, a gradient variance of
-    2^32 and two billion samples a pass. The server keeps counts in 32 bits, so a count can't go past 2^31.
+    2^32 and two billion samples a pass. The server keeps counts in 32 bits, so a count can't go past 2^31;
+  - `walk-precise` (TD-619): a loss of 2.34565, a validation loss of 1.23455 and a gradient norm of 0.98765. The server
+    keeps metrics as 32-bit floats and sends six decimals (`std::fixed`), so they arrive as 2.345650, 1.234550 and
+    0.987650: text a double rounds up at four decimals (the Tizen app's 2.3457, 1.2346, 0.9877) and a 32-bit float
+    down (a Roku's and `brs-cli`'s 2.3456, 1.2345, 0.9876: back as a float, the value is the stored one, just under
+    the tie).
 
   The server's own idle `0-default` is listed too.
 - **`status`** prints the address the TV reaches it at (this machine's source address on the route to `ROKU_IP`) and
@@ -778,48 +806,85 @@ environment already has one. `deploy.sh` sources it.
 - **`end`** posts the session's `end`. **`stop`** kills the pid in the pid file, but only if it is a live
   `metrics_api_server`, with a `SIGKILL` after 5 s.
 - **Exit codes:** 0 done; 1 failed, or not running for `status`; 2 a usage error or no binary.
-- **Tested** against a real server: the sessions and their recorded values, 200 history records, the pairs, `end`
-  turning into 404, `stop`, a restart, and one server per port.
+- **Tested** against a real server: the sessions and their recorded values, 200 history records, the pairs,
+  `walk-precise`'s six-decimal text, `end` turning into 404, `stop`, a restart, and one server per port.
 
-**`ecp_walk.py`** walks the app over ECP and records what you saw:
+**`ecp_walk.py`** walks the app over ECP, checks what it shows, and asks you only what the screen's text can't show:
 - **ECP:** `Ecp` sends `GET /query/device-info`, `GET /query/active-app`, `POST /launch/dev` and
   `POST /keypress/<key>` (0.6 s apart).
+  - `screen()` (TD-619) sends `GET /query/sgnodes/all` (read-only; a TV in developer mode answers it) and
+    `parse_screen()` reads the scene's tree: the visible cards in order (`Card`: title, hint, value, sub, the stats as
+    label/text pairs, Sample Quality's table texts, and whether its border has the focus colour), the badge, the
+    connection label, the status line, the open overlay with its visible text, the picker's rows and focused row, the
+    pairs panel's subtitle and rows, and the chart's labels. A hidden node and everything under it is left out, so
+    the hidden overlays' rows aren't on the screen. Any other answer reads as no screen.
   - A 403 stops the walk. If the TV's ECP mode is permissive (or enabled) and the app isn't in front, the message says
     so, since an earlier Back may have left the app (`_refused_why()`). Otherwise it names "Control by mobile apps".
   - An unreachable TV also stops it.
 - **The picker:** `picker_rows()` mirrors `sessionRows()`'s order. `picker_keys()` presses Up once per row (the list
   doesn't wrap), then Down to the session, then Select. Every pick opens the picker with Rewind first, which does
-  nothing when it's already open.
+  nothing when it's already open. With the screen (TD-619), `Context.pick()` first waits for the picker to list the
+  server's sessions (a picker just opened after Settings still listed the old server's on the TV), then checks the
+  dashboard shows the session, trying once more if not.
 - **The steps**, in order (`--list`):
   - `probe`: the device, its OS and its ECP mode;
   - `launch`: checks `dev` is in front;
   - `settings`: you set the test server's address;
-  - `bad-port` (TD-617): you type `abc` as the port and check that Save refuses it;
-  - `picker`;
-  - `chatbot`: prints the expected card text;
-  - `focus`, `refresh`;
-  - `sample-quality`, `session-totals` (on `walk-long`);
-  - `chart-samples`, `chart-epochs`;
-  - `lejepa`, `lejepa-first`: print their expected card text;
-  - `big-numbers` (TD-616): `walk-big`, with its expected card text;
-  - `offline`, `recovery`, `evicted`: run `test_server.sh stop`, `start` and `end walk-long`;
+  - `bad-port` (TD-617): you type `abc` as the port and check that Save refuses it. After your answer to either,
+    `_settings_after()` reads the screen: if Settings is still open it asks you to close it and checks again, and a
+    picker naming another server than the test server's fails the step;
+  - `picker`: the picker open, its rows the server's sessions (at least six, none twice; the list reuses row nodes,
+    so their order in the tree isn't checked);
+  - `chatbot`: every card against the expected view (`check_cards()`: the badge, `compare_cards()`, no overlay);
+  - `focus`: reads the screen before the five arrows and after each, and `check_focus()` follows `focusMap()` from
+    the focused card (an arrow at an edge keeps it); without the expected view, each arrow must move it;
+  - `refresh`: still connected after Play, no overlay;
+  - `sample-quality`, `session-totals` (on `walk-long`): the cards with the pairs panel open, its subtitle, and its
+    drawn rows among the report's (at least four); then the picker open with walk-long focused;
+  - `chart-samples`, `chart-epochs`: the status line's `Chart: by samples` or `by epochs` (pressing Fast-forward again
+    when the chart was already in that mode); in samples mode, the x labels slanted or flat by the chart's own rule,
+    from their text and positions on screen (`Screen.chart_x_labels`, with each label's `rotation`, and
+    `chart_x_positions`). walk-long's `E2:3` … `E3:82`, 56.5 px apart, fit flat;
+  - `lejepa`, `lejepa-first`: the cards, and for the first epoch the chart's `No epoch data yet`;
+  - `big-numbers` (TD-616): `walk-big`'s cards;
+  - `precision` (TD-619): `walk-precise`'s Training Loss, Validation Loss and Gradient Norm against the stored float
+    each response value stands for, rounded (`precise_expected()`: `js_to_fixed()` of `as_float32()`). It prints what
+    the Tizen app shows too (`tizen_shows()`, a last digit higher here until TD-620);
+  - `offline`, `recovery`, `evicted`: pick `lejepa-walk-first` (pushed early, so the restarted server has it back
+    before the app's next poll; watching the last one pushed, the app got a 404 and opened the picker), run
+    `test_server.sh stop`, `start` and `end walk-long`, then check the
+    connection label (`Offline…` or `Reconnecting…` with the last values kept; `Connected` on lejepa-walk-first, or
+    the picker listing it: the restarted server restores sessions as idle and answers 404 until they're pushed again,
+    so a poll in that window finds the session lost and the app opens the picker, as for any lost session), and the
+    picker opened without walk-long;
   - `leave`: checks `dev` is no longer in front.
 
-  The `probe`, `launch` and `leave` steps check for themselves. After each other step the walk says what to look for and
-  asks pass, fail or skip, with a note. `--unattended` records those steps as not checked, and closes Settings itself.
+  `probe`, `launch` and `leave` check over ECP; `settings` and `bad-port`, where you type, are asked. The rest are
+  checked on the screen, and some then ask what only eyes can see (`Step.eyes`: clipping, the gauges and chart drawn,
+  glyphs). Without a screen (no answer to the query) or, for the card steps, without `brs-cli`, a step is asked as
+  before TD-619. `--unattended` records asked steps as not checked, a screen pass as passed with the look unchecked,
+  and closes Settings itself.
 - **Safety:** the three server steps run only when `--server` is on loopback (`test_server.sh`'s). Against any
   other server they are skipped, so the walk never stops a real one.
-- **Expected text:** `expected_screen()` runs `source/logic/` in the pinned `brs-cli` on the server's current responses:
+- **Expected view:** `expected_view()` runs `source/logic/` in the pinned `brs-cli` on the server's current responses,
+  through `ParseJson` as the app reads them (a number with a fraction is a Float there and on a Roku):
   `isLejepaSession()`, `cardsDisplay()`, `sampleQualityDisplay(latestSampleQuality())`, `cardLayout()`, then
-  `cardContent()` for each visible card. It prints each card's title, value, hint, sub line, stats and table rows.
-  Time-based fields move on between the fetch and the screen.
-- **Chart timing:** `--console` reads the debug console (port 8085) in the background, and `chart_timing()`
-  summarizes the `LossChart` lines.
-- **The report:** names the TV even when `--only` leaves `probe` out (it reads `device-info` itself then), and holds a Markdown table of every step's result and note, the counts, and the chart timing, written to
+  `cardContent()` for each visible card, and prints `FormatJson()` of the badge, the cards (their table texts in
+  MetricCard's order), `focusMap()` and `pairsView()`. `Context.view()` keeps one per session for the walk, so the
+  offline step can compare after the server has gone. `expected_screen()`/`view_lines()` print it for you to read.
+  `compare_cards()` leaves out what moves on between the fetch and the screen: Time Remaining, Throughput and Session
+  Totals' Total Time.
+- **Chart timing and echoed OKs:** `--console` reads the debug console (port 8085) in the background.
+  `chart_timing()` summarizes the `LossChart` lines, and `echoed_oks()` counts MainScene's swallowed-OK lines against
+  the picker choices the walk made with OK.
+- **The report:** names the TV even when `--only` leaves `probe` out (it reads `device-info` itself then), and holds a Markdown table of every step's result, how it was checked (ECP, screen, screen + eyes, eyes, or eyes + screen for a Settings step) and note, the counts, the chart timing and the echoed OKs, written to
   `--report` (default `./roku_walk_report.md`) even when the walk stops part-way.
 - **Exit codes:** 0 finished; 1 the TV was unreachable or refused, or the walk was interrupted; 2 a usage error.
 - **Tested** with stand-in ECP and metrics servers: the picker keys, refusals, answers, unattended Settings, skipped
-  server steps, the partial report, and (with `brs-cli`) the expected text against the shared fixtures.
+  server steps, the partial report, and (with `brs-cli`) the expected text against the shared fixtures. The screen
+  parts (TD-619) use a dump recorded on the owner's TV (`tests/fixtures/roku_walk/`), and copies of it with a value
+  changed or an overlay shown: the cards, the hidden overlays left out, the comparisons and their notes, the focus
+  check, the echoed-OK count, the precision values, and screen steps passing, failing and falling back to asking.
 
 ---
 
@@ -828,13 +893,14 @@ environment already has one. `deploy.sh` sources it.
 | Gap | Where | Tracked |
 |---|---|---|
 | The installer's failure phrases are Roku's documented ones, not yet seen from a Roku | `deploy.sh` | — |
-| Whether a Roku passes a list's OK on to the scene as the simulator does is unknown; `okEchoed()` covers both, and the picker steps passed on the owner's TV with it | `MainScene.brs` | [TD-619](../../guides/TECHNICAL_DEBT.md#td-619-roku-components-have-no-self-checking-test) |
 | A samples-mode chart sets up 824 nodes (two series of 200 points) on every redraw: 119 ms on the owner's TV (300 ms in the simulator), with no visible pause, so it isn't capped | `LossChart.brs` | — |
 | The chart has no smoothing or filled area (both need per-pixel drawing) | `LossChart.brs` | — (plan §6) |
-| A number with a fraction reaches the app as a 32-bit float in `brs-cli` (`ParseJson`), so about seven significant digits: a loss of 12345.6789 shows as 12345.6787, where Tizen has the double. Not yet checked whether a Roku's `ParseJson` does the same | `poll_run.brs` | [TD-619](../../guides/TECHNICAL_DEBT.md#td-619-roku-components-have-no-self-checking-test) |
+| `metrics_api_server` keeps metrics as 32-bit floats and sends six decimals. The Tizen app rounds that text; the Roku's `ParseJson` reads it back into the float it came from and rounds that. They differ in the last digit when the text ends in 50: 2.345650 is 2.3457 on Tizen and 2.3456 on the Roku (the stored float is 2.3456499…). The owner's decision (December 23, 2026): the Roku is correct, and the walk's `precision` step expects its digits | `tizen-metrics-app/js/app.js` | [TD-620](../../guides/TECHNICAL_DEBT.md#td-620-tizen-dashboard-rounds-the-servers-six-decimal-text-not-the-stored-value) |
+| `brs-cli` differs from a Roku: its `Int()` is exact, a Roku's takes a Float. The off-TV suites run both ways (`--tv`), but only that difference is imitated; others may exist | `tests/roku/run_brs_tests.js` | — |
 | The digits of a number past 2^53 may round, where JavaScript prints the exact decimal (TD-616's fix is exact below 2^53) | `format.brs` | — |
 | The Tizen app's Settings also saves a port that isn't a number (TD-617 fixed the Roku's) | `tizen-metrics-app/js/app.js` | [TD-618](../../guides/TECHNICAL_DEBT.md#td-618-tizen-settings-accepts-a-port-that-isnt-a-number) |
-| No automated test drives the components: the folder tests check their structure, `bsc` their code, and the walk the rest by hand. They stay `beta` | `components/`, `main.brs` | [TD-619](../../guides/TECHNICAL_DEBT.md#td-619-roku-components-have-no-self-checking-test) |
+| No automated test drives the components off the TV: the folder tests check their structure and `bsc` their code, and the walk (TD-619) checks them on the TV, which takes the owner and the TV | `components/`, `main.brs` | — |
+| The slanted x labels have been seen only in `brs-cli`: the TV's walks drew walk-long's flat ones, and the walk has no session with labels long enough to slant | `LossChart.brs` | — |
 | The keep-awake also holds off the TV's power-saving switch-off, so a TV left on the app stays on until someone closes it (the owner's choice for a dashboard, December 23, 2026; there is no idle limit) | `awake.brs` | — (ROKU_INSTALL_GUIDE.md §4 says so) |
 | `deploy.sh` doesn't check that `zip` and `unzip` are installed; `set -e` stops it with the shell's own error if they aren't | `deploy.sh` | — (cosmetic) |
 
@@ -947,3 +1013,43 @@ environment already has one. `deploy.sh` sources it.
     `beta`.
   - Both new walk steps passed on the TV (55R6A5R, Roku OS 16.0.4), so TD-616 closed. TD-617 closed too, once the owner
     chose to give the Tizen app the same check as TD-618.
+- **2026-12-23 — TD-619, the walk reads the screen:**
+  - `ecp_walk.py` reads `query/sgnodes/all` after each step and compares the cards, focus, overlays, picker and pairs
+    with the app's own logic run off the TV. It asks only what text can't show, plus the two typing steps, and the
+    report says how each step was checked. Tests first, on a dump recorded on the owner's TV.
+  - The `precision` step and `walk-precise`. Writing it showed that `metrics_api_server` sends 32-bit floats as six
+    decimals, so the earlier §8 row overstated the gap: the two apps can differ only in the last digit, for text
+    ending in 50.
+  - `MainScene.brs` 0.8.0 prints a line when it swallows an echoed OK, and the walk counts them.
+- **2026-12-23 — Slanted x labels** (the owner: in samples mode past a million samples the x labels overlapped):
+  `chartGeometry()` sets `xLabelSlant` and makes room below the plot, `LossChart` turns the labels 45°, and the walk's
+  `chart-samples` step checks them. Tests first in `chart_math_test.brs` and `test_roku_walk.py`. The first `brs-cli`
+  screenshot showed the labels rising into the plot, since `brs-cli` ignores `scaleRotateCenter`; they are now placed
+  without it. `chart_math.brs` 1.1.0, `LossChart.brs` 0.3.0.
+- **2026-12-23 — TD-619's first walk on the TV:** 13 passed, 7 failed.
+  - The TV passed the list's OK on to the scene after 8 of 9 picks, so `okEchoed()` is needed there. The precision step
+    passed, which I first read as a Roku's `ParseJson` giving a Double; the second run showed that wrong (below).
+  - It found a Roku's `Int()` taking a Float (big-numbers showed 250000.4992, where the eye-checked TD-616 step had
+    passed). Fixed in `format.brs` (`floorSmall()`) and `chart_math.brs`'s `round4()`, both 1.0.1, tests first in the
+    runner's new `--tv` mode and four fixture cases past 2^24; `round4()` also stopped at 2^31 off the TV.
+  - The walk's own problems, fixed with tests: the expected view now reads numbers as a Roku does; `offline` and
+    `recovery` watch `lejepa-walk-first`; a pick waits for the server's rows and checks it landed; the Settings steps
+    check Settings closed on the test server. The runner also resolves a relative `--logic`, which it passed to
+    `brs-cli` unresolved.
+- **2026-12-23 — TD-619's second walk on the TV:** 17 passed, 3 failed. Every step that had failed for the first walk's
+  reasons passed, big-numbers included (250000.5000 on the TV), and the TV passed the list's OK on after 10 of 10 picks.
+  - precision failed: 2.3456 where the Tizen app shows 2.3457. A Roku's `ParseJson` gives a Float, as `brs-cli`'s does.
+    The first walk's pass came from TD-616's `Int()` rounding 23456.9995 through a float, up to 23457. The runner's
+    `--tv` mode and the walk's expected view, which had read numbers as doubles on that evidence, read them as floats
+    again. The difference is the server's: it sends a float's value rounded to six decimals, and the Tizen app rounds
+    that text, while the Roku rounds the float it came from (§8). The owner decided the Roku is correct: the step now
+    expects the stored float's digits (`precise_expected()`, with `tizen_shows()` printing the Tizen app's), and
+    TD-620 brings the Tizen app in line.
+  - chart-samples failed on the walk's own rule: it wanted walk-long's labels slanted, but `E2:3` … `E3:82` fit flat.
+    It now applies the chart's rule to what is on screen.
+  - recovery failed again with the picker open: the restarted server restores sessions as idle and answers 404 until
+    they are pushed again, so the app rightly found the session lost. The step accepts the picker listing it.
+- **2026-12-23 — TD-619's third walk, and every file `stable`:** all 20 steps passed, the precision step expecting the
+  stored value's digits by the owner's decision (TD-620 brings the Tizen app in line). Then, by the owner's choice,
+  `main.brs` and the 10 components went to `stable` 1.0.0, and TD-619 closed. The slanted x labels, added that day, have
+  been seen only in `brs-cli` (§8).

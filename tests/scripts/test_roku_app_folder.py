@@ -134,6 +134,19 @@ class DashboardFocusTests(unittest.TestCase):
             self.assertIn("focusDashboard()", body, sub)
 
 
+class EchoedOkTests(unittest.TestCase):
+    # TD-619: whether a Roku passes a list's OK on to the scene is unknown (okEchoed() handles both). MainScene says
+    # on the debug console when it swallows one, so the walk can count them on the TV.
+    def test_mainscene_says_when_it_swallows_an_echoed_ok(self):
+        scene = (APP / "components" / "MainScene.brs").read_text()
+        body = scene[scene.index("function onKeyEvent"):]
+        body = body[:body.index("end function")]
+        swallow = body[body.index("if okEchoed("):]
+        swallow = swallow[:swallow.index("end if")]
+        self.assertIn('print "MainScene: swallowed an echoed OK"', swallow)
+        self.assertIn("return true", swallow)
+
+
 class ComponentTests(unittest.TestCase):
     def components(self) -> list[Path]:
         found = sorted((APP / "components").glob("*.xml"))

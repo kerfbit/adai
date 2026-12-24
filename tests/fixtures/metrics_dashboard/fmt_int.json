@@ -90,6 +90,20 @@
     2199023255552
    ],
    "expected": "2,199,023,255,552"
+  },
+  {
+   "name": "TD-619: 2^24 + 1, which a 32-bit float can't hold",
+   "args": [
+    16777217
+   ],
+   "expected": "16,777,217"
+  },
+  {
+   "name": "TD-619: an odd count in the tens of millions",
+   "args": [
+    19989975
+   ],
+   "expected": "19,989,975"
   }
  ]
 }

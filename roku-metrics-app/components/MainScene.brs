@@ -1,5 +1,5 @@
-' @adai-status: beta        (capped by TD-619: no self-checking test drives it)
-' @adai-version: 0.7.1
+' @adai-status: stable
+' @adai-version: 1.0.0
 ' @adai-reviewed: 2026-12-23
 '
 ' MainScene's behaviour. TD-608: the clock. TD-610: the poll loop. TD-611: the cards, both layouts, focus and the
@@ -310,7 +310,11 @@ end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean
     if not press then return false
-    if okEchoed(key, nowMs(), m.overlayClosedAt) then return true
+    if okEchoed(key, nowMs(), m.overlayClosedAt)
+        ' TD-619: the walk counts these on the debug console, to learn whether a Roku passes a list's OK on.
+        print "MainScene: swallowed an echoed OK"
+        return true
+    end if
     action = keyAction(key, m.overlay, m.settings.sessionKey <> "")
     if action = "close"
         if m.overlay = "picker"

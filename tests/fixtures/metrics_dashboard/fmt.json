@@ -206,6 +206,20 @@
     0
    ],
    "expected": "4503599627370496"
+  },
+  {
+   "name": "TD-619: just past 2^24 when scaled (a Roku's Int() takes a Float)",
+   "args": [
+    1677.7217
+   ],
+   "expected": "1677.7217"
+  },
+  {
+   "name": "TD-619: a loss in the thousands keeps its last digit",
+   "args": [
+    4321.9873
+   ],
+   "expected": "4321.9873"
   }
  ]
 }

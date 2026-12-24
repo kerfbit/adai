@@ -1,5 +1,5 @@
-' @adai-status: beta        (capped by TD-619: no self-checking test drives it)
-' @adai-version: 0.1.0
+' @adai-status: stable
+' @adai-version: 1.0.0
 ' @adai-reviewed: 2026-12-23
 '
 ' Gauge's drawing (TD-613). The geometry (bands, ticks, angles, animation time) is source/logic/gauge_math.brs's,

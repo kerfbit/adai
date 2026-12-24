@@ -71,9 +71,12 @@ dashboard. **Leave the app (Back, or Home) or switch the TV off yourself** when 
 
 ## 5. Check it on the TV (the walk-through)
 
-This is TD-615's check. A throwaway `metrics_api_server` on this machine holds test sessions: the same chatbot and
-LeJEPA data as the off-TV tests, plus a 300-sample session and one with numbers past 2^31 (TD-616). `ecp_walk.py` drives the TV through every view over
-ECP. After each step it says what the TV should show and asks whether it did. Your answers go into a report.
+This is TD-615's check, which since TD-619 checks the screen itself. A throwaway `metrics_api_server` on this machine
+holds test sessions: the same chatbot and LeJEPA data as the off-TV tests, a 300-sample session, one with numbers
+past 2^31 (TD-616) and one for the last digit's rounding (TD-619). `ecp_walk.py` drives the TV through every view over
+ECP. After each step it reads what the TV shows (ECP's read-only `query/sgnodes/all`) and compares it with what the
+app's own logic works out off the TV. It asks you only what text can't show (whether something is clipped or drawn
+properly), and at the two Settings steps, where you type. The report says how each step was checked.
 
 ```bash
 roku-metrics-app/tools/test_server.sh start
@@ -88,18 +91,22 @@ python3 roku-metrics-app/tools/ecp_walk.py --console
 At the Settings step, set Server and Port to the printed address and save. The walk goes on through:
 - a port that isn't a number, which Settings should refuse (TD-617);
 - the picker;
-- the chatbot layout, printing the text each card should show, worked out off the TV by the app's own logic (compare
-  the numbers: formatting is where a Roku can differ);
+- the chatbot layout, printing the text each card should show, worked out off the TV by the app's own logic, and
+  checking every card against it;
 - focus and refresh;
 - Sample Quality and its pairs;
 - the samples-mode chart on 300 samples (with `--console`, its redraw time comes from the TV's debug console);
 - both LeJEPA layouts;
 - large numbers, which should keep their decimals (TD-616);
+- a number's last digit, which should be the stored value's (TD-619; for a few values the Tizen app shows one higher
+  until TD-620);
 - the server stopped and restarted (offline and recovery);
 - a session the server drops (the picker should open);
 - Back leaving the app.
 
-`--list` shows the steps and `--only lejepa,offline` runs just those. The report goes to `roku_walk_report.md`.
+`--list` shows the steps and `--only lejepa,offline` runs just those. With `--unattended` it asks nothing: the steps
+checked on the screen still pass or fail, and the rest are recorded as not checked. With `--console` the report also
+counts the OKs the TV passed on after closing a list. The report goes to `roku_walk_report.md`.
 Rerun it after changing the app. Stop the test server afterwards:
 
 ```bash

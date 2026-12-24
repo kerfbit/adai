@@ -1,5 +1,5 @@
 ' @adai-status: stable
-' @adai-version: 1.0.0
+' @adai-version: 1.1.0
 ' @adai-reviewed: 2026-12-23
 '
 ' The loss chart's maths (TD-613): chartSeries() picks what to plot, as the Tizen app's does (held to it by the shared
@@ -22,9 +22,10 @@ function atan2(y as dynamic, x as dynamic) as dynamic
     return 0
 end function
 
+' TD-619: through floorNum() (format.brs), not Int(), which stops at 2^31 - 1 and on a Roku takes a Float.
 function round4(v as dynamic) as dynamic
-    if v < 0 then return -Int(-v * 10000 + 0.5) / 10000#
-    return Int(v * 10000 + 0.5) / 10000#
+    if v < 0 then return -floorNum(-v * 10000# + 0.5#) / 10000#
+    return floorNum(v * 10000# + 0.5#) / 10000#
 end function
 
 ' What the chart plots: { train, val, labels (invalid: the chart's own E1, E2, ...), trainName, valName, emptyText }, or
@@ -81,7 +82,9 @@ function chartSeries(mode as string, epochData as dynamic, historyData as dynami
 end function
 
 ' The chart laid out in a w x h box: { empty, emptyText, plot {left, top, width, height}, grid [{y, text}],
-' xLabels [{x, text}], series [train, val] each { points [{x, y}], segments [{x, y, length, rotation}] } }.
+' xLabels [{x, text}], xLabelSlant, xLabelWidth, series [train, val] each { points [{x, y}], segments [{x, y, length,
+' rotation}] } }. xLabelSlant: the x labels are too long for their spacing (the samples view's "E5:2711840" once a run
+' passes a million samples), so LossChart draws them at 45 degrees, xLabelWidth wide, and the plot leaves room for them.
 function chartGeometry(train as dynamic, val as dynamic, labels as dynamic, emptyText as string, w as integer, h as integer) as object
     if type(train) <> "roArray" then train = []
     if type(val) <> "roArray" then val = []
@@ -90,7 +93,7 @@ function chartGeometry(train as dynamic, val as dynamic, labels as dynamic, empt
     top = 20
     plotW = w - left - 30
     plotH = h - top - 48
-    g = { empty: true, emptyText: emptyText, plot: { left: left, top: top, width: plotW, height: plotH }, grid: [], xLabels: [], series: [{ points: [], segments: [] }, { points: [], segments: [] }] }
+    g = { empty: true, emptyText: emptyText, plot: { left: left, top: top, width: plotW, height: plotH }, grid: [], xLabels: [], xLabelSlant: false, xLabelWidth: 90, series: [{ points: [], segments: [] }, { points: [], segments: [] }] }
 
     found = false
     minV = 0#
@@ -116,10 +119,6 @@ function chartGeometry(train as dynamic, val as dynamic, labels as dynamic, empt
     if val.count() > n then n = val.count()
     if n < 2 then n = 2
 
-    for gi = 0 to 5
-        g.grid.push({ y: round4(top + (gi / 5#) * plotH), text: toFixed(maxV - (gi / 5#) * rng, 3) })
-    end for
-
     maxLabels = n
     if maxLabels > 10 then maxLabels = 10
     stepBy = n \ maxLabels
@@ -134,6 +133,27 @@ function chartGeometry(train as dynamic, val as dynamic, labels as dynamic, empt
         g.xLabels.push({ x: round4(left + ((xi - 1) / (n - 1#)) * plotW), text: text })
         xi = xi + stepBy
     end while
+
+    ' Slanted when the longest label (10 px a character at font size 18, plus 10) won't fit between two neighbours.
+    longest = 0
+    for each l in g.xLabels
+        if Len(l.text) > longest then longest = Len(l.text)
+    end for
+    if g.xLabels.count() > 1
+        spacing = g.xLabels[1].x - g.xLabels[0].x
+        if longest * 10 > spacing - 6
+            g.xLabelSlant = true
+            g.xLabelWidth = longest * 10 + 10
+            below = 8 + Int((g.xLabelWidth + 22) * 0.70710678 + 0.5) + 4
+            if below > Int(h * 0.4) then below = Int(h * 0.4)
+            plotH = h - top - below
+            g.plot.height = plotH
+        end if
+    end if
+
+    for gi = 0 to 5
+        g.grid.push({ y: round4(top + (gi / 5#) * plotH), text: toFixed(maxV - (gi / 5#) * rng, 3) })
+    end for
 
     lists = [train, val]
     for si = 0 to 1
