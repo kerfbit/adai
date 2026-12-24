@@ -7,8 +7,8 @@
    ============================================================ */
 
 // @adai-status: beta        (capped by TD-559 until its sample-quality view is checked on a TV; tests/tizen covers its helpers, the dashboard update, polling, Settings and sample quality, not the picker's rendering or the retry paths — see TECHNICAL_DEBT.md)
-// @adai-version: 0.12.1
-// @adai-reviewed: 2026-12-22
+// @adai-version: 0.12.2
+// @adai-reviewed: 2026-12-24
 
 (function(window) {
     'use strict';
@@ -181,9 +181,23 @@
         return div.innerHTML;
     }
 
+    /* TD-620: x as the nearest 32-bit float. metrics_api_server stores metrics as floats and sends six decimals,
+       so a loss stored as 2.3456499… arrives as 2.345650; rounding that text as a double shows 2.3457. The Roku
+       app reads it back into the float (its ParseJson) and shows 2.3456, the owner's choice for both apps.
+       Float32Array, not Math.fround(), for Tizen 3.0's ES5 WebKit. */
+    function toFloat32(x) {
+        return new Float32Array([x])[0];
+    }
+
+    /* A number to `decimals` places (4 by default), as toFixed; no value is the dash. A fraction goes through a
+       32-bit float first (toFloat32()), as on the Roku, where every fraction the server sends is a Float and so is
+       a Float times a whole number (a percentage); a whole number stays exact, past 2^24 too. */
     function fmt(val, decimals) {
         if (val === null || val === undefined || isNaN(val)) return '—';
-        if (typeof val === 'number') return val.toFixed(decimals !== undefined ? decimals : 4);
+        if (typeof val === 'number') {
+            var x = (val % 1 === 0) ? val : toFloat32(val);
+            return x.toFixed(decimals !== undefined ? decimals : 4);
+        }
         return String(val);
     }
 
@@ -1196,9 +1210,9 @@
             var statusText  = s.is_training ? 'TRAINING' : 'IDLE';
             var worldModel  = isLejepaSession(null, s.key);
             var epochStr    = s.total_epochs > 0 ? (s.current_epoch + ' / ' + s.total_epochs) : '—';
-            var lossStr     = (s.current_loss   && s.current_loss   > 0) ? s.current_loss.toFixed(4)   : '—';
+            var lossStr     = (s.current_loss   && s.current_loss   > 0) ? fmt(s.current_loss)   : '—';
             var valStr      = (s.current_validation_loss && s.current_validation_loss > 0)
-                              ? s.current_validation_loss.toFixed(4) : '—';
+                              ? fmt(s.current_validation_loss) : '—';
 
             el.innerHTML =
                 '<div class="session-item-header">' +

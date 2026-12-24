@@ -3,7 +3,9 @@
  "description": "A number to a fixed number of decimals (4 by default), as JavaScript's toFixed; no value is the dash.",
  "tizen": {
   "function": "fmt",
-  "needs": []
+  "needs": [
+   "toFloat32"
+  ]
  },
  "roku": "fmt",
  "cases": [
@@ -220,6 +222,35 @@
     4321.9873
    ],
    "expected": "4321.9873"
+  },
+  {
+   "name": "TD-620: the server's 2.345650 is the float 2.3456499…, so it rounds down",
+   "args": [
+    2.34565
+   ],
+   "expected": "2.3456"
+  },
+  {
+   "name": "TD-620: the server's 1.234550 rounds down too",
+   "args": [
+    1.23455
+   ],
+   "expected": "1.2345"
+  },
+  {
+   "name": "TD-620: the server's 0.987650 rounds down too",
+   "args": [
+    0.98765
+   ],
+   "expected": "0.9876"
+  },
+  {
+   "name": "TD-620: a whole number past 2^24 stays exact",
+   "args": [
+    16777217,
+    0
+   ],
+   "expected": "16777217"
   }
  ]
 }

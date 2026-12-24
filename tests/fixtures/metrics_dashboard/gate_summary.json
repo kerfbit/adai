@@ -4,7 +4,8 @@
  "tizen": {
   "function": "gateSummary",
   "needs": [
-   "fmt"
+   "fmt",
+   "toFloat32"
   ]
  },
  "roku": "gateSummary",

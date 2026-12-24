@@ -504,8 +504,8 @@ class EchoedOkTests(unittest.TestCase):
 class PrecisionTests(unittest.TestCase):
     """TD-619: the precision step. metrics_api_server keeps metrics as 32-bit floats and sends six decimals
     (std::fixed). A Roku's ParseJson reads that text back into the stored float, and the Roku shows it rounded: the
-    right digits (the owner's decision, December 23, 2026). The Tizen app rounds the text as a double, which differs
-    at four decimals when the text ends in 50 (TD-620)."""
+    right digits (the owner's decision, December 23, 2026), as the Tizen app does since TD-620. Rounding the text as a
+    double, as the Tizen app did before, differs at four decimals when the text ends in 50."""
 
     PUSHED = {"TRAINING LOSS": 2.34565, "VALIDATION LOSS": 1.23455, "GRADIENT NORM": 0.98765}
 
@@ -533,7 +533,7 @@ class PrecisionTests(unittest.TestCase):
         self.assertEqual(walk.precise_expected(current),
                          {"TRAINING LOSS": "2.3456", "VALIDATION LOSS": "1.2345", "GRADIENT NORM": "0.9876"})
         self.assertEqual(walk.precise_expected(None), {})
-        self.assertEqual(walk.tizen_shows(2.34565), "2.3457", "what the Tizen app shows until TD-620")
+        self.assertFalse(hasattr(walk, "tizen_shows"), "TD-620: both apps show the stored float's digits")
 
     def test_the_test_server_pushes_those_values(self):
         text = TEST_SERVER.read_text()

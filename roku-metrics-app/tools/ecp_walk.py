@@ -393,8 +393,8 @@ def js_to_fixed(x: float, digits: int) -> str:
 
 # The precision step (TD-619): walk-precise's values, which metrics_api_server sends as six decimals ending in 50. A
 # Roku's ParseJson (like brs-cli's) reads the text back into the stored 32-bit float, and the Roku shows that rounded:
-# the right digits, by the owner's decision (December 23, 2026). The Tizen app rounds the text as a double, a last
-# digit higher here (TD-620).
+# the right digits, by the owner's decision (December 23, 2026). The Tizen app does the same since TD-620 (December
+# 24, 2026); before, it rounded the text as a double and showed a last digit higher here.
 PRECISE_FIELDS = {"TRAINING LOSS": "current_loss", "VALIDATION LOSS": "current_validation_loss",
                   "GRADIENT NORM": "current_gradient_norm"}
 
@@ -409,11 +409,6 @@ def precise_expected(current) -> dict:
         return {}
     return {t: js_to_fixed(as_float32(current[f]), 4) for t, f in PRECISE_FIELDS.items()
             if isinstance(current.get(f), (int, float))}
-
-
-def tizen_shows(x: float) -> str:
-    """What the Tizen app shows for a value at four decimals until TD-620: the server's text rounded as a double."""
-    return js_to_fixed(x, 4)
 
 
 # --- The debug console (port 8085): the chart's redraw time ----------------------------------------------------
@@ -971,9 +966,6 @@ def _precision(ctx: Context):
     current = ctx.server.get("/api/sessions/walk-precise/metrics/current")
     want = precise_expected(current)
     ctx.out("  Each card should show (the stored float, rounded): " + ", ".join(f"{t} {v}" for t, v in want.items()))
-    if isinstance(current, dict):
-        ctx.out("  (The Tizen app shows " + ", ".join(f"{t} {tizen_shows(current[f])}" for t, f in PRECISE_FIELDS.items()
-                                                    if isinstance(current.get(f), (int, float))) + " until TD-620.)")
     screen = ctx.screen()
     if screen is None:
         return None
@@ -982,7 +974,7 @@ def _precision(ctx: Context):
     diffs = compare_values(want, screen)
     if diffs:
         return "fail", _join(*diffs)
-    return "pass", "the stored float's digits (the Tizen app shows a last digit higher here, TD-620)"
+    return "pass", "the stored float's digits, as the Tizen app shows since TD-620"
 
 
 def _offline(ctx: Context):
@@ -1117,7 +1109,7 @@ def steps() -> list[Step]:
         Step("precision", "A number's last digit: the stored float, rounded (TD-619)",
              "walk-precise: Training Loss 2.3456, Validation Loss 1.2345 and Gradient Norm 0.9876. The server sends "
              "2.345650, 1.234550 and 0.987650, a 32-bit float's values just under 2.34565 and so on rounded to six "
-             "decimals; the Tizen app rounds that text up (TD-620).", _precision, how="screen"),
+             "decimals; the Tizen app shows the same since TD-620.", _precision, how="screen"),
         Step("offline", "The server stopped: the app shows it's offline",
              "Within a few polls the app shows the server can't be reached, keeps the last values, and doesn't "
              "crash or leave.", _offline, needs_tool=True, how="screen"),

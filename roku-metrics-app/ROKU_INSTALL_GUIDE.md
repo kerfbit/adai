@@ -98,8 +98,7 @@ At the Settings step, set Server and Port to the printed address and save. The w
 - the samples-mode chart on 300 samples (with `--console`, its redraw time comes from the TV's debug console);
 - both LeJEPA layouts;
 - large numbers, which should keep their decimals (TD-616);
-- a number's last digit, which should be the stored value's (TD-619; for a few values the Tizen app shows one higher
-  until TD-620);
+- a number's last digit, which should be the stored value's, as the Tizen app shows too (TD-619, TD-620);
 - the server stopped and restarted (offline and recovery);
 - a session the server drops (the picker should open);
 - Back leaving the app.

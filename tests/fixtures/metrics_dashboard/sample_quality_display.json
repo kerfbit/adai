@@ -4,7 +4,8 @@
  "tizen": {
   "function": "sampleQualityDisplay",
   "needs": [
-   "fmt"
+   "fmt",
+   "toFloat32"
   ]
  },
  "roku": "sampleQualityDisplay",

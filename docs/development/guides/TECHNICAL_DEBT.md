@@ -29,6 +29,9 @@ The order to take them in is in [Recommended Execution Order](#recommended-execu
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
 
+**December 24, 2026:** [TD-620](#td-620-tizen-dashboard-rounds-the-servers-six-decimal-text-not-the-stored-value)'s code landed: the Tizen app's `fmt()` rounds a fraction as a 32-bit float, as the
+Roku app does, held to it by four shared `fmt.json` cases. A check on a Samsung TV or the Tizen emulator is left.
+
 **December 23, 2026:** Closed [TD-619](../archive/TECHNICAL_DEBT_RESOLVED.md#td-619-roku-components-have-no-self-checking-test) (LOW): the walk's third run passed all 20 steps on the owner's Roku,
 and `main.brs` and the components went `stable`, so every Roku `.brs` file is.
 
@@ -415,7 +418,7 @@ cased vocabulary (TD-560) need new weights. So the next real training run starts
 - [TD-164](#td-164-chatbot-guidemd-needs-a-live-pair-verification-pass) (LOW): walk `chatbot-guide.md` against a live `chatbot_api_server` and `chatbot` pair.
 - [TD-559](#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) (LOW): check the Tizen dashboard's sample-quality card and panel on a TV (or the Tizen emulator); the code landed December 20, 2026.
 - [TD-618](#td-618-tizen-settings-accepts-a-port-that-isnt-a-number) (LOW): the Tizen app's Settings saves a port that isn't a number, as the Roku's did (TD-617); code work, then a check on a TV.
-- [TD-620](#td-620-tizen-dashboard-rounds-the-servers-six-decimal-text-not-the-stored-value) (LOW): the Tizen app rounds the server's six-decimal text, a last digit higher than the Roku app (the owner's choice: match the Roku); code work, then a check on a TV.
+- [TD-620](#td-620-tizen-dashboard-rounds-the-servers-six-decimal-text-not-the-stored-value) (LOW): the Tizen app rounded the server's six-decimal text, a last digit higher than the Roku app (the owner's choice: match the Roku); code landed December 24, 2026, a check on a TV left.
 - [TD-602](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history) (MEDIUM): run `certs/rekey_live_keystores.sh` and ask GitHub Support to drop PR #1's ref; the history purge is done (December 20, 2026).
 
 ### 4. Code work: training and data
@@ -5050,7 +5053,7 @@ Related: TD-617 (archived: the Roku's fix), TD-559 (a check of the Tizen app on 
 
 | Priority | Status | Component | Created | Effort Estimate |
 |----------|--------|-----------|---------|------------------|
-| LOW | Open | Tizen / Metrics dashboard | December 23, 2026 | 1-2 hours |
+| LOW | Code landed December 24, 2026; TV check left | Tizen / Metrics dashboard | December 23, 2026 | 1-2 hours |
 
 Description:
 `metrics_api_server` keeps metrics as 32-bit floats and sends them with six decimals (`std::fixed`): a loss stored as
@@ -5063,15 +5066,23 @@ digit.
 
 Action Items:
 
-- [ ] Tests first, in the shared fixtures (`tests/fixtures/metrics_dashboard/fmt.json`), so both apps are held to it:
+- [x] Tests first, in the shared fixtures (`tests/fixtures/metrics_dashboard/fmt.json`), so both apps are held to it:
       `fmt(2.34565)` gives `2.3456`, `fmt(1.23455)` `1.2345` and `fmt(0.98765)` `0.9876` (each a server text ending in
-      50). The Roku passes them already; the Tizen app fails them until the fix.
-- [ ] `app.js`: round a server value through a 32-bit float (`Math.fround()`) before formatting it, as the Roku does by
+      50). The Roku passes them already; the Tizen app fails them until the fix. Done December 24, 2026, with a fourth
+      case (16777217 stays exact): the first three failed on the Tizen app and passed on the Roku, with and without
+      `--tv`.
+- [x] `app.js`: round a server value through a 32-bit float (`Math.fround()`) before formatting it, as the Roku does by
       parsing it. Check every caller of `fmt()`, `fmtLR()` and the other number helpers: a value the app works out itself
       (a percentage, a rate) may need to stay a double, and the existing fixture cases must still pass in both apps.
+      Done December 24, 2026 (`app.js` 0.12.2): `fmt()` sends a fraction through `toFloat32()` (a `Float32Array`; Tizen
+      3.0's WebKit is ES5) and leaves a whole number exact. Every number `fmt()` gets is a server value or one times a
+      whole number (a percentage), a Float on the Roku too. The session picker's loss and validation loss now use `fmt()`
+      instead of their own `toFixed(4)`. `fmtLR()` is unchanged: six decimals never reach its seventh, and a float
+      compared with `0.0001` would put a learning rate of 1e−4 into scientific notation. Every Tizen and Roku test passes.
 - [ ] Check it on a TV or the Tizen emulator, as TD-559's check does.
-- [ ] Update TizenMetricsApp.md (the formatting, §9), RokuMetricsApp.md §8's row for this gap, and the walk's
+- [x] Update TizenMetricsApp.md (the formatting, §9), RokuMetricsApp.md §8's row for this gap, and the walk's
       `tizen_shows()` note in `roku-metrics-app/tools/ecp_walk.py`, which prints what the Tizen app shows until then.
+      Done December 24, 2026 (`tizen_shows()` removed).
 
 Location in code: `tizen-metrics-app/js/app.js` (`fmt()` and the helpers around it).
 

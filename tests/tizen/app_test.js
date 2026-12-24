@@ -17,14 +17,14 @@ const { createFakeElement, extractFunctions } = require('./dom_stub');
 const APP_JS = 'tizen-metrics-app/js/app.js';
 
 test('fmt: formats numbers to the given decimal places, defaulting to 4', () => {
-    const { fmt } = extractFunctions(APP_JS, ['fmt']);
+    const { fmt } = extractFunctions(APP_JS, ['fmt', 'toFloat32']);
     assert.equal(fmt(1.23456), '1.2346');
     assert.equal(fmt(1.23456, 2), '1.23');
     assert.equal(fmt(0, 2), '0.00');
 });
 
 test('fmt: null/undefined/NaN all render as the em-dash placeholder', () => {
-    const { fmt } = extractFunctions(APP_JS, ['fmt']);
+    const { fmt } = extractFunctions(APP_JS, ['fmt', 'toFloat32']);
     assert.equal(fmt(null), '—');
     assert.equal(fmt(undefined), '—');
     assert.equal(fmt(NaN), '—');
@@ -35,13 +35,13 @@ test('fmt: non-number values that are not NaN-ish pass through via String()', ()
     // isNaN('training') is true (Number('training') is NaN), so a non-numeric string like that
     // actually hits the '—' branch, not this one. Only a value that survives the coercion (a
     // boolean, or a numeric-looking string) reaches the String(val) fallback.
-    const { fmt } = extractFunctions(APP_JS, ['fmt']);
+    const { fmt } = extractFunctions(APP_JS, ['fmt', 'toFloat32']);
     assert.equal(fmt(true), 'true');
     assert.equal(fmt('42'), '42', 'a numeric-looking string is not NaN-ish, so it also passes through unformatted');
 });
 
 test('fmt: a non-numeric, non-coercible string reads as "no data", not the literal string', () => {
-    const { fmt } = extractFunctions(APP_JS, ['fmt']);
+    const { fmt } = extractFunctions(APP_JS, ['fmt', 'toFloat32']);
     assert.equal(fmt('training'), '—');
 });
 
@@ -191,13 +191,13 @@ test('applyLRColor: the healthy learning-rate band is [1e-5, 1e-3]', () => {
 });
 
 test('gateSummary (TD-341): one entry per layer with a gated path, world/memory, a missing path as the dash', () => {
-    const { gateSummary } = extractFunctions(APP_JS, ['fmt', 'gateSummary']);
+    const { gateSummary } = extractFunctions(APP_JS, ['fmt', 'toFloat32', 'gateSummary']);
     assert.equal(gateSummary([0.25, null, null], [null, -0.5, null]), 'L0 0.25/— L1 —/-0.50');
     assert.equal(gateSummary([0.1234], [0.5]), 'L0 0.12/0.50');
 });
 
 test('gateSummary (TD-341): no gated path, or an older server without the fields, is the dash', () => {
-    const { gateSummary } = extractFunctions(APP_JS, ['fmt', 'gateSummary']);
+    const { gateSummary } = extractFunctions(APP_JS, ['fmt', 'toFloat32', 'gateSummary']);
     assert.equal(gateSummary([], []), '—');
     assert.equal(gateSummary(undefined, undefined), '—');
     assert.equal(gateSummary([null, null], [null]), '—');
@@ -218,7 +218,7 @@ test('gateSummary (TD-341): no gated path, or an older server without the fields
 // Arrays built in the vm context have another realm's Array.prototype; compare plain copies.
 const plain = (x) => JSON.parse(JSON.stringify(x));
 
-const LEJEPA_HELPERS = ['fmt', 'isLejepaSession', 'lejepaDisplay', 'advancedText', 'chartSeries'];
+const LEJEPA_HELPERS = ['fmt', 'toFloat32', 'isLejepaSession', 'lejepaDisplay', 'advancedText', 'chartSeries'];
 
 test('isLejepaSession: a reported predictor loss marks the session as LeJEPA', () => {
     const { isLejepaSession } = extractFunctions(APP_JS, LEJEPA_HELPERS);
@@ -425,7 +425,7 @@ test('chartSeries (TD-600): the empty-state text follows the chart mode', () => 
 // [0, 1], statistics null when not finite. The card shows the newest report's source and epoch.
 // ---------------------------------------------------------------------------------------------
 
-const SQ_HELPERS = ['fmt', 'latestSampleQuality', 'sampleQualityDisplay', 'sampleQualityDue', 'clipText'];
+const SQ_HELPERS = ['fmt', 'toFloat32', 'latestSampleQuality', 'sampleQualityDisplay', 'sampleQualityDue', 'clipText'];
 const rep = (epoch, source, split, mean) => ({ epoch, source, split, count: 10, mean, min: 0, p10: mean / 2,
                                                  median: mean, p90: mean, max: 1, lowest: [{ quality: 0.01 }] });
 
