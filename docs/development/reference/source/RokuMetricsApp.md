@@ -828,13 +828,13 @@ environment already has one. `deploy.sh` sources it.
 | Gap | Where | Tracked |
 |---|---|---|
 | The installer's failure phrases are Roku's documented ones, not yet seen from a Roku | `deploy.sh` | — |
-| Whether a Roku passes a list's OK on to the scene as the simulator does is unknown; `okEchoed()` covers both, and the picker steps passed on the owner's TV with it | `MainScene.brs` | — |
+| Whether a Roku passes a list's OK on to the scene as the simulator does is unknown; `okEchoed()` covers both, and the picker steps passed on the owner's TV with it | `MainScene.brs` | [TD-619](../../guides/TECHNICAL_DEBT.md#td-619-roku-components-have-no-self-checking-test) |
 | A samples-mode chart sets up 824 nodes (two series of 200 points) on every redraw: 119 ms on the owner's TV (300 ms in the simulator), with no visible pause, so it isn't capped | `LossChart.brs` | — |
 | The chart has no smoothing or filled area (both need per-pixel drawing) | `LossChart.brs` | — (plan §6) |
-| A number with a fraction reaches the app as a 32-bit float in `brs-cli` (`ParseJson`), so about seven significant digits: a loss of 12345.6789 shows as 12345.6787, where Tizen has the double. Not yet checked whether a Roku's `ParseJson` does the same | `poll_run.brs` | — |
+| A number with a fraction reaches the app as a 32-bit float in `brs-cli` (`ParseJson`), so about seven significant digits: a loss of 12345.6789 shows as 12345.6787, where Tizen has the double. Not yet checked whether a Roku's `ParseJson` does the same | `poll_run.brs` | [TD-619](../../guides/TECHNICAL_DEBT.md#td-619-roku-components-have-no-self-checking-test) |
 | The digits of a number past 2^53 may round, where JavaScript prints the exact decimal (TD-616's fix is exact below 2^53) | `format.brs` | — |
 | The Tizen app's Settings also saves a port that isn't a number (TD-617 fixed the Roku's) | `tizen-metrics-app/js/app.js` | [TD-618](../../guides/TECHNICAL_DEBT.md#td-618-tizen-settings-accepts-a-port-that-isnt-a-number) |
-| No automated test drives the components: the folder tests check their structure, `bsc` their code, and the walk the rest by hand. They stay `beta` | `components/`, `main.brs` | — |
+| No automated test drives the components: the folder tests check their structure, `bsc` their code, and the walk the rest by hand. They stay `beta` | `components/`, `main.brs` | [TD-619](../../guides/TECHNICAL_DEBT.md#td-619-roku-components-have-no-self-checking-test) |
 | The keep-awake also holds off the TV's power-saving switch-off, so a TV left on the app stays on until someone closes it (the owner's choice for a dashboard, December 23, 2026; there is no idle limit) | `awake.brs` | — (ROKU_INSTALL_GUIDE.md §4 says so) |
 | `deploy.sh` doesn't check that `zip` and `unzip` are installed; `set -e` stops it with the shell's own error if they aren't | `deploy.sh` | — (cosmetic) |
 

@@ -6,7 +6,7 @@ are in [TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md).
 ## Overview
 
 **Last Updated:** December 23, 2026
-**Active Items:** 84 (7 high, 19 medium, 58 low)
+**Active Items:** 85 (7 high, 19 medium, 59 low)
 **Future Enhancements:** 16 open (19 listed: 1 withdrawn, 1 done, 1 moot)
 **Resolved Items:** 534 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
 **Deferred Decisions:** 3
@@ -17,17 +17,20 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 2026, 253 items whose fixes had landed with nothing left to do moved there, together with the dated notes in this overview about
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
-**Where things stand.** Of the 84 open items:
+**Where things stand.** Of the 85 open items:
 - **23 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
   retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); 7 on Android
   releases and devices, a TV, the Samsung developer account (TD-602), a deployment cutover and a walk-through against a live server.
-- **61 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+- **62 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
+
+**December 23, 2026:** Filed [TD-619](#td-619-roku-components-have-no-self-checking-test) (LOW): what `main.brs` and the Roku components need for `stable`, a
+walk that reads the screen over ECP and checks it, and a step showing whether a Roku keeps a number's digits.
 
 **December 23, 2026:** Closed [TD-617](../archive/TECHNICAL_DEBT_RESOLVED.md#td-617-roku-settings-accepts-a-port-that-isnt-a-number) (LOW) and filed [TD-618](#td-618-tizen-settings-accepts-a-port-that-isnt-a-number) (LOW): the owner chose to give
 the Tizen app the same port check, as its own item.
@@ -349,7 +352,7 @@ verified TD-387 at the cache level and TD-389's SYCL findings; both were amended
 
 ## Recommended Execution Order
 
-Rewritten November 14, 2026 for the open items (84 since TD-618, TD-616 and TD-617, TD-608 to TD-615 and TD-591 to TD-607 were filed and TD-617, TD-616, TD-615, TD-614, TD-613, TD-612, TD-611, TD-610, TD-609, TD-608, TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
+Rewritten November 14, 2026 for the open items (85 since TD-619, TD-618, TD-616 and TD-617, TD-608 to TD-615 and TD-591 to TD-607 were filed and TD-617, TD-616, TD-615, TD-614, TD-613, TD-612, TD-611, TD-610, TD-609, TD-608, TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
 appear twice, where a run and code work are split. The earlier order, a log of the training-fix, data-delivery, trainer-speed, model-features, metrics and generation runs and of the
 per-file tiers, is in the archive's [archived execution-order notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-execution-order-notes).
 Re-derive this order when items move rather than trusting it blindly.
@@ -463,6 +466,8 @@ The Roku dashboard ([plan](../../proposals/roku_metrics_app_plan.md), filed Dece
 - Done: [TD-616](../archive/TECHNICAL_DEBT_RESOLVED.md#td-616-roku-number-formatting-breaks-past-231) (large numbers in `format.brs`), closed December 23, 2026, after its check on the TV.
 - Done: [TD-617](../archive/TECHNICAL_DEBT_RESOLVED.md#td-617-roku-settings-accepts-a-port-that-isnt-a-number) (checking Settings' port), closed December 23, 2026, after its check on the TV.
   The 13 rules files are `stable`.
+- [TD-619](#td-619-roku-components-have-no-self-checking-test) (LOW): a walk that checks the screen itself, and a precision step, so `main.brs` and the
+  components can go `stable` too. Code work, then a run on the TV.
 
 The Tizen packaging and signing scripts' items (TD-604 to TD-607) closed December 20–21, 2026.
 
@@ -568,6 +573,7 @@ The Tizen packaging and signing scripts' items (TD-604 to TD-607) closed Decembe
   - [TD-597: A GPU Build Can't Train a Chatbot Without a GPU](#td-597-a-gpu-build-cant-train-a-chatbot-without-a-gpu)
   - [TD-602: Tizen Signing Keys and Keystore Passwords Are in Public Git History](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history)
   - [TD-618: Tizen Settings Accepts a Port That Isn't a Number](#td-618-tizen-settings-accepts-a-port-that-isnt-a-number)
+  - [TD-619: Roku Components Have No Self-Checking Test](#td-619-roku-components-have-no-self-checking-test)
 - [Resolved Items](#resolved-items) (218 items — see [archive](../archive/TECHNICAL_DEBT_RESOLVED.md); re-derive from the Overview's own Resolved Items count above rather than trusting this number blindly — it has drifted stale before)
 - [Future Improvements](#future-improvements)
   - [Performance Optimizations](#performance-optimizations)
@@ -5022,6 +5028,60 @@ Files to Modify:
 - `docs/development/reference/source/TizenMetricsApp.md`, `docs/development/reference/source/RokuMetricsApp.md`
 
 Related: TD-617 (archived: the Roku's fix), TD-559 (a check of the Tizen app on a TV).
+
+---
+
+### TD-619: Roku Components Have No Self-Checking Test
+
+| Priority | Status | Component | Created | Effort Estimate |
+|----------|--------|-----------|---------|------------------|
+| LOW | Open | Roku / Metrics dashboard | December 23, 2026 | 1 day |
+
+Description:
+The Roku app's `main.brs` and its 10 components (`MainScene`, `MetricCard`, `LossChart`, `SettingsDialog`, `Gauge`,
+`SessionPicker`, `SessionRow`, `MetricsTask`, `PairRow`, `LowestPairsPanel`; about 1,190 lines) stay `beta` because no test
+drives them and checks the result. The folder tests check their structure and `bsc` their code; only `tools/ecp_walk.py` runs
+them, on the TV, and there the owner reads each step's expected text off the screen and answers pass or fail. The 13
+`source/logic/` files went `stable` on December 23, 2026 because the off-device suites and shared fixtures exercise them.
+
+Two questions only the TV can answer remain open (RokuMetricsApp.md §8):
+- In `brs-cli`, `ParseJson` gives a 32-bit float for a number with a fraction, so about seven significant digits: a loss of
+  12345.6789 shows as 12345.6787, where the Tizen app has the double. TD-616's `big-numbers` step used values a 32-bit float
+  holds exactly, so it doesn't show what a Roku's `ParseJson` does.
+- Whether a Roku passes a list's OK on to the scene, as the simulator does. `okEchoed()` (`MainScene.brs`) handles both, and
+  the picker steps passed on the owner's TV with it, but which one happens isn't known.
+
+ECP's `query/sgnodes/all` (read-only, answered in developer mode) returns the scene's node tree with each node's text. With
+it, the walk can read the screen itself and compare it with each step's expected text.
+
+Action Items:
+
+- [ ] Tests first, in `tests/scripts/test_roku_walk.py`: recorded `query/sgnodes/all` answers (taken from the owner's TV, with
+      the device's identifiers removed) for a passing and a failing step, parsed and checked against the step's expected text.
+- [ ] `ecp_walk.py`: give each step machine-checkable expectations (a node's id or the card's title, and its text), read
+      `query/sgnodes/all` after the step's keys, and mark the step passed or failed, with the node text that differed in the
+      report. Keep the steps that need eyes (the chart's look, colours) as asked questions, named as such in the report.
+- [ ] A `precision` step and a `walk-precise` session in `tools/test_server.sh` (a loss of 12345.6789, a learning rate and
+      a gradient norm with eight or more significant digits), checking the cards' text against the Tizen app's.
+- [ ] Run it on the TV. If a Roku's `ParseJson` loses the digits too, file the fix (parsing the numbers from the response
+      text, or the server sending them as strings) as its own item before going on.
+- [ ] Settle `okEchoed()`: the walk records whether the TV echoed the picker's OK, and RokuMetricsApp.md §8 says which.
+- [ ] Optional: move the remaining display and key decisions in `MainScene.brs` and `MetricCard.brs` into `source/logic/`,
+      tests first, so less is left that only the TV can check.
+- [ ] With the walk passing and checking itself: `main.brs` and the components to `stable` 1.0.0, in the same commit;
+      update RokuMetricsApp.md (header, §8, history) and `PRODUCTION_READINESS.md`.
+
+Location in code: `roku-metrics-app/components/`, `roku-metrics-app/source/main.brs`, `roku-metrics-app/tools/ecp_walk.py`,
+`roku-metrics-app/tools/test_server.sh`.
+
+Files to Modify:
+
+- `roku-metrics-app/tools/ecp_walk.py`, `roku-metrics-app/tools/test_server.sh`, `tests/scripts/test_roku_walk.py`,
+  `tests/scripts/roku_test_server_test.sh`, the components' status tags
+- `docs/development/reference/source/RokuMetricsApp.md`, `roku-metrics-app/ROKU_INSTALL_GUIDE.md` (the walk)
+
+Related: TD-615 (archived: the walk), TD-616 (archived: large numbers), TD-618 (the Tizen app), TD-573 (the same `stable` bar
+for the Android apps).
 
 ---
 
