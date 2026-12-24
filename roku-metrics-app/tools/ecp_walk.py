@@ -127,10 +127,26 @@ class Ecp:
     def _checked(self, method: str, path: str) -> str:
         status, body = self._request(method, path)
         if status == 403:
-            raise WalkError(f"{method} {path}: {REFUSED_HELP}")
+            raise WalkError(f"{method} {path}: {self._refused_why()}")
         if status not in (200, 204):
             raise WalkError(f"{method} {path}: the Roku answered HTTP {status}")
         return body
+
+    def _refused_why(self) -> str:
+        """Why a command was refused. TD-615, on the owner's TV: in permissive mode a key was still refused once an
+        earlier Back had left the app, so the setting isn't always the reason."""
+        try:
+            status, body = self._request("GET", "/query/device-info")
+            mode = parse_device_info(body).get("ecp-setting-mode", "") if status == 200 else ""
+            status, body = self._request("GET", "/query/active-app")
+            app = ET.fromstring(body).find("app") if status == 200 else None
+        except (WalkError, ET.ParseError):
+            return REFUSED_HELP
+        if mode not in ("permissive", "enabled") or app is None or app.get("id") == "dev":
+            return REFUSED_HELP
+        return (f"The Roku refused the command (HTTP 403) although its ECP setting is {mode}: the app isn't in front "
+                f"(the TV shows {(app.text or '').strip() or 'something else'}). An earlier Back may have left it. "
+                "Rerun from this step with --only.")
 
     def device_info(self) -> dict:
         return parse_device_info(self._checked("GET", "/query/device-info"))
@@ -467,6 +483,17 @@ def _lejepa_first(ctx: Context):
     ctx.show_expected("lejepa-walk-first")
 
 
+def _big_numbers(ctx: Context):
+    ctx.pick("walk-big")
+    ctx.wait(2 * ctx.settle)
+    ctx.show_expected("walk-big")
+
+
+def _bad_port(ctx: Context):
+    ctx.ecp.keys(["Info"])
+    ctx.wait(ctx.settle)
+
+
 def _offline(ctx: Context):
     ctx.out("  " + ctx.server.run("stop"))
     ctx.wait(15 * ctx.settle)
@@ -509,8 +536,13 @@ def steps() -> list[Step]:
              "below; the same for Port; OK on Save. The dialog closes and the picker (or dashboard) loads from the "
              "test server. Check the keyboard dialog draws properly and the rows move with Up/Down.", _settings,
              unattended_keys=["Back"]),
+        Step("bad-port", "Settings refuses a port that isn't a number (TD-617)",
+             "Settings opens again. OK on Port, type abc, OK: the address line turns red and reads \"Port must be "
+             "a number from 1 to 65535\". Down to Save, OK: the dialog stays open and the focus goes back to Port. "
+             "Then set Port back to the test server's (18081) and Save: the dialog closes.", _bad_port,
+             unattended_keys=["Back"]),
         Step("picker", "The session picker (Rewind)",
-             "The picker lists five sessions: walk-chatbot, lejepa-walk, lejepa-walk-first and walk-long as "
+             "The picker lists six sessions: walk-chatbot, lejepa-walk, lejepa-walk-first, walk-long and walk-big as "
              "training, then 0-default as idle. Each row shows its key, epoch and loss, nothing clipped.",
              _keys("Rev")),
         Step("chatbot", "The chatbot layout, and its numbers against the off-TV results",
@@ -544,6 +576,11 @@ def steps() -> list[Step]:
         Step("lejepa-first", "A LeJEPA session in its first epoch",
              "Epoch 1 of 5, the LeJEPA cards with dashes where no epoch has ended yet, and the chart's empty text.",
              _lejepa_first),
+        Step("big-numbers", "Numbers past 2^31 at their decimals (TD-616)",
+             "walk-big: Training Loss 250000.5000, Validation Loss 214749.5000, Gradient Norm 1234567.8750, "
+             "Sample Progress 1 / 2,000,000,000 and Gradient Variance 4294967296.000000: every value keeps its "
+             "decimals, none in exponent form (1.23457e+06) or stuck at 2,147,483,647. Compare the cards with the "
+             "text above.", _big_numbers),
         Step("offline", "The server stopped: the app shows it's offline",
              "Within a few polls the app shows the server can't be reached, keeps the last values, and doesn't "
              "crash or leave.", _offline, needs_tool=True),
@@ -585,6 +622,12 @@ def run_walk(ecp: Ecp, server: Server, chosen: list[Step], ask: Optional[Callabl
     asked step then recorded as "not checked"."""
     report = Report()
     ctx = Context(ecp, server, report, settle, expected, console, tv_server, out)
+    if not any(s.id == "probe" for s in chosen):
+        # The report names the TV even when --only leaves the probe out; the probe step itself checks it.
+        try:
+            report.device = ecp.device_info()
+        except WalkError:
+            pass
     try:
         _run_steps(ctx, chosen, ask)
     except WalkError as e:

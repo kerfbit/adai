@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' The Settings dialog's rules (TD-612), as the Tizen app's openSettings(), saveSettings(), closeSettings() and
 ' updateUrlPreview() behave (TizenMetricsApp.md §2; TD-598, TD-601). The form is a copy of the settings with the row
@@ -30,6 +30,14 @@ function urlPreview(f as object) as string
     if h = "" then h = Chr(8230)
     if p = "" then p = "8081"
     return "http://" + h + ":" + p
+end function
+
+' The dialog's address line (TD-617): the address the form makes, or, for a port that isn't one, what is wrong
+' with it, so a bad port never looks as if it would work. Blank means 8081.
+function settingsPreviewLine(f as object) as string
+    p = f.port.Trim()
+    if p <> "" and not validPort(p) then return "Port must be a number from 1 to 65535"
+    return "Address: " + urlPreview(f)
 end function
 
 function choiceIndex(choices as object, value as dynamic) as integer
@@ -71,7 +79,17 @@ function settingsFormKey(f as object, key as string) as string
     if k <> "ok" then return "none"
     if row = "host" then return "editHost"
     if row = "port" then return "editPort"
-    if row = "save" then return "save"
+    if row = "save"
+        ' TD-617: a port that isn't one can't be saved; the focus goes to it.
+        p = f.port.Trim()
+        if p <> "" and not validPort(p)
+            for i = 0 to rows.count() - 1
+                if rows[i] = "port" then f.row = i
+            end for
+            return "none"
+        end if
+        return "save"
+    end if
     if row = "cancel" then return "cancel"
     return "none"
 end function
@@ -90,6 +108,7 @@ function applySettingsForm(s as object, f as object, p as object) as object
     if host = "" then host = d.host
     port = f.port.Trim()
     if port = "" then port = d.port
+    if not validPort(port) then port = s.port  ' settingsFormKey() refuses it first (TD-617)
     choice = parsePollSetting(f.poll)
     wasAuto = p.pollSetting = 0
     p.pollSetting = choice

@@ -12,9 +12,9 @@ picker and Settings (TD-612). With no session chosen it opens the picker, listin
 `192.168.1.16:8081`; `*` changes the server. The loss chart and the three dial gauges are in (TD-613), and the
 Sample Quality card and its lowest-scoring pairs (TD-614), so every Tizen dashboard feature is here. While it's open it also keeps the TV's screensaver
 from starting, by reporting activity to the TV every 30 seconds. That also stops the TV's power-saving switch-off (checked
-overnight on the owner's TV), so the TV stays on until you leave the app or switch it off. The screens have been checked in the
-simulator, not yet on the TV. [ROKU_INSTALL_GUIDE.md](ROKU_INSTALL_GUIDE.md) (a draft) covers installing and the walk-through
-that checks every view on the TV (TD-615).
+overnight on the owner's TV), so the TV stays on until you leave the app or switch it off. Every screen has been checked on
+the owner's TV (TD-615's walk, December 23, 2026). [ROKU_INSTALL_GUIDE.md](ROKU_INSTALL_GUIDE.md) covers installing and the
+walk-through that checks every view on the TV.
 
 ## The remote
 

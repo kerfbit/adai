@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' One poll's requests (TD-610), as the Tizen dashboard's poll() makes them (TizenMetricsApp.md §3):
 '   1. .../metrics/current          always; a failure fails the poll (a 404: the session is lost)

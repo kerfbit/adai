@@ -1,4 +1,4 @@
-' @adai-status: experimental
+' @adai-status: beta
 ' @adai-version: 0.3.1
 ' @adai-reviewed: 2026-12-23
 '

@@ -93,6 +93,47 @@ class ChartTimingTests(unittest.TestCase):
         self.assertIn("TotalMilliseconds()", chart)
 
 
+class SettingsFocusTests(unittest.TestCase):
+    # TD-615, on the owner's TV: after Settings, the hidden SettingsDialog still had the focus (ECP query/sgnodes),
+    # so it swallowed every remote key and the app looked frozen.
+    def test_a_hidden_settings_dialog_passes_keys_on(self):
+        dialog = (APP / "components" / "SettingsDialog.brs").read_text()
+        key_event = dialog[dialog.index("function onKeyEvent"):]
+        key_event = key_event[:key_event.index("end function")]
+        self.assertRegex(key_event, r"if\s+not\s+m\.top\.visible\s+then\s+return\s+false")
+
+    def test_the_keyboard_closing_refocuses_only_a_showing_dialog(self):
+        dialog = (APP / "components" / "SettingsDialog.brs").read_text()
+        closed = dialog[dialog.index("sub onKeyboardClosed"):]
+        closed = closed[:closed.index("end sub")]
+        self.assertRegex(closed, r"if\s+m\.top\.visible\s+then\s+m\.top\.setFocus\(true\)")
+        self.assertNotRegex(closed, r"(?m)^\s*m\.top\.setFocus\(true\)")
+
+
+class DashboardFocusTests(unittest.TestCase):
+    # TD-615, on the owner's TV: after the picker closed, its hidden MarkupList still had the focus (ECP
+    # query/sgnodes), although hidePicker() had called m.top.setFocus(true). A Roku doesn't move the focus to the scene
+    # from one of its own descendants, so the hidden list took Up/Down (the dashboard "missed" presses) and OK (it
+    # switched sessions). The dashboard keeps the focus on a focusable child of the scene instead.
+    def test_the_scene_has_a_focusable_key_holder(self):
+        root = ET.parse(APP / "components" / "MainScene.xml").getroot()
+        holder = [n for n in root.iter() if n.get("id") == "keys"]
+        self.assertEqual(len(holder), 1, "MainScene.xml needs one node with id keys")
+        self.assertEqual(holder[0].get("focusable"), "true")
+
+    def test_the_dashboard_never_focuses_the_scene_itself(self):
+        scene = (APP / "components" / "MainScene.brs").read_text()
+        self.assertEqual(scene.count("m.top.setFocus("), 0, "MainScene.brs focuses the scene itself")
+        self.assertIn("m.keys.setFocus(true)", scene)
+
+    def test_closing_an_overlay_gives_the_focus_to_the_key_holder(self):
+        scene = (APP / "components" / "MainScene.brs").read_text()
+        for sub in ("sub hidePicker", "sub closePairs", "sub onSettingsAction"):
+            body = scene[scene.index(sub):]
+            body = body[:body.index("end sub")]
+            self.assertIn("focusDashboard()", body, sub)
+
+
 class ComponentTests(unittest.TestCase):
     def components(self) -> list[Path]:
         found = sorted((APP / "components").glob("*.xml"))

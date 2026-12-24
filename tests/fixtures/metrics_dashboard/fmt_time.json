@@ -57,6 +57,20 @@
     0
    ],
    "expected": "0s"
+  },
+  {
+   "name": "TD-616: 2^31 seconds",
+   "args": [
+    2147483648
+   ],
+   "expected": "596523h 14m 08s"
+  },
+  {
+   "name": "TD-616: three billion seconds",
+   "args": [
+    3000000000
+   ],
+   "expected": "833333h 20m 00s"
   }
  ]
 }

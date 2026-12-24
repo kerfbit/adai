@@ -1,6 +1,6 @@
-' @adai-status: experimental
+' @adai-status: beta
 ' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-reviewed: 2026-12-23
 '
 ' MetricsTask's behaviour (TD-610). The request rules live in source/logic/poll_run.brs, tested off the device;
 ' this file only supplies the real fetch: roUrlTransfer, 5 s per request (then cancelled), status 0 for a timeout

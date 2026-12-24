@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' The dashboard's stored settings (TD-610): the Tizen app's keys and defaults (TizenMetricsApp.md §2), kept in a
 ' registry section instead of localStorage. loadSettings()/saveSettings() take the section (roRegistrySection("adai")
@@ -21,10 +21,22 @@ function parsePollSetting(stored as dynamic) as integer
     return 0
 end function
 
+' TD-617: a TCP port: one to five digits, 1 to 65535, nothing else (no sign, space or point). The caller trims.
+function validPort(text as string) as boolean
+    if Len(text) < 1 or Len(text) > 5 then return false
+    for i = 1 to Len(text)
+        c = Asc(Mid(text, i, 1))
+        if c < 48 or c > 57 then return false
+    end for
+    n = Val(text)
+    return n >= 1 and n <= 65535
+end function
+
+' A stored port that isn't one (TD-617: older builds saved anything typed) reads as the default.
 function loadSettings(section as object) as object
     s = settingsDefaults()
     if section.Exists("adai_host") and section.Read("adai_host") <> "" then s.host = section.Read("adai_host")
-    if section.Exists("adai_port") and section.Read("adai_port") <> "" then s.port = section.Read("adai_port")
+    if section.Exists("adai_port") and validPort(section.Read("adai_port")) then s.port = section.Read("adai_port")
     if section.Exists("adai_poll") then s.poll = parsePollSetting(section.Read("adai_poll"))
     if section.Exists("adai_chart") and section.Read("adai_chart") = "samples" then s.chart = "samples"
     if section.Exists("adai_session_key") then s.sessionKey = section.Read("adai_session_key")

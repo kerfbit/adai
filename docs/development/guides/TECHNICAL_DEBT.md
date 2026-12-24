@@ -5,10 +5,10 @@ are in [TECHNICAL_DEBT_RESOLVED.md](../archive/TECHNICAL_DEBT_RESOLVED.md).
 
 ## Overview
 
-**Last Updated:** December 22, 2026
+**Last Updated:** December 23, 2026
 **Active Items:** 84 (7 high, 19 medium, 58 low)
 **Future Enhancements:** 16 open (19 listed: 1 withdrawn, 1 done, 1 moot)
-**Resolved Items:** 531 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
+**Resolved Items:** 534 ([archive](../archive/TECHNICAL_DEBT_RESOLVED.md))
 **Deferred Decisions:** 3
 
 **How items move (November 14, 2026).** An item stays here while any of its action items is open, a fix that has landed in code
@@ -18,17 +18,30 @@ done, the item moves to [the archive](../archive/TECHNICAL_DEBT_RESOLVED.md), ne
 completed work and the old execution order, which had become a log of finished runs. Both are kept at the end of the archive.
 
 **Where things stand.** Of the 84 open items:
-- **24 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
+- **23 wait on something outside a coding session:** 8 on a run on ai-machine (TD-575, the deployed trainer's startup abort, comes first;
   most of the rest are measurements of fixes that landed) or, for TD-384, a CUDA host; 8 on the
   retraining with a rebuilt, cased vocabulary (TD-358, TD-059, TD-538, TD-563 and the steps before and after it); 7 on Android
-  releases and devices, a TV, the Samsung developer account (TD-602), a deployment cutover and a walk-through against a live server; and
-  TD-615 on a Roku.
-- **60 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
+  releases and devices, a TV, the Samsung developer account (TD-602), a deployment cutover and a walk-through against a live server.
+- **61 are code work** that can be done now, most of them LOW cleanups found by the code-traced reference docs. 8 of those are
   deferred with RLHF or LoRA, which have no production entry point, and a few wait on an owner decision.
 
 The order to take them in is in [Recommended Execution Order](#recommended-execution-order). The dated notes below are about items
 that are still open; the earlier ones are in the archive's
 [archived overview notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-overview-notes).
+
+**December 23, 2026:** Closed [TD-617](../archive/TECHNICAL_DEBT_RESOLVED.md#td-617-roku-settings-accepts-a-port-that-isnt-a-number) (LOW) and filed [TD-618](#td-618-tizen-settings-accepts-a-port-that-isnt-a-number) (LOW): the owner chose to give
+the Tizen app the same port check, as its own item.
+
+**December 23, 2026:** Closed [TD-616](../archive/TECHNICAL_DEBT_RESOLVED.md#td-616-roku-number-formatting-breaks-past-231) (LOW): the walk's `big-numbers` step passed on the
+owner's Roku. [TD-617](../archive/TECHNICAL_DEBT_RESOLVED.md#td-617-roku-settings-accepts-a-port-that-isnt-a-number)'s `bad-port` step passed too; it stayed open for the Tizen decision.
+
+**December 23, 2026:** Closed [TD-615](../archive/TECHNICAL_DEBT_RESOLVED.md#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (LOW): the walk-through passed every step on the owner's Roku,
+after fixing the focus that hidden overlays kept on the TV. The install guide is final and the Roku files are `beta`, so the
+Roku plan is done.
+
+**December 23, 2026:** Filed [TD-616](../archive/TECHNICAL_DEBT_RESOLVED.md#td-616-roku-number-formatting-breaks-past-231) and [TD-617](../archive/TECHNICAL_DEBT_RESOLVED.md#td-617-roku-settings-accepts-a-port-that-isnt-a-number) (both LOW), found while weighing the Roku files for
+`stable`: `format.brs` mis-formats values past 2^31 at their decimals (from about 214,748 at four), and Settings saves a port
+that isn't a number.
 
 **December 22, 2026:** Closed [TD-614](../archive/TECHNICAL_DEBT_RESOLVED.md#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) (LOW): the Roku app's Sample Quality card and lowest-scoring pairs panel.
 Every Tizen dashboard feature is now on the Roku, and all fifteen shared fixtures run on both apps; only TD-615, the check on the
@@ -57,7 +70,7 @@ run the shared fixtures in `tests/fixtures/metrics_dashboard/` (eleven helpers, 
 has a skeleton app (title and clock), `deploy.sh` (the developer password from the environment or an ignored mode-600 file, given to
 `curl` on standard input), tests and the folder's conventions. Left: the owner's first install on the Roku.
 
-**December 22, 2026:** Filed [TD-608](../archive/TECHNICAL_DEBT_RESOLVED.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) to [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (2 MEDIUM, 6 LOW) from the
+**December 22, 2026:** Filed [TD-608](../archive/TECHNICAL_DEBT_RESOLVED.md#td-608-roku-metrics-app-skeleton-packaging-and-sideload-install) to [TD-615](../archive/TECHNICAL_DEBT_RESOLVED.md#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (2 MEDIUM, 6 LOW) from the
 [Roku plan](../../proposals/roku_metrics_app_plan.md), at the owner's request: the Tizen training dashboard ported to a Roku TV in a new
 `roku-metrics-app/` folder. A Roku has no browser, so it is a BrightScript and SceneGraph rewrite with the same routes, layouts and views,
 a new key map (no colour keys) and test fixtures shared with the Tizen tests. TD-615 waits on a Roku. The same day the owner allowed two
@@ -336,7 +349,7 @@ verified TD-387 at the cache level and TD-389's SYCL findings; both were amended
 
 ## Recommended Execution Order
 
-Rewritten November 14, 2026 for the open items (84 since TD-608 to TD-615 and TD-591 to TD-607 were filed and TD-614, TD-613, TD-612, TD-611, TD-610, TD-609, TD-608, TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
+Rewritten November 14, 2026 for the open items (84 since TD-618, TD-616 and TD-617, TD-608 to TD-615 and TD-591 to TD-607 were filed and TD-617, TD-616, TD-615, TD-614, TD-613, TD-612, TD-611, TD-610, TD-609, TD-608, TD-607, TD-606, TD-605, TD-604, TD-603, TD-558, TD-601 to TD-598, TD-596, TD-591, TD-595, TD-395, TD-590, TD-589, TD-588, TD-587, TD-586, TD-585, TD-394, TD-393, TD-581, TD-583, TD-582, TD-556, TD-269, TD-540, TD-498, TD-584, TD-513, TD-335, TD-340, TD-472, TD-331, TD-332, TD-411, TD-341, TD-301, TD-050, TD-033, TD-574, TD-392, TD-478, TD-367, TD-425, TD-429, TD-314, TD-579, TD-580 and TD-576 to TD-578 moved and TD-575 to TD-590 were filed), by what each is waiting for and then by area. Every open item is listed; a few
 appear twice, where a run and code work are split. The earlier order, a log of the training-fix, data-delivery, trainer-speed, model-features, metrics and generation runs and of the
 per-file tiers, is in the archive's [archived execution-order notes](../archive/TECHNICAL_DEBT_RESOLVED.md#archived-execution-order-notes).
 Re-derive this order when items move rather than trusting it blindly.
@@ -383,6 +396,7 @@ cased vocabulary (TD-560) need new weights. So the next real training run starts
 - [TD-172](#td-172-incremental_trainers-serve-command-embeds-the-always-on-service-in-the-same-binary-as-its-cli-commands) (MEDIUM): cut a live host over to `trainer_service` (unit file and binaries).
 - [TD-164](#td-164-chatbot-guidemd-needs-a-live-pair-verification-pass) (LOW): walk `chatbot-guide.md` against a live `chatbot_api_server` and `chatbot` pair.
 - [TD-559](#td-559-tizen-dashboard-doesnt-show-per-sample-quality-reports) (LOW): check the Tizen dashboard's sample-quality card and panel on a TV (or the Tizen emulator); the code landed December 20, 2026.
+- [TD-618](#td-618-tizen-settings-accepts-a-port-that-isnt-a-number) (LOW): the Tizen app's Settings saves a port that isn't a number, as the Roku's did (TD-617); code work, then a check on a TV.
 - [TD-602](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history) (MEDIUM): run `certs/rekey_live_keystores.sh` and ask GitHub Support to drop PR #1's ref; the history purge is done (December 20, 2026).
 
 ### 4. Code work: training and data
@@ -445,7 +459,10 @@ The Roku dashboard ([plan](../../proposals/roku_metrics_app_plan.md), filed Dece
 - Done: [TD-609](../archive/TECHNICAL_DEBT_RESOLVED.md#td-609-off-device-tests-for-the-roku-app-and-shared-dashboard-fixtures) (off-device tests and the shared fixtures), closed December 22, 2026.
 - Done: [TD-610](../archive/TECHNICAL_DEBT_RESOLVED.md#td-610-roku-app-settings-polling-and-display-logic) and [TD-611](../archive/TECHNICAL_DEBT_RESOLVED.md#td-611-roku-dashboard-screen-both-layouts-and-the-remote) (settings, polling, display rules; the main screen, both layouts and the key map).
 - Done: [TD-612](../archive/TECHNICAL_DEBT_RESOLVED.md#td-612-roku-session-picker-and-settings), [TD-613](../archive/TECHNICAL_DEBT_RESOLVED.md#td-613-roku-loss-chart-and-gauges) and [TD-614](../archive/TECHNICAL_DEBT_RESOLVED.md#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) (picker and Settings, chart and gauges, sample quality), closed December 22, 2026.
-- [TD-615](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (LOW): the check on a Roku and the install guide, last.
+- Done: [TD-615](../archive/TECHNICAL_DEBT_RESOLVED.md#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (the check on a Roku and the install guide), closed December 23, 2026.
+- Done: [TD-616](../archive/TECHNICAL_DEBT_RESOLVED.md#td-616-roku-number-formatting-breaks-past-231) (large numbers in `format.brs`), closed December 23, 2026, after its check on the TV.
+- Done: [TD-617](../archive/TECHNICAL_DEBT_RESOLVED.md#td-617-roku-settings-accepts-a-port-that-isnt-a-number) (checking Settings' port), closed December 23, 2026, after its check on the TV.
+  The 13 rules files are `stable`.
 
 The Tizen packaging and signing scripts' items (TD-604 to TD-607) closed December 20–21, 2026.
 
@@ -550,7 +567,7 @@ The Tizen packaging and signing scripts' items (TD-604 to TD-607) closed Decembe
   - [TD-594: A Download That Outlasts Its FTP Token Can't Be Retried](#td-594-a-download-that-outlasts-its-ftp-token-cant-be-retried)
   - [TD-597: A GPU Build Can't Train a Chatbot Without a GPU](#td-597-a-gpu-build-cant-train-a-chatbot-without-a-gpu)
   - [TD-602: Tizen Signing Keys and Keystore Passwords Are in Public Git History](#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history)
-  - [TD-615: Check the Roku App on a Roku and Write Its Install Guide](#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide)
+  - [TD-618: Tizen Settings Accepts a Port That Isn't a Number](#td-618-tizen-settings-accepts-a-port-that-isnt-a-number)
 - [Resolved Items](#resolved-items) (218 items — see [archive](../archive/TECHNICAL_DEBT_RESOLVED.md); re-derive from the Overview's own Resolved Items count above rather than trusting this number blindly — it has drifted stale before)
 - [Future Improvements](#future-improvements)
   - [Performance Optimizations](#performance-optimizations)
@@ -4971,52 +4988,40 @@ Location in code: `tizen-metrics-app/certs/` (history), `.gitignore`.
 
 Related: TD-603 (archived: the passwords taken out of tracked files), TD-606.
 
-### TD-615: Check the Roku App on a Roku and Write Its Install Guide
+### TD-618: Tizen Settings Accepts a Port That Isn't a Number
 
 | Priority | Status | Component | Created | Effort Estimate |
 |----------|--------|-----------|---------|------------------|
-| LOW | Open — walk-through tools ready, run on the TV pending | Roku / Metrics dashboard | December 22, 2026 | 3-5 hours |
+| LOW | Open | Tizen / Metrics dashboard | December 23, 2026 | 1-2 hours |
 
 Description:
-What only a Roku can show: the drawing, focus, the keyboard dialog, timing and a real `metrics_api_server` over the LAN (plan §7, layer 4).
-Until this is done, every Roku file stays `experimental`.
+The Tizen app's Settings has the gap TD-617 fixed in the Roku app. `saveSettings()` (`tizen-metrics-app/js/app.js`) only trims
+the API Port field (`<input type="text">`), with a blank going back to 8081, so letters, `0`, `99999` or `80 81` are saved to
+`localStorage` (`adai_port`) as they are. `apiBase()` then builds an address like `http://192.168.1.16:abc`, every request
+fails, and the dashboard only says it is reconnecting. `updateUrlPreview()` shows the bad address as if it would work, and the
+stored value is read back at startup without a check, so it survives a restart. Filed December 23, 2026, by the owner's
+choice when TD-617 closed.
 
 Action Items:
 
-- [ ] Walk the app on the owner's Roku against a real `metrics_api_server` with a chatbot session and a LeJEPA session (pushed by `curl` as
-      for TD-559's browser check): every card, both layouts, the picker, Settings, the chart in both modes, the gauges, the sample-quality
-      views, the key map, a stopped server (offline and recovery) and an evicted session (404). Script what ECP can drive
-      (`/keypress/...`, `/query/active-app`) so it can be rerun.
-      (December 23, 2026: scripted. `roku-metrics-app/tools/test_server.sh` runs a throwaway server with the fixture
-      sessions and a 300-sample one, and `tools/ecp_walk.py` drives every view over ECP and records the answers;
-      `ROKU_INSTALL_GUIDE.md` §5 says how. An unattended run in the simulator found three problems, all fixed: the OK that
-      chose a session also pressed the focused card; a picker refresh lost a Down; and Sample Quality's label overlapped its
-      column heads. The run on the TV remains; whether "Limited" ECP accepts key presses is the first thing it shows.)
-- [ ] Compare a fixture's strings on the device with TD-609's off-device results (number formatting is where an interpreter can differ).
-      (December 23, 2026: the walk's chatbot and LeJEPA steps print each card's expected text, worked out by `source/logic/`
-      in `brs-cli` from the same server responses. In the simulator it matched line for line.)
-- [ ] Measure a samples-mode chart redraw (about 400 nodes) on the device; cap the points or drop markers if it lags.
-      (December 23, 2026: the chart now prints `LossChart: redrew N nodes in M ms` to the debug console, which `ecp_walk.py
-      --console` reads. With validation it is about 800 nodes: 824 in 300–334 ms in the simulator.)
-- [x] The screensaver keep-awake (added December 23, 2026 at the owner's request, `awake.brs`): set the TV's screensaver wait to
-      1 minute, leave the app open on a session for at least 5 minutes, and check the screensaver never starts. Note whether the
-      Roku TV's own power-saving switch-off (after hours without a key press) is held off too; if not, say so in the guide.
-      (December 23, 2026: on the owner's TV the screensaver no longer starts while the app is open, and left open overnight
-      the TV did not power off. So the keep-awake holds off the power-saving switch-off too.)
-- [ ] `roku-metrics-app/ROKU_INSTALL_GUIDE.md` from what was done (developer mode, the installer, troubleshooting, and that the TV
-      stays on while the app is open: close the app or switch the TV off by hand); record the check in RokuMetricsApp.md; set the
-      files' status tags from what was checked.
-      (December 23, 2026: the guide is drafted from what was done, with what hasn't been seen on the TV marked; it is final
-      after the walk.)
+- [ ] Tests first, cases shared with the Roku: move TD-617's port cases (digits from 1 to 65535 accepted; letters, `0`,
+      `65536`, an inner space, a sign and a point refused; blank means 8081) into a fixture in
+      `tests/fixtures/metrics_dashboard/` that both `tests/tizen/shared_fixtures_test.js` and the Roku runner check, or add
+      them to `tests/tizen/app_test.js`.
+- [ ] `app.js`: a `validPort()` matching `settings.brs`'s. `saveSettings()` refuses a bad port, keeps Settings open with the
+      focus on the port field, and keeps the earlier port; `updateUrlPreview()` shows "Port must be a number from 1 to 65535"
+      in place of the address (in red); a stored bad port reads as 8081.
+- [ ] Check it on the TV (or the Tizen emulator), as TD-559's check does.
+- [ ] Update TizenMetricsApp.md (Settings, §9) and RokuMetricsApp.md §8's row for this gap.
 
-Location in code: `roku-metrics-app/`.
+Location in code: `tizen-metrics-app/js/app.js` (`saveSettings()`, `updateUrlPreview()`, the `Config` defaults).
 
 Files to Modify:
 
-- `roku-metrics-app/ROKU_INSTALL_GUIDE.md` (new), `roku-metrics-app/README.md`, the `.brs` files' status tags
-- `docs/development/reference/source/RokuMetricsApp.md`
+- `tizen-metrics-app/js/app.js`, `tests/tizen/` (and `tests/fixtures/metrics_dashboard/` if shared)
+- `docs/development/reference/source/TizenMetricsApp.md`, `docs/development/reference/source/RokuMetricsApp.md`
 
-Related: TD-559 (the same kind of check, on Tizen), TD-608 to TD-614.
+Related: TD-617 (archived: the Roku's fix), TD-559 (a check of the Tizen app on a TV).
 
 ---
 

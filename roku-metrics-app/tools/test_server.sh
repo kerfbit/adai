@@ -20,8 +20,11 @@
 #   walk-long          a chatbot session with 300 samples over 3 epochs, so the samples-mode chart has its full
 #                      200 points a series (about 800 nodes) for timing the redraw, and a loss quality report whose eight
 #                      lowest pairs scroll, include a long input to clip, markup, and accented characters
+#   walk-big           a diverging chatbot run whose numbers pass 2^31 at the dashboard's decimals (TD-616): a loss
+#                      of 250000.5, a gradient norm of 1234567.875 and two billion samples (the server keeps counts in
+#                      32 bits, so a count can't pass 2^31)
 #
-# The server also lists its own idle "0-default" session (the legacy routes'), so the picker shows five rows. Every
+# The server also lists its own idle "0-default" session (the legacy routes'), so the picker shows six rows. Every
 # sample goes into its history (--persist-samples 1; a trainer's default keeps every 100th), so walk-long's history
 # has 300 records. metrics_api_server listens on every interface, so the TV can reach it across the LAN. Settings:
 #   METRICS_API_SERVER     the binary (default: the first built under build/debug, build/portable, build/release)
@@ -89,6 +92,18 @@ post() {  # post KEY ROUTE JSON — fixture_sessions.sh's contract
         || { echo "POST $1/$2 failed; the server's log is $STATE/server.log" >&2; exit 1; }
 }
 
+push_big() {  # push_big KEY — TD-616: values a 32-bit integer can't round at four decimals
+    local K="$1"
+    post $K start '{"session_id": 5, "total_epochs": 2, "total_samples": 2000000000, "label": "walk: big numbers"}'
+    post $K epoch/start '{"epoch": 1, "total_samples": 2000000000}'
+    post $K metrics/sample '{"sample": 1, "loss": 300000.25, "gradient_norm": 2147483648, "learning_rate": 0.0001}'
+    post $K metrics/sample '{"sample": 2, "loss": 250000.5, "gradient_norm": 1234567.875, "learning_rate": 0.0001}'
+    post $K metrics/validation '{"validation_loss": 214749.5, "validation_accuracy": 0.1, "validation_perplexity": 0.0}'
+    post $K epoch/end '{"epoch": 1, "loss": 250000.5, "validation_loss": 214749.5, "learning_rate": 0.0001, "perplexity": 0, "gradient_norm": 1234567.875, "epoch_time": 30, "gradient_variance": 4294967296, "weight_update_ratio": 0.5, "compute_time_ratio": 0.9}'
+    post $K epoch/start '{"epoch": 2, "total_samples": 2000000000}'
+    post $K metrics/sample '{"sample": 1, "loss": 250000.5, "gradient_norm": 1234567.875, "learning_rate": 0.0001}'
+}
+
 push_long() {  # push_long KEY — 3 epochs of 100 samples, a loss falling from about 4 with a little noise
     local K="$1" e s loss val
     post $K start '{"session_id": 4, "total_epochs": 3, "total_samples": 300, "label": "walk: long chatbot"}'
@@ -145,6 +160,7 @@ start_server() {
     push_lejepa_later_fixture lejepa-walk
     push_lejepa_first_fixture lejepa-walk-first
     push_long walk-long
+    push_big walk-big
 }
 
 print_status() {

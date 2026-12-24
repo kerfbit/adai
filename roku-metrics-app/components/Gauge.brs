@@ -1,6 +1,6 @@
-' @adai-status: experimental
+' @adai-status: beta
 ' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-reviewed: 2026-12-23
 '
 ' Gauge's drawing (TD-613). The geometry (bands, ticks, angles, animation time) is source/logic/gauge_math.brs's,
 ' tested off the device. Tizen eases the needle with smoothstep; here Roku's inOutCubic, the nearest built-in ease.

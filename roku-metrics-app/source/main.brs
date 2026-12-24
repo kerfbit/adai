@@ -1,6 +1,6 @@
-' @adai-status: experimental
+' @adai-status: beta
 ' @adai-version: 0.2.0
-' @adai-reviewed: 2026-12-22
+' @adai-reviewed: 2026-12-23
 '
 ' Entry point of the Roku training-metrics dashboard (roku-metrics-app/, TD-608).
 ' Creates the SceneGraph screen, shows MainScene, and runs until the screen closes

@@ -19,6 +19,8 @@
     <script type="text/brightscript" uri="pkg:/source/logic/sample_quality.brs" />
     <children>
         <Rectangle id="background" width="1920" height="1080" color="0x0D1117FF" />
+        <!-- TD-615: holds the focus on the dashboard, so the keys reach MainScene's onKeyEvent (see focusDashboard()) -->
+        <Group id="keys" focusable="true" />
         <Label id="title" translation="[64,36]" text="ADAI TRAINING METRICS" color="0xE6EDF3FF" />
         <Label id="badge" translation="[64,100]" width="1000" color="0x8B949EFF" />
         <Rectangle id="connectionDot" translation="[1180,58]" width="18" height="18" color="0x8B949EFF" />

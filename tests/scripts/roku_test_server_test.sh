@@ -62,14 +62,14 @@ tool status
 assert_exit 1
 assert_contains "not running"
 
-t "start runs the server and pushes the four walk sessions"
+t "start runs the server and pushes the five walk sessions"
 tool start
 assert_exit 0
 assert_contains ":$PORT"
 # The server's own idle 0-default session is listed too.
 keys="$(json_field /api/sessions "' '.join(sorted(s['key'] for s in d['sessions']))")"
-assert_eq "0-default lejepa-walk lejepa-walk-first walk-chatbot walk-long" "$keys" "the session keys"
-assert_eq "True True True True" "$(json_field /api/sessions "' '.join(str(s['is_training']) for s in sorted(d['sessions'], key=lambda s: s['key']) if s['key'] != '0-default')")" \
+assert_eq "0-default lejepa-walk lejepa-walk-first walk-big walk-chatbot walk-long" "$keys" "the session keys"
+assert_eq "True True True True True" "$(json_field /api/sessions "' '.join(str(s['is_training']) for s in sorted(d['sessions'], key=lambda s: s['key']) if s['key'] != '0-default')")" \
     "every walk session shows as training"
 
 t "the walk sessions repeat the recorded fixture sessions, so the off-TV results apply"
@@ -94,6 +94,10 @@ assert_eq 8 "$(json_field /api/sessions/walk-long/metrics/sample-quality "len([r
     "walk-long's validation report has eight pairs for the panel"
 assert_eq "café, naïve, über" "$(json_field /api/sessions/walk-long/metrics/sample-quality "[r for r in d['reports'] if r['split'] == 'validation'][0]['lowest'][2]['input_text']")" \
     "accented text arrives intact"
+
+t "walk-big holds values past 2^31 at the dashboard's decimals (TD-616)"
+assert_eq 250000.5 "$(json_field /api/sessions/walk-big/metrics/current "d['current_loss']")" "walk-big's loss"
+assert_eq 1234567.875 "$(json_field /api/sessions/walk-big/metrics/current "d['current_gradient_norm']")" "walk-big's gradient norm"
 
 t "status reports it running, with the address for the app's Settings"
 tool status
@@ -131,7 +135,7 @@ t "start again brings the same sessions back (the app's recovery)"
 tool start
 assert_exit 0
 assert_eq 200 "$(status_of /api/sessions/walk-long/metrics/current)" "walk-long is back"
-assert_eq 5 "$(json_field /api/sessions "len(d['sessions'])")" "the four walk sessions and 0-default, no leftovers"
+assert_eq 6 "$(json_field /api/sessions "len(d['sessions'])")" "the five walk sessions and 0-default, no leftovers"
 
 t "start while running restarts it rather than starting a second server"
 tool start

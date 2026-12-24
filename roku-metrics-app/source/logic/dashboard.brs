@@ -1,5 +1,5 @@
-' @adai-status: experimental
-' @adai-version: 0.4.0
+' @adai-status: stable
+' @adai-version: 1.0.0
 ' @adai-reviewed: 2026-12-23
 '
 ' The dashboard screen's decisions (TD-611), as data: its cards (tizen-metrics-app/index.html's, in the same order and

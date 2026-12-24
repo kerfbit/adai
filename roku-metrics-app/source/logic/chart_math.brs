@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' The loss chart's maths (TD-613): chartSeries() picks what to plot, as the Tizen app's does (held to it by the shared
 ' chart_series.json fixture), and chartGeometry() lays it out as tizen-metrics-app/js/chart.js draws it: padding

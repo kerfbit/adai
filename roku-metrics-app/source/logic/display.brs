@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.3.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' What the dashboard shows (TD-610): the Tizen app's display rules (tizen-metrics-app/js/app.js, TizenMetricsApp.md
 ' §4) as strings and colour levels, not nodes. isLejepaSession(), lejepaDisplay(), advancedText() and gateSummary()

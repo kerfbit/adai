@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' The dial gauges' maths (TD-613), as the Tizen app's initGauge() and updateGauge() draw them: a half dial from the
 ' minimum (left) to the maximum (right), green/amber/red bands split at the warn and error values, ticks at the given

@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' Per-sample quality (TD-614), as the Tizen app's latestSampleQuality(), sampleQualityDisplay(), clipText() and
 ' openLowestPairs() have it (TizenMetricsApp.md §5); the first three are held to Tizen's by the shared fixtures. Reports

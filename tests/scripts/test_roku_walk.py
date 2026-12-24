@@ -144,6 +144,14 @@ class StepTests(unittest.TestCase):
                        "session-totals", "chart-samples", "lejepa", "lejepa-first", "offline", "evicted", "leave"]:
             self.assertIn(needed, ids)
 
+    def test_td616_and_td617_have_steps_on_the_tv(self):
+        ids = [s.id for s in walk.steps()]
+        self.assertIn("big-numbers", ids)
+        self.assertIn("bad-port", ids)
+        self.assertEqual(ids.index("bad-port"), ids.index("settings") + 1, "right after the server is set")
+        bad_port = [s for s in walk.steps() if s.id == "bad-port"][0]
+        self.assertEqual(bad_port.unattended_keys, ["Back"], "unattended, it closes the Settings it opened")
+
     def test_every_step_says_what_to_look_for(self):
         for s in walk.steps():
             self.assertTrue(s.title, s.id)
@@ -197,6 +205,19 @@ class EcpTests(unittest.TestCase):
             self.ecp.keys(["Rev"])
         self.assertIn("Control by mobile apps", str(e.exception))
 
+    def test_a_key_refused_in_permissive_mode_says_the_app_left(self):
+        # TD-615, on the owner's TV: permissive, yet a Back was refused once an earlier Back had left the app.
+        self.roku.routes[("GET", "/query/device-info")] = (200, DEVICE_INFO.replace("limited", "permissive"))
+        self.roku.routes[("GET", "/query/active-app")] = (200, '<active-app><app>Roku</app></active-app>')
+        self.roku.routes[("POST", "/keypress/")] = (403, "")
+        with self.assertRaises(walk.WalkError) as e:
+            self.ecp.keys(["Back"])
+        message = str(e.exception)
+        self.assertIn("permissive", message)
+        self.assertIn("isn't in front", message)
+        self.assertIn("Roku", message)
+        self.assertNotIn("set it to", message)
+
     def test_an_unreachable_roku_is_a_walk_error(self):
         dead = walk.Ecp("127.0.0.1", 9, timeout=1, key_gap=0)
         with self.assertRaises(walk.WalkError):
@@ -234,6 +255,24 @@ class WalkRunTests(unittest.TestCase):
         self.assertEqual(results["probe"], "pass")
         self.assertEqual(results["launch"], "pass")
         self.assertEqual(results["picker"], "not checked")
+
+    def test_a_run_without_the_probe_still_names_the_tv(self):
+        # TD-615, on the owner's TV: an --only run after the first walk had "TV: ?" in its report.
+        ecp = walk.Ecp("127.0.0.1", self.roku.port, key_gap=0)
+        server = walk.Server(f"http://127.0.0.1:{self.metrics.port}", tool=None)
+        report = walk.run_walk(ecp, server, walk.select_steps(walk.steps(), "refresh"), ask=None, settle=0,
+                               expected=False, out=lambda s: None)
+        self.assertIn("55R6A5R", report.markdown())
+
+    def test_the_big_numbers_step_picks_walk_big(self):
+        listing = {"sessions": [session("walk-chatbot"), session("walk-big")]}
+        self.metrics.routes[("GET", "/api/sessions")] = (200, listing)
+        ecp = walk.Ecp("127.0.0.1", self.roku.port, key_gap=0)
+        server = walk.Server(f"http://127.0.0.1:{self.metrics.port}", tool=None)
+        walk.run_walk(ecp, server, walk.select_steps(walk.steps(), "big-numbers"), ask=None, settle=0,
+                      expected=False, out=lambda s: None)
+        keys = [p[len("/keypress/"):] for m, p in self.roku.requests if p.startswith("/keypress/")]
+        self.assertEqual(keys, ["Rev", "Up", "Up", "Down", "Select"])
 
     def test_answers_are_recorded(self):
         ecp = walk.Ecp("127.0.0.1", self.roku.port, key_gap=0)

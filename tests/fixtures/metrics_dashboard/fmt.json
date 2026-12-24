@@ -115,6 +115,97 @@
     2
    ],
    "expected": "123456.79"
+  },
+  {
+   "name": "TD-616: just under 2^31 when scaled",
+   "args": [
+    214748
+   ],
+   "expected": "214748.0000"
+  },
+  {
+   "name": "TD-616: past 2^31 when scaled keeps its decimals",
+   "args": [
+    250000
+   ],
+   "expected": "250000.0000"
+  },
+  {
+   "name": "TD-616: a half past 2^31",
+   "args": [
+    214749.5
+   ],
+   "expected": "214749.5000"
+  },
+  {
+   "name": "TD-616: a negative past 2^31 keeps its half",
+   "args": [
+    -250000.5
+   ],
+   "expected": "-250000.5000"
+  },
+  {
+   "name": "TD-616: a million with decimals, not exponent form",
+   "args": [
+    1234567.875
+   ],
+   "expected": "1234567.8750"
+  },
+  {
+   "name": "TD-616: a tie past 2^31 rounds up",
+   "args": [
+    1048575.125,
+    2
+   ],
+   "expected": "1048575.13"
+  },
+  {
+   "name": "TD-616: one decimal past 2^31",
+   "args": [
+    268435456,
+    1
+   ],
+   "expected": "268435456.0"
+  },
+  {
+   "name": "TD-616: four decimals at 2^32",
+   "args": [
+    4294967296,
+    4
+   ],
+   "expected": "4294967296.0000"
+  },
+  {
+   "name": "TD-616: no decimals, rounding past 2^31",
+   "args": [
+    2147483647.5,
+    0
+   ],
+   "expected": "2147483648"
+  },
+  {
+   "name": "TD-616: a negative at -2^31",
+   "args": [
+    -2147483648,
+    2
+   ],
+   "expected": "-2147483648.00"
+  },
+  {
+   "name": "TD-616: a negative past -2^31",
+   "args": [
+    -4294967296,
+    0
+   ],
+   "expected": "-4294967296"
+  },
+  {
+   "name": "TD-616: 2^52 in full",
+   "args": [
+    4503599627370496,
+    0
+   ],
+   "expected": "4503599627370496"
   }
  ]
 }

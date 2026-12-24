@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: beta
+' @adai-version: 0.2.0
+' @adai-reviewed: 2026-12-23
 '
 ' SettingsDialog's drawing and keys (TD-612). The rules (rows, choices, the URL preview) are in
 ' source/logic/settings_form.brs, tested off the device; this file draws the rows and opens the keyboard.
@@ -74,10 +74,15 @@ sub render()
         n.name.color = "0xE6EDF3FF"
         n.value.color = "0xE6EDF3FF"
     end for
-    m.preview.text = "Address: " + urlPreview(f)
+    ' TD-617: a bad port shows what is wrong with it, in the warning colour, instead of an address.
+    m.preview.text = settingsPreviewLine(f)
+    if Left(m.preview.text, 8) = "Address:" then m.preview.color = "0x8B949EFF" else m.preview.color = "0xF85149FF"
 end sub
 
 function onKeyEvent(key as string, press as boolean) as boolean
+    ' TD-615, on the owner's TV: the hidden dialog kept the focus after closing and swallowed every key. Hidden, it
+    ' passes them on to MainScene.
+    if not m.top.visible then return false
     if not press then return true
     f = m.top.form
     action = settingsFormKey(f, key)
@@ -120,5 +125,7 @@ end sub
 
 sub onKeyboardClosed()
     m.keyboard = invalid
-    m.top.setFocus(true)
+    ' Take the focus back from the keyboard only while Settings is still showing: if it has closed meanwhile, the
+    ' focus belongs to MainScene (TD-615).
+    if m.top.visible then m.top.setFocus(true)
 end sub

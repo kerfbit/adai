@@ -9,6 +9,8 @@ function testSuite() as object
         { name: "an unknown chart mode reads as epochs", run: testChartMode },
         { name: "saving writes every key under the Tizen names and flushes", run: testSave },
         { name: "apiBase and session routes", run: testRoutes },
+        { name: "TD-617: a port is digits from 1 to 65535", run: testValidPort },
+        { name: "TD-617: a stored port that isn't one reads as the default", run: testStoredBadPort },
     ]
 end function
 
@@ -60,4 +62,19 @@ end sub
 sub testRoutes(t as object)
     assertEqual(t, apiBase({ host: "192.168.1.16", port: "8081" }), "http://192.168.1.16:8081", "base")
     assertEqual(t, sessionRoute("chat-fixture", "/metrics/current"), "/api/sessions/chat-fixture/metrics/current", "route")
+end sub
+
+sub testValidPort(t as object)
+    for each p in ["1", "80", "8081", "18081", "65535", "08081"]
+        assertEqual(t, validPort(p), true, p + " is a port")
+    end for
+    for each p in ["", "0", "65536", "99999", "abc", "80 81", "-1", "+80", "8.0", " 80", "123456789012"]
+        assertEqual(t, validPort(p), false, "'" + p + "' isn't a port")
+    end for
+end sub
+
+sub testStoredBadPort(t as object)
+    assertEqual(t, loadSettings(fakeSection({ adai_port: "abc" })).port, "8081", "letters")
+    assertEqual(t, loadSettings(fakeSection({ adai_port: "70000" })).port, "8081", "out of range")
+    assertEqual(t, loadSettings(fakeSection({ adai_port: "9090" })).port, "9090", "a good one is kept")
 end sub

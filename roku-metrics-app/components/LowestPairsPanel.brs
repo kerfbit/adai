@@ -1,6 +1,6 @@
-' @adai-status: experimental
+' @adai-status: beta
 ' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-reviewed: 2026-12-23
 '
 ' LowestPairsPanel's drawing (TD-614). The subtitle, rows and message come from pairsView(), tested off the device.
 

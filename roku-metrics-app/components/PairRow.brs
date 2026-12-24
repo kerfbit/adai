@@ -1,6 +1,6 @@
-' @adai-status: experimental
+' @adai-status: beta
 ' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-reviewed: 2026-12-23
 '
 ' PairRow's drawing (TD-614). What it says comes from pairsView() (source/logic/sample_quality.brs), tested off the device.
 

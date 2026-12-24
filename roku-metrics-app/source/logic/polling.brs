@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.2.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' The poller (TD-610): the Tizen dashboard's polling rules (TizenMetricsApp.md §3; TD-598, TD-599) on a plain
 ' object, so MainScene only wires them to a Timer and a Task, and tests need neither. One poll at a time; an

@@ -1,9 +1,9 @@
 # Roku TV Metrics Dashboard (`roku-metrics-app/`)
 
-**Status:** In progress. Proposed December 22, 2026; TD-608 to TD-614 done the same day (the skeleton installed on the owner's Roku;
-the rest checked in the simulator). Left: TD-615, the check on the TV; its walk-through tools and a draft install guide
-were ready December 23, 2026. Implementation is tracked as TD-608 to TD-615 in
-[TECHNICAL_DEBT.md](../development/guides/TECHNICAL_DEBT.md).
+**Status:** Implemented. Proposed December 22, 2026; TD-608 to TD-614 done the same day, and TD-615, the check on the owner's
+Roku, on December 23, 2026: every step of the walk passed there, the install guide is final and the files are `beta`.
+Implementation was tracked as TD-608 to TD-615, now in
+[TECHNICAL_DEBT_RESOLVED.md](../development/archive/TECHNICAL_DEBT_RESOLVED.md).
 **Source app:** [`tizen-metrics-app/`](../../tizen-metrics-app/), traced in
 [TizenMetricsApp.md](../development/reference/source/TizenMetricsApp.md).
 
@@ -248,7 +248,7 @@ held off too, so the TV stays on while the app is open.
 | 5 | [TD-612](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-612-roku-session-picker-and-settings) (done) | The session picker and Settings | 3, 4 |
 | 6 | [TD-613](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-613-roku-loss-chart-and-gauges) (done) | The loss chart and the gauges | 3, 4 |
 | 7 | [TD-614](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-614-roku-sample-quality-card-and-lowest-scoring-pairs) (done) | The Sample Quality card and the lowest-scoring pairs panel | 3, 4 |
-| 8 | [TD-615](../development/guides/TECHNICAL_DEBT.md#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) | The walk-through on a Roku against a real `metrics_api_server`, the install guide, status tags | 1–7, decision 2 |
+| 8 | [TD-615](../development/archive/TECHNICAL_DEBT_RESOLVED.md#td-615-check-the-roku-app-on-a-roku-and-write-its-install-guide) (done) | The walk-through on a Roku against a real `metrics_api_server`, the install guide, status tags | 1–7, decision 2 |
 
 TD-612, TD-613 and TD-614 touch different components and can be done in any order, or side by side, once TD-611 is in.
 

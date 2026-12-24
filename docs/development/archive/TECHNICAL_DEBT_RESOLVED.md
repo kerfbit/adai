@@ -1,6 +1,6 @@
 # Technical Debt - Resolved Items
 
-Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (531 on December 22, 2026),
+Resolved items from [TECHNICAL_DEBT.md](../guides/TECHNICAL_DEBT.md), newest first by resolution date (534 on December 23, 2026),
 followed by the [archived overview notes](#archived-overview-notes) and the
 [archived execution-order notes](#archived-execution-order-notes).
 
@@ -8,6 +8,186 @@ followed by the [archived overview notes](#archived-overview-notes) and the
 then refers to the old history; [td602-commit-map.txt](td602-commit-map.txt) maps each to its rewritten commit.
 
 ## Resolved Items
+
+### TD-617: Roku Settings Accepts a Port That Isn't a Number
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 23, 2026 | Roku / Metrics dashboard | Code and a check on the owner's Roku (LOW, created December 23, 2026) |
+
+Description:
+Settings' Port is typed on the full keyboard (`StandardKeyboardDialog`), and `applySettingsForm()` only trims it, with a blank
+going back to 8081. Letters, `0`, `99999` or `80 81` are saved as they are. `apiBase()` then builds an address like
+`http://192.168.1.16:abc`, every request fails, and the app shows only "Reconnecting", with nothing pointing at the port. The
+setting is also stored in the registry, so it survives a restart. The Tizen app doesn't check either.
+
+Action Items:
+
+- [x] Tests first, in `tests/roku/settings_form_test.brs`: a port of 1 to 65535 in digits is saved; anything else (letters,
+      `0`, `65536`, an inner space, a sign) is refused and the earlier port kept; blank still means 8081.
+      (December 23, 2026: two tests there and two in `settings_test.brs` (`validPort()`, a stored bad port), failing
+      before the code.)
+- [x] `settings_form.brs`: a `validPort()` check. Have Save refuse a bad port with a message in the dialog (for example
+      "Port must be 1–65535") and keep the dialog open, or refuse the text when the keyboard closes. Either way the address
+      preview shouldn't show a bad port as if it would work.
+      (December 23, 2026: `validPort()` is in `settings.brs`, so `loadSettings()` also drops a stored bad port. Save refuses
+      a bad one and moves the focus to Port, and `settingsPreviewLine()` gives the dialog's address line.)
+- [x] `SettingsDialog.brs`: show that message (in red).
+- [x] Check it on the TV: the walk's new `bad-port` step, right after `settings`.
+      (December 23, 2026: passed on the owner's 55R6A5R, Roku OS 16.0.4.)
+- [x] Decide whether the Tizen app gets the same check (its own item if so).
+      (December 23, 2026: yes, the owner's choice; filed as TD-618.)
+- [x] Update RokuMetricsApp.md (`settings_form.brs`, `SettingsDialog`, §8).
+
+Resolution (December 23, 2026):
+- `validPort()` (`settings.brs`) accepts one to five digits from 1 to 65535. Save refuses a bad port and moves the focus to
+  Port, the dialog's address line reads "Port must be a number from 1 to 65535" in red, and a bad port stored by an older
+  build reads as 8081. Four suite tests came first, failing before the code.
+- The walk's `bad-port` step passed on the TV. The Tizen app's same gap is TD-618.
+
+Location in code: `roku-metrics-app/source/logic/settings_form.brs`, `roku-metrics-app/components/SettingsDialog.brs`.
+
+Files to Modify:
+
+- `roku-metrics-app/source/logic/settings_form.brs`, `roku-metrics-app/components/SettingsDialog.brs`,
+  `tests/roku/settings_form_test.brs`
+- `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-618 (the same check in the Tizen app), TD-616 (archived: filed with it), TD-612 (archived: Settings), TD-615 (archived).
+
+---
+
+### TD-616: Roku Number Formatting Breaks Past 2^31
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 23, 2026 | Roku / Metrics dashboard | Code and a check on the owner's Roku (LOW, created December 23, 2026) |
+
+Description:
+`format.brs`'s `toFixed()` rounds through a 32-bit integer: once the value times 10^decimals passes 2,147,483,647 it returns
+BrightScript's `toStr()` instead. `fmtInt()` and `fmtTime()` round with `Int()`, which stops at the same limit. So at the
+dashboard's usual four decimals, any value from about 214,748 up is shown differently from the Tizen app, and sometimes wrongly.
+In `brs-cli` (December 23, 2026), against the Tizen app's JavaScript:
+
+| Call | Roku | Tizen |
+|---|---|---|
+| `fmt(250000.0)` | `250000` | `250000.0000` |
+| `fmt(-250000.5)` | `-250000` (the half is lost) | `-250000.5000` |
+| `fmt(1234567.891)` | `1.23457e+06` | `1234567.8910` |
+| `fmt(3.4e38)` | `3.4e+38` | `3.4e+38` (JavaScript's `toFixed` uses exponent form from 1e21) |
+| `fmtInt(3000000000)` | `2,147,483,647` | `3,000,000,000` |
+| `fmtTime(3000000000)` | `596523h 14m 07s` | `833333h 20m 00s` |
+
+A diverging run is where this shows: a gradient norm or loss past 214,748 loses its decimals or turns into scientific notation.
+The server's FLT_MAX "no best validation loss yet" is already a dash (`display.brs`), so it isn't affected. Found while weighing
+the Roku files for `stable` after TD-615; RokuMetricsApp.md §8 listed only the 3.4e38 case.
+
+Action Items:
+
+- [x] Tests first, in a new `tests/roku/format_test.brs` (or shared fixtures, so Tizen checks the same values): the table's
+      values, plus the boundary either side of 2^31 / 10^d, negative values, and 0.5 rounding at large magnitudes.
+      (December 23, 2026: 19 cases in the shared fixtures `fmt.json`, `fmt_int.json`, `fmt_time.json`. Tizen passed them and
+      the Roku failed 14. They use values a 32-bit float holds exactly: the runner's `ParseJson`, like the app's, gives a
+      32-bit float for a number with a fraction.)
+- [x] `toFixed()`: build the whole and fractional parts without a 32-bit integer (e.g. split the whole part off with `Fix()` on
+      a double and format its digits in chunks of nine), matching `Number.prototype.toFixed()` up to 1e21, where JavaScript
+      itself switches to exponent form.
+      (December 23, 2026: `floorNum()` and `wholeDigits()` work nine digits at a time in doubles. Exact up to 2^53; past
+      that a chunk may round where JavaScript prints the exact decimal.)
+- [x] `fmtInt()`, `fmtTime()`: round and split in doubles (or `LongInteger`, `&`), not `Int()`.
+- [x] Check on the TV that Roku OS 16 behaves as `brs-cli` does here: the walk's `big-numbers` step, on the test server's
+      new `walk-big` session (a loss of 250000.5, a gradient norm of 1234567.875).
+      (December 23, 2026: passed on the owner's 55R6A5R, Roku OS 16.0.4.)
+- [x] Update RokuMetricsApp.md (`format.brs`, §8).
+
+Resolution (December 23, 2026):
+- `format.brs` rounds in doubles: `floorNum()` floors a value of any size and `wholeDigits()` writes the digits nine at a
+  time, so `toFixed()`, `fmtInt()` and `fmtTime()` match the Tizen app's JavaScript up to 2^53 (and `toFixed()` gives
+  exponent form from 1e21, as JavaScript does). 19 shared-fixture cases came first; the Roku failed 14 of them.
+- The walk's `big-numbers` step passed on the TV, on the test server's `walk-big` session. What remains are
+  RokuMetricsApp.md §8's untracked gaps: `ParseJson`'s 32-bit floats for numbers with a fraction, and digits past 2^53.
+
+Location in code: `roku-metrics-app/source/logic/format.brs`.
+
+Files to Modify:
+
+- `roku-metrics-app/source/logic/format.brs`, `tests/roku/` (a new test, or `tests/fixtures/metrics_dashboard/`)
+- `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-617 (filed with it), TD-609 (the shared fixtures), TD-615 (archived: the check on the TV that preceded this).
+
+---
+
+### TD-615: Check the Roku App on a Roku and Write Its Install Guide
+
+| Resolution Date | Component | Resolved By |
+|-----------------|-----------|-------------|
+| December 23, 2026 | Roku / Metrics dashboard | Code and a check on the owner's Roku (LOW, created December 22, 2026) |
+
+Description:
+What only a Roku can show: the drawing, focus, the keyboard dialog, timing and a real `metrics_api_server` over the LAN (plan §7, layer 4).
+Until this is done, every Roku file stays `experimental`.
+
+Action Items:
+
+- [x] Walk the app on the owner's Roku against a real `metrics_api_server` with a chatbot session and a LeJEPA session (pushed by `curl` as
+      for TD-559's browser check): every card, both layouts, the picker, Settings, the chart in both modes, the gauges, the sample-quality
+      views, the key map, a stopped server (offline and recovery) and an evicted session (404). Script what ECP can drive
+      (`/keypress/...`, `/query/active-app`) so it can be rerun.
+      (December 23, 2026: scripted. `roku-metrics-app/tools/test_server.sh` runs a throwaway server with the fixture
+      sessions and a 300-sample one, and `tools/ecp_walk.py` drives every view over ECP and records the answers;
+      `ROKU_INSTALL_GUIDE.md` §5 says how. An unattended run in the simulator found three problems, all fixed: the OK that
+      chose a session also pressed the focused card; a picker refresh lost a Down; and Sample Quality's label overlapped its
+      column heads. The run on the TV remains; whether "Limited" ECP accepts key presses is the first thing it shows.
+      The same day, the first runs on the owner's TV: Limited refuses key presses (403), so the walk needs Permissive.
+      Settings, the picker, the chatbot cards and Refresh passed. It found two focus bugs, both fixed and not yet rerun on
+      the TV. First, the hidden Settings dialog kept the focus and took every key. Second, after the picker closed its
+      hidden list kept the focus, so Up/Down sometimes missed and OK switched sessions. The walk stopped at Session
+      Totals, so the steps after it remain. Rerun with the fixes the same day, the remaining 12 steps all passed, so every
+      step has passed on the TV.)
+- [x] Compare a fixture's strings on the device with TD-609's off-device results (number formatting is where an interpreter can differ).
+      (December 23, 2026: the walk's chatbot and LeJEPA steps print each card's expected text, worked out by `source/logic/`
+      in `brs-cli` from the same server responses. In the simulator it matched line for line, and on the owner's TV the
+      chatbot and both LeJEPA layouts matched it.)
+- [x] Measure a samples-mode chart redraw (about 400 nodes) on the device; cap the points or drop markers if it lags.
+      (December 23, 2026: the chart now prints `LossChart: redrew N nodes in M ms` to the debug console, which `ecp_walk.py
+      --console` reads. With validation it is about 800 nodes: 824 in 300–334 ms in the simulator, and 119 ms on the
+      owner's TV with no visible pause, so no cap is needed.)
+- [x] The screensaver keep-awake (added December 23, 2026 at the owner's request, `awake.brs`): set the TV's screensaver wait to
+      1 minute, leave the app open on a session for at least 5 minutes, and check the screensaver never starts. Note whether the
+      Roku TV's own power-saving switch-off (after hours without a key press) is held off too; if not, say so in the guide.
+      (December 23, 2026: on the owner's TV the screensaver no longer starts while the app is open, and left open overnight
+      the TV did not power off. So the keep-awake holds off the power-saving switch-off too.)
+- [x] `roku-metrics-app/ROKU_INSTALL_GUIDE.md` from what was done (developer mode, the installer, troubleshooting, and that the TV
+      stays on while the app is open: close the app or switch the TV off by hand); record the check in RokuMetricsApp.md; set the
+      files' status tags from what was checked.
+      (December 23, 2026: the guide is drafted from what was done, with what hasn't been seen on the TV marked; it is final
+      after the walk. After the walk passed: the guide is final, and RokuMetricsApp.md records the check. The status
+      tags: every Roku `.brs` file is `beta`, by the owner's choice after the walk.)
+
+Resolution (December 23, 2026):
+- `tools/test_server.sh` and `tools/ecp_walk.py` script the walk. It passed every step on the owner's 55R6A5R (Roku OS
+  16.0.4) over two runs: every card in both layouts, the picker, Settings, the chart in both modes, the sample-quality
+  views, a stopped server, recovery, an evicted session and leaving. The chatbot and LeJEPA cards matched the text worked
+  out off the TV, and the samples-mode chart (824 nodes) redraws in 119 ms.
+- ECP's default (limited) refuses key presses with 403, so the walk needs "Control by mobile apps" on Permissive.
+- Found and fixed: in the simulator, the echoed OK, a lost Down in the picker and Sample Quality's label overlap. On the TV,
+  hidden overlays kept the focus. First the Settings dialog took every key; then the picker's list took Up/Down and OK,
+  since focusing the scene doesn't take the focus from a descendant on a Roku. The dashboard now holds the focus on a
+  focusable `keys` group. Each fix had a failing test first.
+- `ROKU_INSTALL_GUIDE.md` is final; every Roku `.brs` file is `beta`. What remains are RokuMetricsApp.md §8's untracked
+  gaps (`deploy.sh`'s failure phrases unseen from a Roku, among them).
+
+Location in code: `roku-metrics-app/`.
+
+Files to Modify:
+
+- `roku-metrics-app/ROKU_INSTALL_GUIDE.md` (new), `roku-metrics-app/README.md`, the `.brs` files' status tags
+- `docs/development/reference/source/RokuMetricsApp.md`
+
+Related: TD-559 (the same kind of check, on Tizen), TD-608 to TD-614.
+
+---
 
 ### TD-614: Roku Sample Quality Card and Lowest-Scoring Pairs
 

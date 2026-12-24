@@ -1,5 +1,5 @@
-' @adai-status: experimental
-' @adai-version: 0.7.0
+' @adai-status: beta
+' @adai-version: 0.7.1
 ' @adai-reviewed: 2026-12-23
 '
 ' MainScene's behaviour. TD-608: the clock. TD-610: the poll loop. TD-611: the cards, both layouts, focus and the
@@ -41,7 +41,8 @@ sub init()
     m.focusId = ""
     applyLayout(false)
     showCards(cardsDisplay(invalid, invalid, false, ""))
-    m.top.setFocus(true)
+    m.keys = m.top.findNode("keys")
+    focusDashboard()
 
     m.registry = CreateObject("roRegistrySection", "adai")
     m.settings = loadSettings(m.registry)
@@ -103,6 +104,13 @@ sub applyLayout(isLejepa as boolean)
     m.chart.w = c.w - 32
     m.chart.h = c.h - 72
     setFocusCard(keepFocus(m.focusId, m.layout))
+end sub
+
+' The dashboard's focus sits on the keys Group, which handles no key, so every key reaches onKeyEvent below. TD-615,
+' on the owner's TV: focusing the scene itself left the focus on the hidden picker's list, a descendant of the scene, which
+' then took Up/Down and OK. Focusing a sibling of the overlays takes it from them.
+sub focusDashboard()
+    m.keys.setFocus(true)
 end sub
 
 sub setFocusCard(id as string)
@@ -241,7 +249,7 @@ sub hidePicker()
     m.picker.visible = false
     m.picker.currentKey = ""
     m.overlay = ""
-    m.top.setFocus(true)
+    focusDashboard()
 end sub
 
 sub onSessionSelected()
@@ -265,7 +273,7 @@ end sub
 sub closePairs()
     m.pairs.visible = false
     m.overlay = ""
-    m.top.setFocus(true)
+    focusDashboard()
 end sub
 
 ' --- Settings (TD-612) --------------------------------------------------------------------------------------------
@@ -289,7 +297,7 @@ sub onSettingsAction()
     end if
     m.dialog.visible = false
     m.overlay = ""
-    m.top.setFocus(true)
+    focusDashboard()
     nextStep = afterSettings(action, m.settingsFrom, m.settings.sessionKey <> "")
     if nextStep = "poll"
         startPolling()

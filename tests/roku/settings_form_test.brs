@@ -11,6 +11,8 @@ function testSuite() as object
         { name: "edited text lands in the form", run: testEdit },
         { name: "Save: trimmed values, defaults for blanks, the poller follows the choice", run: testSave },
         { name: "where Save and Cancel go", run: testAfter },
+        { name: "TD-617: Save refuses a port that isn't a number and goes to it", run: testSaveBadPort },
+        { name: "TD-617: the address line names a bad port instead of an address", run: testPreviewLine },
     ]
 end function
 
@@ -97,4 +99,32 @@ sub testAfter(t as object)
     assertEqual(t, afterSettings("cancel", "", true), "dashboard", "Cancel with a session: where it was opened from")
     assertEqual(t, afterSettings("cancel", "picker", true), "picker", "from the picker: the picker")
     assertEqual(t, afterSettings("cancel", "", false), "picker", "Cancel with no session: the picker (TD-601)")
+end sub
+
+sub testSaveBadPort(t as object)
+    f = settingsForm({ host: "h", port: "8081", poll: 0, chart: "epochs", sessionKey: "" })
+    f.port = "abc"
+    f.row = 4
+    assertEqual(t, settingsFormRows()[f.row], "save", "on Save")
+    assertEqual(t, settingsFormKey(f, "OK"), "none", "Save doesn't close the dialog")
+    assertEqual(t, settingsFormRows()[f.row], "port", "the focus moves to Port")
+    f.port = " 9090 "
+    f.row = 4
+    assertEqual(t, settingsFormKey(f, "OK"), "save", "a good port (trimmed) saves")
+    f.port = ""
+    f.row = 4
+    assertEqual(t, settingsFormKey(f, "OK"), "save", "a blank port saves (it means 8081)")
+    s = { host: "h", port: "9090", poll: 0, chart: "epochs", sessionKey: "k" }
+    f = settingsForm(s)
+    f.port = "70000"
+    assertEqual(t, applySettingsForm(s, f, newPoller(0)).port, "9090", "applySettingsForm keeps the old port for a bad one")
+end sub
+
+sub testPreviewLine(t as object)
+    f = settingsForm({ host: "10.0.0.5", port: "9090", poll: 0, chart: "epochs", sessionKey: "" })
+    assertEqual(t, settingsPreviewLine(f), "Address: http://10.0.0.5:9090", "a good port")
+    f.port = "abc"
+    assertEqual(t, settingsPreviewLine(f), "Port must be a number from 1 to 65535", "a bad one")
+    f.port = ""
+    assertEqual(t, settingsPreviewLine(f), "Address: http://10.0.0.5:8081", "blank is 8081")
 end sub

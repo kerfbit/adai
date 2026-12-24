@@ -3,9 +3,10 @@
 How to put `roku-metrics-app/` on a Roku TV, point it at a `metrics_api_server`, and check it on the TV (TD-615).
 It is written from what was done on the owner's Roku TV (a 55R6A5R, Roku OS 16.0.4, at `192.168.1.35`).
 
-**Draft (December 23, 2026).** Installing, launching and keeping the TV awake have been done on that TV. Every
-screen has been checked in the simulator, but not yet on the TV. The walk-through below is that check, and this
-guide is final once it has run. Steps that haven't been seen on a Roku yet are marked *(not yet seen on the TV)*.
+**Checked on that TV (December 23, 2026).** Installing, launching and keeping the TV awake were done there, and the
+walk-through below passed every step on it: every screen, both layouts, the picker, Settings, the chart in both modes,
+the sample-quality views, a stopped server and an evicted session. Only `deploy.sh`'s failure messages haven't been
+seen from a Roku: they are Roku's documented ones.
 
 ## What you need
 
@@ -71,7 +72,7 @@ dashboard. **Leave the app (Back, or Home) or switch the TV off yourself** when 
 ## 5. Check it on the TV (the walk-through)
 
 This is TD-615's check. A throwaway `metrics_api_server` on this machine holds test sessions: the same chatbot and
-LeJEPA data as the off-TV tests, plus a 300-sample session. `ecp_walk.py` drives the TV through every view over
+LeJEPA data as the off-TV tests, plus a 300-sample session and one with numbers past 2^31 (TD-616). `ecp_walk.py` drives the TV through every view over
 ECP. After each step it says what the TV should show and asks whether it did. Your answers go into a report.
 
 ```bash
@@ -85,6 +86,7 @@ python3 roku-metrics-app/tools/ecp_walk.py --console
 ```
 
 At the Settings step, set Server and Port to the printed address and save. The walk goes on through:
+- a port that isn't a number, which Settings should refuse (TD-617);
 - the picker;
 - the chatbot layout, printing the text each card should show, worked out off the TV by the app's own logic (compare
   the numbers: formatting is where a Roku can differ);
@@ -92,12 +94,13 @@ At the Settings step, set Server and Port to the printed address and save. The w
 - Sample Quality and its pairs;
 - the samples-mode chart on 300 samples (with `--console`, its redraw time comes from the TV's debug console);
 - both LeJEPA layouts;
+- large numbers, which should keep their decimals (TD-616);
 - the server stopped and restarted (offline and recovery);
 - a session the server drops (the picker should open);
 - Back leaving the app.
 
 `--list` shows the steps and `--only lejepa,offline` runs just those. The report goes to `roku_walk_report.md`.
-Copy its results into TD-615. Stop the test server afterwards:
+Rerun it after changing the app. Stop the test server afterwards:
 
 ```bash
 roku-metrics-app/tools/test_server.sh stop
@@ -109,9 +112,11 @@ server, never against a real one.
 ## Troubleshooting
 
 - **Control by mobile apps.** The TV's Settings > System > Advanced system settings > Control by mobile apps
-  decides what ECP (port 8060) may do. The owner's TV is on *Limited*. That accepted `deploy.sh`'s launch and the
-  read-only queries; whether it accepts the walk's key presses is *not yet seen on the TV*. If the walk stops with
-  HTTP 403, set it to allow full control for the walk.
+  decides what ECP (port 8060) may do, under Network access. Its *Default* is limited: that accepts `deploy.sh`'s launch
+  and the read-only queries but refuses key presses with HTTP 403. For the walk, set it to *Permissive* (seen on the
+  owner's TV, December 23, 2026), and back afterwards if you like. A 403 while it is already Permissive means the app
+  had left the screen, usually after a Back on the dashboard: the walk says so. Open the app again and rerun from that
+  step with `--only`.
 - **The app shows "Reconnecting" or "Offline".** The server isn't reachable from the TV. Check the address in
   Settings, that the server is running, and that this machine's firewall lets the TV reach the port (18081 for the
   test server, 8081 for the real one).

@@ -1,5 +1,5 @@
-' @adai-status: experimental
-' @adai-version: 0.2.0
+' @adai-status: stable
+' @adai-version: 1.0.0
 ' @adai-reviewed: 2026-12-23
 '
 ' The session picker's rules (TD-612), as the Tizen app's renderSessionList() and fetchAndRenderSessions() behave

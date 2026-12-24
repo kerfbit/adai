@@ -1,15 +1,16 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' Number and time formatting for the dashboard (TD-610), matching the Tizen app's fmt(), fmtInt(), fmtTime() and
 ' fmtLR() (tizen-metrics-app/js/app.js): the shared fixtures fmt.json, fmt_int.json, fmt_time.json and
 ' fmt_lr.json hold both apps to the same strings. BrightScript has no toFixed() or toExponential(), so they are
 ' written here. Pure BrightScript, no SceneGraph.
 '
-' Limit: toFixed() rounds through a 32-bit integer, so a value whose scaled form passes 2^31 (for example
-' 3.4e38, the server's "no best validation loss yet") is shown with BrightScript's own toStr(), not JavaScript's
-' digits.
+' TD-616: Int() stops at 2^31 - 1, so the rounding works in doubles (floorNum(), wholeDigits()) and a value of any
+' size below 1e21 keeps its decimals. From 1e21 JavaScript itself switches to exponent form; toFixed() then returns
+' BrightScript's toStr() (a value the dashboard shows as a dash or never meets, e.g. the server's 3.4e38 "no best
+' validation loss yet", which display.brs already turns into a dash).
 
 function dash() as string
     return Chr(8212)
@@ -20,26 +21,76 @@ function isNum(v as dynamic) as boolean
     return k = "Integer" or k = "roInt" or k = "roInteger" or k = "Float" or k = "roFloat" or k = "Double" or k = "roDouble" or k = "LongInteger" or k = "roLongInteger"
 end function
 
+' The largest whole number not above x, as a double, for any size (TD-616: Int() stops at 2^31 - 1).
+function floorNum(v as dynamic) as double
+    x = v * 1#
+    if x >= -2147483648# and x < 2147483647# then return Int(x) * 1#
+    if x < 0
+        f = -floorNum(-x)
+        if f <> x then f = f - 1#
+        return f
+    end if
+    h = floorNum(x / 1000000000#)
+    r = x - h * 1000000000#
+    while r < 0
+        h = h - 1#
+        r = r + 1000000000#
+    end while
+    while r >= 1000000000#
+        h = h + 1#
+        r = r - 1000000000#
+    end while
+    return h * 1000000000# + Int(r)
+end function
+
+' The digits of a whole number n >= 0 given as a double, nine at a time past 2^31 (TD-616).
+function wholeDigits(n as double) as string
+    if n < 2147483647# then return Int(n).toStr()
+    h = floorNum(n / 1000000000#)
+    r = n - h * 1000000000#
+    while r < 0
+        h = h - 1#
+        r = r + 1000000000#
+    end while
+    while r >= 1000000000#
+        h = h + 1#
+        r = r - 1000000000#
+    end while
+    lo = Int(r).toStr()
+    while Len(lo) < 9
+        lo = "0" + lo
+    end while
+    return wholeDigits(h) + lo
+end function
+
 ' JavaScript's Number.prototype.toFixed(d): the sign of a negative value is kept even when it rounds to zero.
 function toFixed(v as dynamic, d as integer) as string
     x = v * 1#
     neg = x < 0
     if neg then x = -x
-    p = 1
+    if x >= 1e21 then return v.toStr()
+    p = 1#
     for i = 1 to d
-        p = p * 10
+        p = p * 10#
     end for
-    scaled = x * p + 0.5
-    if scaled >= 2147483647 then return v.toStr()
-    n = Int(scaled)
-    whole = (n \ p).toStr()
-    out = whole
+    n = floorNum(x * p + 0.5#)
+    whole = floorNum(n / p)
+    frac = n - whole * p
+    while frac < 0
+        whole = whole - 1#
+        frac = frac + p
+    end while
+    while frac >= p
+        whole = whole + 1#
+        frac = frac - p
+    end while
+    out = wholeDigits(whole)
     if d > 0
-        frac = (n mod p).toStr()
-        while Len(frac) < d
-            frac = "0" + frac
+        f = wholeDigits(frac)
+        while Len(f) < d
+            f = "0" + f
         end while
-        out = whole + "." + frac
+        out = out + "." + f
     end if
     if neg then out = "-" + out
     return out
@@ -88,10 +139,10 @@ end function
 ' fmtInt(): rounded half up (JavaScript's Math.round), with thousands separators.
 function fmtInt(val as dynamic) as string
     if not isNum(val) then return dash()
-    n = Int(val * 1# + 0.5)
+    n = floorNum(val * 1# + 0.5#)
     neg = n < 0
     if neg then n = -n
-    digits = n.toStr()
+    digits = wholeDigits(n)
     out = ""
     while Len(digits) > 3
         out = "," + Right(digits, 3) + out
@@ -106,11 +157,21 @@ end function
 function fmtTime(seconds as dynamic) as string
     if not isNum(seconds) then return dash()
     if seconds < 0 then return dash()
-    s = Int(seconds * 1# + 0.5)
-    h = s \ 3600
-    mi = (s mod 3600) \ 60
-    se = s mod 60
-    if h > 0 then return h.toStr() + "h " + pad2(mi) + "m " + pad2(se) + "s"
+    s = floorNum(seconds * 1# + 0.5#)
+    h = floorNum(s / 3600#)
+    rest = s - h * 3600#
+    while rest < 0
+        h = h - 1#
+        rest = rest + 3600#
+    end while
+    while rest >= 3600
+        h = h + 1#
+        rest = rest - 3600#
+    end while
+    r = Int(rest)
+    mi = r \ 60
+    se = r mod 60
+    if h > 0 then return wholeDigits(h) + "h " + pad2(mi) + "m " + pad2(se) + "s"
     if mi > 0 then return pad2(mi) + "m " + pad2(se) + "s"
     return se.toStr() + "s"
 end function

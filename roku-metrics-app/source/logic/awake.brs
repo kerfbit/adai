@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' Keeping the TV awake (the owner's request, December 22, 2026). A dashboard is watched, not used, so the remote sits
 ' idle and the Roku's screensaver would start after its wait (one minute at the shortest). While the app is open,

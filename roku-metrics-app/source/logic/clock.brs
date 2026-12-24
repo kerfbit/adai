@@ -1,6 +1,6 @@
-' @adai-status: experimental
-' @adai-version: 0.1.0
-' @adai-reviewed: 2026-12-22
+' @adai-status: stable
+' @adai-version: 1.0.0
+' @adai-reviewed: 2026-12-23
 '
 ' The header clock's text (TD-608). Pure BrightScript with no SceneGraph calls, like everything in
 ' source/logic/, so TD-609's off-device tests can run it. Matches the Tizen app's clock (app.js,
