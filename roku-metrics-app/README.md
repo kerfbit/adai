@@ -16,6 +16,9 @@ overnight on the owner's TV), so the TV stays on until you leave the app or swit
 the owner's TV (TD-615's walk, December 23, 2026). [ROKU_INSTALL_GUIDE.md](ROKU_INSTALL_GUIDE.md) covers installing and the
 walk-through that checks every view on the TV.
 
+On a world-model (LeJEPA) session, Best Epoch stays `0`, as on the Tizen app: it comes from the lowest validation loss,
+and such a training pass has no validation split, so 0 means none recorded, not the first epoch.
+
 ## The remote
 
 A Roku remote has no colour keys, so the Tizen app's Blue, Green and Yellow moved:

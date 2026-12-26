@@ -49,7 +49,9 @@ Connects to the ADAI `metrics_api_server` over your local network and displays l
   pass has no validation split and generates no text. Gradient variance and weight update ratio
   show `—` (the pass sends placeholder zeros). The chart's epoch view plots predictor against
   SIGReg loss. The session picker marks these sessions `WORLD MODEL`. SIGReg loss and the
-  diagnostics arrive once per epoch, so they show `—` until the first epoch ends.
+  diagnostics arrive once per epoch, so they show `—` until the first epoch ends. Best Epoch
+  stays `0`: it comes from the lowest validation loss, and such a pass has none, so 0 means
+  none recorded, not the first epoch.
 
 ## Prerequisites
 

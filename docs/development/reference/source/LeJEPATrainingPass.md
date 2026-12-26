@@ -33,7 +33,10 @@ One `--objective=lejepa` pass (`train` runs `epochs`, `resume` `NUM_EPOCHS`). Re
 3. A fresh Adam optimizer; the run id is `persistent_run_id(RUN_ID, world_model_dir)` (TD-415), so a restarted pass reclaims its files.
 4. Sweep the download directory and acquire. An unreachable registry returns 1; an empty pool returns 3.
 5. Download, and load each unit's segment rows (TD-415). Both sides of every pair become unpaired texts; no texts → release, return 1.
-6. Push metrics to the stable key `lejepa-<model>`, retrying a 409 twice.
+6. Push metrics to the stable key `lejepa-<model>`, retrying a 409 twice. Each epoch ends with `end_epoch(epoch + 1,
+   predictor loss, validation loss 0, …)`, and the pass never calls `update_best_metrics()`, so the session's `best_epoch`
+   stays 0 (§4). Its lowest epoch-average predictor loss goes to `control->best_loss` (the admin API's `best_loss`), with no
+   epoch number.
 7. Walk the texts in batches of `WORLD_MODEL_SIGREG_BATCH_SIZE` through `train_batch()` (TD-503), noting progress per batch (TD-569):
    - **Checkpoints:** `AUTO_SAVE_*` (live from the admin API) and `/admin/checkpoint` write one; a failed periodic save is logged and skipped.
    - **Pause:** `/admin/pause` or a SIGTERM checkpoints, releases the files and returns 1.
@@ -76,6 +79,7 @@ batch (TD-569). A batch that throws, `TokenizerEncodingError` included, has been
 |---|---|---|
 | A real device loss has never reached this pass: 220 passes on ai-machine's Arc B60 caused no engine reset (the chatbot pass's workload does, about once in five passes) | The loss branch is tested with an injected check, and its probe, `GPUManager::device_usable()`, is the chatbot pass's, proved on every one of its losses | Accepted at promotion ([TD-572](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-572-lejepatrainingpass-and-trainingpassfiles-what-stands-between-them-and-stable)) |
 | The pass has no validation split | Its loss is the training predictor loss only | By design (TD-183) |
+| `best_epoch` stays 0 on the `lejepa-<model>` metrics session, however many epochs complete: `metrics_api_server` sets it only from `update_best_metrics()`, a validation loss, which this pass never sends. Both dashboards show the 0 (Best Epoch on the loss card and in Session Totals) | A reader can take 0 for "the first epoch was best"; it means "none recorded" | Left as it is, the owner's decision (December 25, 2026) |
 | The pass trained on the host, re-tokenized every epoch, and read its diagnostics through host-matrix hooks | — | **Fixed November 22, 2026**: TD-588, [TD-589](../../archive/TECHNICAL_DEBT_RESOLVED.md#td-589-the-lejepa-pass-re-tokenizes-every-epoch-and-reads-diagnostics-on-the-host) |
 
 ## Addendum (November 22, 2026): the pass trains on the device (TD-588)

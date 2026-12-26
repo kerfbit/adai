@@ -236,6 +236,11 @@ Response:
 
 **Field notes:**
 
+- `best_validation_loss`, `best_epoch` — the lowest validation loss so far and its epoch (counted from 1), set only by
+  `update_best_metrics()`, which `ChatbotTrainer` calls after an epoch with validation data. `best_epoch` is 0 until then.
+  A `--objective=lejepa` pass has no validation split and never calls it, so on a `lejepa-<model>` session `best_epoch`
+  stays 0 however many epochs complete (the owner's decision, December 25, 2026: left as it is). The pass's own lowest
+  epoch-average predictor loss goes to the trainer's `/admin/status` as `best_loss`, with no epoch.
 - `encoder_layer_grad_norms`, `decoder_layer_grad_norms` — the last epoch's per-layer gradient norms, in layer order; empty until
   an epoch reports them.
 - `world_model_gates`, `memory_gates` — TD-341 (November 14, 2026): each decoder layer's `tanh(gate)` for the gated world-model

@@ -174,7 +174,8 @@ What the dashboard shows: strings and colour levels, never nodes.
 `applyMetrics()` sets them on Tizen (TizenMetricsApp.md §4):
 - samples, epochs and their percentages, the latter for the progress bars;
 - ETA and elapsed time, and throughput;
-- loss (`TRAINING LOSS` coloured at 2/4, or `PREDICTOR LOSS` uncoloured), running loss and best epoch;
+- loss (`TRAINING LOSS` coloured at 2/4, or `PREDICTOR LOSS` uncoloured), running loss and best epoch (always `0` on a
+  LeJEPA session, §8);
 - validation loss (2.5/5), best and running;
 - the five LeJEPA values;
 - learning rate, perplexity (50/500) and gradient norm (1/10);
@@ -892,6 +893,7 @@ environment already has one. `deploy.sh` sources it.
 
 | Gap | Where | Tracked |
 |---|---|---|
+| A LeJEPA session's Best Epoch (loss card and Session Totals) always shows `0`, as on Tizen: the server sets `best_epoch` only from a validation loss, and a `--objective=lejepa` pass has none ([LeJEPATrainingPass.md](LeJEPATrainingPass.md) §4). 0 means "none recorded", not the first epoch. Left as it is, the owner's decision (December 25, 2026) | `metrics_api_server`, `LeJEPATrainingPass.cpp` | — |
 | The installer's failure phrases are Roku's documented ones, not yet seen from a Roku | `deploy.sh` | — |
 | A samples-mode chart sets up 824 nodes (two series of 200 points) on every redraw: 119 ms on the owner's TV (300 ms in the simulator), with no visible pause, so it isn't capped | `LossChart.brs` | — |
 | The chart has no smoothing or filled area (both need per-pixel drawing) | `LossChart.brs` | — (plan §6) |

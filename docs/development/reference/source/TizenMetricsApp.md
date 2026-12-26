@@ -127,6 +127,7 @@ and `.chatbot-only` cards under `objective-lejepa`; `nav.refresh()` then drops t
 | Generation quality | BLEU-4, ROUGE-1/2/L (`chatbot-only`) | hidden: the pass generates no text |
 | Sample quality | §5 (`chatbot-only`) | hidden: the pass sends no sample-quality reports |
 | Gradient variance, weight update ratio | measured values; a real 0 is shown (TD-132) | `—`: the pass sends placeholder zeros |
+| Best epoch (loss card and Session Totals) | `best_epoch`: the epoch with the lowest validation loss, from 1 (0 until one is reported) | `0`, always: the pass has no validation split, so the server never sets it (§9) |
 | Chart | §6 | §6 |
 
 The LeJEPA values come from `lejepaDisplay(current, lejepa)` (**tested**). SIGReg loss is an unbiased estimate that can be
@@ -319,6 +320,7 @@ until TD-606 removed them; `.gitignore` now covers them.
 | The keystores' old password is public: until the owner runs `certs/rekey_live_keystores.sh`, the live keystores still open with it (their files never left this machine). The dead `certs/` keys were in history until December 20, 2026, when both remotes were purged; GitHub's `refs/pull/1/head` on `rjv717/adai` still reaches those commits until GitHub Support removes it, and old clones keep them | Open: re-key and GitHub Support left | [TD-602](../../guides/TECHNICAL_DEBT.md#td-602-tizen-signing-keys-and-keystore-passwords-are-in-public-git-history) |
 | `get_samsung_dist_cert.py` has its own TV address, not `tv_target.sh`'s; the scripts disagree on the profile name and use absolute paths under one home directory (§8) | Cosmetic | — |
 | Red, Info and the media keys are registered and emitted but nothing handles them | Harmless | — |
+| A LeJEPA session's Best Epoch always shows `0`: the server sets `best_epoch` only from a validation loss, and a `--objective=lejepa` pass has none ([LeJEPATrainingPass.md](LeJEPATrainingPass.md) §4). 0 means "none recorded", not the first epoch | Left as it is, the owner's decision (December 25, 2026) | — |
 | `fmt()` rounded the server's six-decimal text as a double, so for text ending in 50 it showed a last digit one higher than the stored value (`2.345650` → 2.3457, stored 2.3456499…), where the Roku app shows 2.3456. Fixed December 24, 2026 (§4, Numbers): it rounds the float. Not yet checked on a TV or the Tizen emulator | Code landed | [TD-620](../../guides/TECHNICAL_DEBT.md#td-620-tizen-dashboard-rounds-the-servers-six-decimal-text-not-the-stored-value) |
 | Settings saves a port that isn't a number: `saveSettings()` only trims it, so a bad port is stored and every request fails (the Roku app refuses one since TD-617) | Open | [TD-618](../../guides/TECHNICAL_DEBT.md#td-618-tizen-settings-accepts-a-port-that-isnt-a-number) |
 | `index.html`'s default host field and loading URL say `192.168.1.100`; `openSettings()` and `init()` overwrite both with the stored host | Cosmetic | — |
